@@ -408,6 +408,20 @@ td.prev{color:var(--soft);font-size:13.5px;white-space:nowrap}td.prev small{font
 .ch{font-weight:700;font-size:14px;margin:6px 0 0}
 .dietc{margin-top:16px;border:1px solid var(--line)}.dietc ul{margin:6px 0}
 .adjline{margin-top:8px;font-size:13.5px;color:#9be7c4;max-width:none}.adjline:empty{display:none}.adjline a{color:#fff}
+/* v13 : sports, calendrier, images dans le programme */
+#q [hidden],.form [hidden]{display:none!important}
+.exr{display:flex;align-items:center;gap:10px}
+.exr svg.fig{flex:0 0 auto;color:var(--ink,#eef5ef);background:rgba(255,255,255,.04);border-radius:10px}
+.day span{position:relative}
+.day select.mv{display:block;margin-top:4px;font:inherit;font-size:12px;padding:2px 4px;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:inherit;max-width:100%}
+.day span.c{background:rgba(90,180,230,.16);border-left:3px solid #5ab4e6}
+.cnd .exh{display:flex;gap:12px;align-items:center}
+.cnd .exh svg.fig{flex:0 0 auto;background:rgba(255,255,255,.04);border-radius:12px}
+.cnd .tg{margin:2px 0 0;font-size:14px;opacity:.8}
+dl.blk{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px}
+dl.blk dt{font-weight:700;font-size:14px}
+dl.blk dd{margin:0;font-size:15px}
+@media (max-width:640px){dl.blk{grid-template-columns:1fr}dl.blk dt{margin-top:4px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -484,10 +498,19 @@ td.prev{color:var(--soft);font-size:13.5px;white-space:nowrap}td.prev small{font
 </fieldset>
 <fieldset><legend>4 · Ton sport</legend>
 <div class="form">
-<label>Séances par semaine<select id="ns"><option value="0">Aucune pour l'instant</option><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="x">Je ne sais pas</option></select></label>
+<label class="full">Ton sport principal<select id="type"></select></label>
+<label>Combien de fois par semaine ?<select id="ns"><option value="0">Aucune séance pour l'instant</option><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="x">Je ne sais pas</option></select></label>
 <label>Durée d'une séance<select id="dur"><option value="30">30 min</option><option value="45">45 min</option><option value="60" selected>1 h</option><option value="75">1 h 15</option><option value="90">1 h 30</option><option value="120">2 h</option><option value="x">Je ne sais pas</option></select></label>
-<label class="full">Sport principal<select id="type"><option value="mus">Musculation classique (séries de 8 à 15)</option><option value="musI">Musculation lourde ou intense (force, bodybuilding)</option><option value="mix">Muscu + cardio</option><option value="cir">Circuit training, cross-training</option><option value="run">Course à pied</option><option value="bike">Vélo</option><option value="swim">Natation</option><option value="team">Sport collectif (foot, basket, hand…)</option><option value="fight">Sport de combat (boxe, MMA, judo…)</option><option value="x">Autre ou je ne sais pas</option></select></label>
-<label>Niveau<select id="lvl"><option value="x">Je ne sais pas (estimé)</option><option value="1">Débutant (pas de muscu, ou arrêt depuis longtemps)</option><option value="2">Intermédiaire (environ 6 mois réguliers)</option><option value="3">Avancé (plusieurs années)</option></select></label>
+<label class="full">Tu le mélanges avec d'autres sports ?<select id="mix2"><option value="0" selected>Non, seulement celui-là</option><option value="1">Oui, avec 1 autre sport</option><option value="2">Oui, avec 2 autres sports</option></select></label>
+<label id="row-t2">2e sport<select id="t2"></select></label>
+<label id="row-n2">Fois par semaine (2e sport)<select id="n2"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
+<label id="row-t3">3e sport<select id="t3"></select></label>
+<label id="row-n3">Fois par semaine (3e sport)<select id="n3"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
+<label class="full" id="row-spec">Tu veux des exercices spécifiques à ton sport ?<select id="spec"><option value="o" selected>Oui : séances de mon sport, renfo et cardio adaptés</option><option value="n">Non : un programme général</option></select></label>
+<label class="full" id="row-np">Séances de préparation physique en plus de ton sport<select id="np"><option value="x" selected>Je ne sais pas (on choisit pour toi)</option><option value="0">Aucune</option><option value="1">1 par semaine</option><option value="2">2 par semaine</option><option value="3">3 par semaine</option><option value="4">4 par semaine</option></select></label>
+<input type="hidden" id="wplan" value="">
+<label class="full" id="row-spl">Type de programme muscu<select id="spl"><option value="auto" selected>Automatique (selon ton nombre de séances)</option><option value="fb">Full body (tout le corps à chaque séance)</option><option value="hb">Haut du corps / bas du corps</option><option value="ppl">Push / pull / legs (poussée, tirage, jambes)</option><option value="mix">Mixte : haut / bas + push / pull / legs</option><option value="bro">Split par muscle (un groupe par séance)</option></select></label>
+<label>Ton niveau<select id="lvl"><option value="x">Je ne sais pas (estimé)</option><option value="1">Débutant (moins de 6 mois réguliers, ou reprise)</option><option value="2">Intermédiaire (6 mois à 2 ans réguliers)</option><option value="3">Avancé (plusieurs années)</option></select></label>
 <label>Où tu t'entraînes<select id="place"><option value="gym">Salle de sport</option><option value="home">À la maison (peu de matériel)</option></select></label>
 <label>Pompes d'affilée (max)<input id="pu" type="number" inputmode="numeric" min="0" max="300" placeholder="vide = je ne sais pas"></label>
 <label>Tractions d'affilée (max)<input id="pl" type="number" inputmode="numeric" min="0" max="100" placeholder="vide = je ne sais pas"></label>
@@ -533,7 +556,7 @@ td.prev{color:var(--soft);font-size:13.5px;white-space:nowrap}td.prev small{font
 <p class="hyp" id="ohyp"></p>
 <p class="adjline" id="oadj"></p>
 <a class="go" href="#diete">Voir mes menus ↓</a>
-<p class="src">Méthode : métabolisme de repos par l'équation de <a href="https://www.msdmanuals.com/iframe/manual/medical-calculators/mifflinstjeor.htm">Mifflin-St Jeor</a>, × l'activité de ton métier (<a href="https://www.fao.org/4/Y5686e/y5686e07.htm">FAO/OMS</a>), + tes pas au-delà de 5 000 par jour (<a href="https://pubmed.ncbi.nlm.nih.gov/14715035/">Tudor-Locke 2004</a> ; 100 pas/min ≈ 3 MET selon <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6337834">CADENCE-Adults 2019</a>), + tes séances (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10818145/">Compendium 2024 des activités physiques</a>). Protéines selon l'<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/">ISSN</a>, lipides 25 à 30 % (<a href="https://www.dietitians.ca/DietitiansOfCanada/media/Documents/Resources/noap-position-paper.pdf?ext=.pdf">ACSM 2016</a>), glucides = le reste. Perte : environ 0,5 % du poids par semaine (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492">Helms 2014</a>). Prise : +10 % (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6680710">Iraki 2019</a>). C'est une estimation de départ : ajuste après 2 à 3 semaines.</p>
+<p class="src">Méthode : métabolisme de repos par l'équation de <a href="https://www.msdmanuals.com/iframe/manual/medical-calculators/mifflinstjeor.htm">Mifflin-St Jeor</a>, × l'activité de ton métier (<a href="https://www.fao.org/4/Y5686e/y5686e07.htm">FAO/OMS</a>), + tes pas au-delà de 5 000 par jour, 8 000 si ton métier est physique (<a href="https://pubmed.ncbi.nlm.nih.gov/14715035/">Tudor-Locke 2004</a> ; 100 pas/min ≈ 3 MET selon <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6337834">CADENCE-Adults 2019</a>), + tes séances (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10818145/">Compendium 2024 des activités physiques</a>). Protéines selon l'<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/">ISSN</a>, lipides 25 à 30 % et au moins 0,8 g/kg (<a href="https://www.dietitians.ca/DietitiansOfCanada/media/Documents/Resources/noap-position-paper.pdf?ext=.pdf">ACSM 2016</a>), glucides = le reste. Perte : environ 0,5 % du poids par semaine (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492">Helms 2014</a>). Prise : environ +7 %, entre 150 et 300 kcal par jour (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6680710">Iraki 2019</a>, bas de la fourchette pour limiter le gras). En sèche, protéines à 2,2 g/kg si tu fais du renfo, pour protéger ton muscle (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492">Helms 2014</a>). C'est une estimation de départ : ajuste après 2 à 3 semaines.</p>
 </aside>
 </div>
 </div>
@@ -553,7 +576,7 @@ td.prev{color:var(--soft);font-size:13.5px;white-space:nowrap}td.prev small{font
 <div class="stackbar" id="ebar"></div>
 <ul class="leg" id="eleg"></ul>
 <p class="goalline" id="egoal"></p>
-<p class="src">Sources : <a href="https://www.msdmanuals.com/iframe/manual/medical-calculators/mifflinstjeor.htm">Mifflin-St Jeor</a> · <a href="https://www.fao.org/4/Y5686e/y5686e07.htm">FAO/OMS, niveaux d'activité</a> (1,40 pour un métier assis ; 1,60 pour un métier physique est mon estimation, les pas sont comptés à part) · <a href="https://pubmed.ncbi.nlm.nih.gov/14715035/">Tudor-Locke 2004</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6337834">CADENCE-Adults 2019</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10818145/">Compendium 2024</a> (1 MET ≈ 1 kcal par kg et par heure) <span class="ev m">Modéré</span></p>
+<p class="src">Sources : <a href="https://www.msdmanuals.com/iframe/manual/medical-calculators/mifflinstjeor.htm">Mifflin-St Jeor</a> · <a href="https://www.fao.org/4/Y5686e/y5686e07.htm">FAO/OMS, niveaux d'activité</a> (1,35 pour un métier assis, en bas de la fourchette sédentaire 1,40 à 1,69 car tes pas et ton sport sont comptés à part ; 1,55 pour un métier physique, mon estimation ; pas comptés au-delà de 5 000 par jour, ou 8 000 pour un métier physique) · séances comptées sur le temps actif : 75 % pour les sports avec des pauses (combat, collectifs, escalade), 90 % pour l'endurance continue <span class="ev f">Faible</span> · <a href="https://pubmed.ncbi.nlm.nih.gov/14715035/">Tudor-Locke 2004</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6337834">CADENCE-Adults 2019</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10818145/">Compendium 2024</a> (1 MET ≈ 1 kcal par kg et par heure) <span class="ev m">Modéré</span></p>
 </div>
 <div class="card">
 <h3>Tes cibles du jour</h3>
@@ -869,14 +892,17 @@ td.prev{color:var(--soft);font-size:13.5px;white-space:nowrap}td.prev small{font
 <div class="card" id="pmorph"></div>
 <div class="card" id="p4w"></div>
 </div>
-<h3 style="margin-top:30px;font-size:26px">Ta semaine</h3>
+<h3 style="margin-top:30px;font-size:26px">Ton calendrier de la semaine</h3>
+<p class="mini">Place tes séances sur les jours qui t'arrangent : choisis le jour dans le petit menu de chaque séance. Ta diète et ta séance du jour suivent ton calendrier.</p>
 <div class="week" id="pweek"></div>
+<p><button type="button" class="chipb" id="preplan" hidden>Revenir au calendrier conseillé</button></p>
 <p class="mini" id="pweekn" style="margin-top:10px"></p>
 <p class="src">Fréquence : débutant 2 à 3 séances par semaine en full body, intermédiaire 3 à 4 (à 4, on sépare haut et bas du corps), avancé 4 à 6. Source : <a href="https://sfu.ca/~ryand/kin343/ACSMresistance.pdf">ACSM, Progression models in resistance training for healthy adults, 2009</a> <span class="ev s">Solide</span></p>
 <h3 style="margin-top:30px;font-size:26px">Tes séances</h3>
 <p id="psessn"></p>
 <div class="cards wide" id="psess"></div>
 <p class="src">Séries, répétitions, charges et repos selon ton niveau : <a href="https://sfu.ca/~ryand/kin343/ACSMresistance.pdf">ACSM 2009</a> (débutant 60 à 70 % du max pour 8 à 12 reps ; intermédiaire et avancé 70 à 85 % et plus ; 2 à 3 min de repos sur les gros mouvements, 1 à 2 min sur les autres). Les variantes au poids du corps et les adaptations aux blessures sont des pratiques courantes, pas des recommandations officielles <span class="ev f">Faible</span>.</p>
+<div id="pspec"></div>
 <div class="two">
 <div class="card">
 <h3>Comment progresser</h3>
@@ -2232,7 +2258,7 @@ document.getElementById('hf-ticks').innerHTML=tk;
 <footer class="band foot">
 <div class="wrap">
 <h3>À retenir</h3>
-<p>Mange assez pour ce que tu dépenses (métier, pas et séances compris), vise tes protéines réparties sur la journée, adapte tes glucides à ton volume d'entraînement, garde au moins 20 % de bons lipides, bois selon ta soif. Entraîne-toi selon ton niveau et ta morphologie, augmente les charges petit à petit et respecte les signaux d'arrêt. Les compléments viennent en dernier.</p>
+<p>Mange assez pour ce que tu dépenses (métier, pas et séances compris), vise tes protéines réparties sur la journée, adapte tes glucides à ton volume d'entraînement, garde assez de bons lipides (au moins 0,8 g/kg, environ 25 à 30 % de tes calories), bois selon ta soif. Entraîne-toi selon ton niveau et ta morphologie, augmente les charges petit à petit et respecte les signaux d'arrêt. Les compléments viennent en dernier.</p>
 <p>Le sport, c'est aussi du développement personnel : la régularité compte plus que la perfection, et chaque séance tenue renforce ta discipline et ta confiance en toi. Bouger régulièrement réduit les symptômes de dépression et d'anxiété, améliore le sommeil et le bien-être : tu t'entraînes autant pour ta tête que pour ton corps.</p>
 <p class="src">Source : <a href="https://www.who.int/news-room/fact-sheets/detail/physical-activity">OMS, activité physique (santé mentale, sommeil, bien-être)</a> <span class="ev s">Solide</span>. Ce guide est éducatif et ne remplace pas un avis médical, diététique ou d'un coach.</p>
 </div>
@@ -2240,6 +2266,441 @@ document.getElementById('hf-ticks').innerHTML=tk;
 
 <div id="fsheet" hidden role="dialog" aria-modal="true" aria-labelledby="fsh-t"><div id="fsheet-in"></div></div>
 
+<script>
+/* Pictogrammes d'exercices : silhouette en bâtons (fin du mouvement en plein, début en transparence) */
+const STD={h:[50,12],s:[50,22],e:[50,36],w:[50,49],p:[50,50],k:[51,70],a:[50,90],t:[57,91]};
+const P=(o)=>Object.assign({},STD,o);
+const LYB={h:[79,56],s:[70,58],p:[42,58],k:[28,70],a:[26,90],t:[32,91]};
+const SEATM={p:[46,66],k:[62,66],a:[62,88],t:[68,89],s:[46,40],h:[48,31]};
+const ROWT={a:[50,90],t:[57,91],k:[56,72],p:[40,56],s:[62,40],h:[69,35]};
+const FR=(o)=>Object.assign({h:[50,12],s1:[42,22],s2:[58,22],p1:[46,50],p2:[54,50],k1:[45,70],k2:[55,70],a1:[45,90],a2:[55,90],e1:[40,36],e2:[60,36],w1:[39,49],w2:[61,49]},o);
+const PAT={
+ sq:{a:P({e:[44,28],w:[48,21]}),b:{a:[50,90],t:[57,91],k:[63,73],p:[40,67],s:[52,43],h:[56,34],e:[46,50],w:[51,42]},hand:'w',bench:0},
+ fsq:{a:P({e:[58,30],w:[56,22]}),b:{a:[50,90],t:[57,91],k:[63,73],p:[40,67],s:[50,42],h:[54,33],e:[60,49],w:[58,41]},hand:'w'},
+ gob:{a:P({e:[56,34],w:[54,28]}),b:{a:[50,90],t:[57,91],k:[63,73],p:[40,67],s:[50,42],h:[54,33],e:[58,54],w:[56,48]},hand:'w'},
+ hinge:{a:P({w:[51,52]}),b:{a:[50,90],t:[57,91],k:[55,72],p:[36,57],s:[61,45],h:[68,41],e:[61,59],w:[61,72]},hand:'w'},
+ rdl:{a:P({w:[51,52]}),b:{a:[50,90],t:[57,91],k:[53,71],p:[38,52],s:[63,44],h:[70,41],e:[63,57],w:[63,69]},hand:'w'},
+ lunge:{a:P({}),b:{h:[48,28],s:[48,38],e:[48,52],w:[48,64],p:[48,64],k:[65,66],a:[65,90],t:[72,91],k2:[40,84],a2:[26,88],t2:[22,91]},hand:'w'},
+ split:{a:P({}),b:{h:[46,30],s:[46,40],e:[46,54],w:[46,66],p:[46,66],k:[62,70],a:[62,90],t:[69,91],k2:[36,82],a2:[22,64],t2:[16,63]},hand:'w',box:[8,64,24,92]},
+ step:{a:{h:[53,16],s:[52,26],e:[52,40],w:[52,53],p:[50,54],k:[62,62],a:[64,74],t:[70,74],k2:[48,72],a2:[46,90],t2:[52,91]},b:{h:[62,-2],s:[62,8],e:[62,22],w:[62,35],p:[62,36],k:[63,55],a:[62,74],t:[69,74],k2:[56,54],a2:[50,70],t2:[55,72]},hand:'w',box:[55,74,80,92]},
+ bench:{a:Object.assign({e:[70,44],w:[70,30]},LYB),b:Object.assign({e:[62,60],w:[67,48]},LYB),hand:'w',bench:[20,62,80,62]},
+ incl:{a:{h:[70,38],s:[64,46],p:[42,66],k:[28,66],a:[28,90],t:[34,91],e:[66,33],w:[68,20]},b:{h:[70,38],s:[64,46],p:[42,66],k:[28,66],a:[28,90],t:[34,91],e:[56,48],w:[62,36]},hand:'w',bench:[38,74,72,42]},
+ fly:{a:Object.assign({e:[71,44],w:[71,30]},LYB),b:Object.assign({e:[66,58],w:[64,70]},LYB),hand:'w',bench:[20,62,80,62]},
+ pullover:{a:Object.assign({e:[70,44],w:[70,30]},LYB),b:Object.assign({e:[84,54],w:[96,58]},LYB),hand:'w',bench:[20,62,80,62]},
+ skull:{a:Object.assign({e:[71,44],w:[71,30]},LYB),b:Object.assign({e:[71,44],w:[80,52]},LYB),hand:'w',bench:[20,62,80,62]},
+ ohp:{a:P({e:[57,31],w:[55,21]}),b:P({e:[51,8],w:[51,-5]}),hand:'w'},
+ seatp:{a:{h:[48,14],s:[46,24],p:[44,52],k:[62,54],a:[62,78],t:[68,79],e:[54,32],w:[52,22]},b:{h:[48,14],s:[46,24],p:[44,52],k:[62,54],a:[62,78],t:[68,79],e:[47,10],w:[47,-3]},hand:'w',bench:[40,56,40,20]},
+ push:{a:{h:[71,61],s:[63,66],e:[63,78],w:[63,90],p:[42,77],k:[30,83],a:[18,88],t:[16,91]},b:{h:[72,77],s:[64,81],e:[54,79],w:[63,90],p:[42,84],k:[30,86],a:[18,89],t:[16,91]},hand:0},
+ dip:{a:{h:[55,22],s:[50,30],e:[48,41],w:[50,52],p:[48,58],k:[46,76],a:[37,86]},b:{h:[57,32],s:[52,42],e:[39,44],w:[50,52],p:[50,68],k:[46,84],a:[37,94]},hand:0,par:[38,53,64,53]},
+ pull:{a:{h:[53,15],s:[50,25],e:[50,13],w:[50,1],p:[50,52],k:[50,72],a:[50,91]},b:{h:[54,-5],s:[50,11],e:[41,15],w:[50,1],p:[50,39],k:[52,59],a:[48,78]},hand:0,topbar:[30,0,70,0]},
+ row:{a:Object.assign({e:[62,54],w:[62,67]},ROWT),b:Object.assign({e:[50,48],w:[58,58]},ROWT),hand:'w'},
+ rfly:{a:Object.assign({e:[62,54],w:[62,67]},ROWT),b:Object.assign({e:[60,40],w:[58,28]},ROWT),hand:'w'},
+ srow:{a:{h:[40,37],s:[38,46],p:[35,74],k:[52,66],a:[68,80],t:[70,74],e:[52,52],w:[64,58]},b:{h:[37,37],s:[36,46],p:[35,74],k:[52,66],a:[68,80],t:[70,74],e:[26,54],w:[40,61]},hand:'w',cable:[92,72]},
+ down:{a:Object.assign({e:[48,26],w:[48,12]},SEATM),b:Object.assign({e:[37,51],w:[52,36]},SEATM),hand:'w',cable:[48,-10]},
+ curl:{a:P({}),b:P({e:[50,36],w:[59,26]}),hand:'w'},
+ tpush:{a:P({e:[49,36],w:[60,29]}),b:P({e:[49,36],w:[53,49]}),hand:'w',cable:[66,-10]},
+ ohtri:{a:P({e:[55,7],w:[44,14]}),b:P({e:[55,7],w:[57,-7]}),hand:'w'},
+ front:{a:P({}),b:P({e:[64,23],w:[78,23]}),hand:'w'},
+ uprow:{a:P({w:[52,50]}),b:P({e:[42,17],w:[55,22]}),hand:'w'},
+ face:{a:P({e:[64,23],w:[78,23]}),b:P({e:[40,17],w:[56,14]}),hand:'w',cable:[98,20]},
+ lat:{fr:1,a:FR({}),b:FR({e1:[30,25],e2:[70,25],w1:[17,26],w2:[83,26]}),hand:'w'},
+ shrug:{fr:1,a:FR({}),b:FR({s1:[42,18],s2:[58,18],e1:[40,32],e2:[60,32],w1:[39,45],w2:[61,45]}),hand:'w'},
+ abd:{fr:1,a:FR({}),b:FR({k2:[60,69],a2:[70,87]}),hand:0},
+ jack:{fr:1,a:FR({}),b:FR({e1:[33,12],e2:[67,12],w1:[30,-1],w2:[70,-1],k1:[40,70],k2:[60,70],a1:[34,90],a2:[66,90]}),hand:0},
+ crunch:{a:{h:[11,85],s:[20,86],e:[14,78],w:[10,82],p:[45,86],k:[60,71],a:[72,88],t:[78,89]},b:{h:[20,68],s:[27,75],e:[24,65],w:[18,64],p:[45,86],k:[60,71],a:[72,88],t:[78,89]},hand:0},
+ hleg:{a:{h:[53,15],s:[50,25],e:[50,13],w:[50,1],p:[50,52],k:[50,72],a:[50,91]},b:{h:[53,15],s:[50,25],e:[50,13],w:[50,1],p:[50,52],k:[69,50],a:[88,49]},hand:0,topbar:[30,0,70,0]},
+ lleg:{a:{h:[84,85],s:[75,86],e:[68,90],w:[60,90],p:[48,86],k:[28,86],a:[9,87]},b:{h:[84,85],s:[75,86],e:[68,90],w:[60,90],p:[48,86],k:[46,66],a:[45,46]},hand:0},
+ plank:{a:null,b:{h:[72,71],s:[64,76],e:[64,90],w:[76,90],p:[42,80],k:[30,84],a:[18,88],t:[16,91]},hand:0},
+ splank:{a:null,b:{h:[72,49],s:[66,58],e:[66,74],w:[66,90],p:[45,72],k:[32,80],a:[18,88],t:[16,91],e2:[66,44],w2:[66,32]},hand:0},
+ bridge:{a:{h:[88,86],s:[78,88],e:[70,90],w:[62,90],p:[58,86],k:[42,70],a:[38,88],t:[44,89]},b:{h:[88,86],s:[78,88],e:[70,90],w:[62,90],p:[58,70],k:[42,70],a:[38,88],t:[44,89]},hand:0},
+ thrust:{a:{h:[84,58],s:[76,62],e:[64,72],w:[58,82],p:[56,84],k:[38,66],a:[36,90],t:[42,91]},b:{h:[84,58],s:[76,62],e:[64,62],w:[58,64],p:[56,64],k:[38,64],a:[36,90],t:[42,91]},hand:'w',box:[70,64,92,92]},
+ calf:{a:P({}),b:{h:[50,6],s:[50,16],e:[50,30],w:[50,43],p:[50,44],k:[51,64],a:[50,84],t:[57,91]},hand:'w'},
+ legpress:{a:{h:[17,49],s:[24,56],e:[30,66],w:[36,72],p:[40,74],k:[44,52],a:[60,50],t:[62,44]},b:{h:[17,49],s:[24,56],e:[30,66],w:[36,72],p:[40,74],k:[58,62],a:[75,52],t:[77,46]},hand:0,plate:1,seat:[[14,46],[38,78],[52,78]]},
+ legext:{a:{h:[40,29],s:[38,38],e:[42,52],w:[48,60],p:[40,66],k:[60,66],a:[62,86],t:[68,87]},b:{h:[40,29],s:[38,38],e:[42,52],w:[48,60],p:[40,66],k:[60,66],a:[80,62],t:[82,56]},hand:0,seat:[[34,36],[36,70],[62,70]],pad:1},
+ legcurl:{a:{h:[90,63],s:[80,66],e:[80,74],w:[86,74],p:[52,68],k:[30,68],a:[10,68],t:[8,62]},b:{h:[90,63],s:[80,66],e:[80,74],w:[86,74],p:[52,68],k:[30,68],a:[30,48],t:[24,46]},hand:0,bench:[8,74,92,74],pad:1},
+ run:{a:null,b:{h:[57,13],s:[54,23],e:[62,35],w:[69,27],e2:[46,37],w2:[39,47],p:[50,51],k:[62,63],a:[58,82],t:[64,83],k2:[45,70],a2:[31,75],t2:[28,70]},hand:0},
+ bike:{a:null,b:{h:[66,17],s:[60,24],e:[64,34],w:[67,42],p:[42,46],k:[57,57],a:[50,74],t:[56,75],k2:[50,61],a2:[44,79]},hand:0,bike:1},
+ rower:{a:{h:[64,45],s:[60,54],e:[70,62],w:[78,66],p:[46,80],k:[60,62],a:[74,82],t:[76,76]},b:{h:[20,45],s:[22,54],e:[24,66],w:[36,62],p:[30,80],k:[52,78],a:[74,82],t:[76,76]},hand:0,rail:1},
+ jump:{a:{a:[50,90],t:[57,91],k:[60,74],p:[42,66],s:[54,42],h:[58,33],e:[48,54],w:[42,62]},b:{h:[50,-2],s:[50,8],e:[50,-4],w:[50,-14],p:[50,36],k:[51,56],a:[50,76],t:[56,80]},hand:0},
+ burpee:{a:{h:[71,61],s:[63,66],e:[63,78],w:[63,90],p:[42,77],k:[30,83],a:[18,88],t:[16,91]},b:{h:[50,-2],s:[50,8],e:[50,-4],w:[50,-14],p:[50,36],k:[51,56],a:[50,76],t:[56,80]},hand:0},
+ swing:{a:{a:[50,90],t:[57,91],k:[55,72],p:[36,57],s:[61,45],h:[68,41],e:[58,58],w:[52,70]},b:P({e:[64,26],w:[78,26]}),hand:'w'},
+ carry:{a:null,b:{h:[52,12],s:[51,22],e:[51,36],w:[51,49],p:[50,50],k:[57,69],a:[56,90],t:[62,91],k2:[45,70],a2:[38,89],t2:[44,91]},hand:'w'},
+ twist:{a:null,b:{h:[30,49],s:[34,58],e:[44,68],w:[52,64],p:[46,84],k:[62,66],a:[76,76],t:[80,72]},hand:'w'},
+ climb:{a:null,b:{h:[71,61],s:[63,66],e:[63,78],w:[63,90],p:[42,74],k:[30,82],a:[18,88],t:[16,91],k2:[55,80],a2:[44,88]},hand:0},
+ backext:{a:{h:[60,97],s:[58,88],e:[62,80],w:[66,76],p:[50,64],k:[36,74],a:[24,84],t:[22,90]},b:{h:[80,48],s:[72,52],e:[66,60],w:[72,64],p:[50,64],k:[36,74],a:[24,84],t:[22,90]},hand:0,bench:[42,70,60,58]},
+ quad4:{a:{h:[74,62],s:[66,68],e:[66,80],w:[66,90],p:[40,68],k:[40,88],a:[24,90],t:[22,90]},b:{h:[74,62],s:[66,68],e:[76,66],w:[88,64],p:[40,68],k:[40,88],a:[24,90],t:[22,90],k2:[26,68],a2:[12,66]},hand:0},
+ fold:{a:P({}),b:{h:[64,80],s:[62,70],e:[62,80],w:[60,88],p:[50,50],k:[51,70],a:[50,90],t:[57,91]},hand:0},
+ quadst:{a:null,b:P({e:[44,36],w:[42,50],k2:[50,70],a2:[42,52]}),hand:0},
+ hipst:{a:null,b:{h:[48,28],s:[48,38],e:[48,52],w:[48,64],p:[44,68],k:[62,68],a:[62,90],t:[69,91],k2:[34,88],a2:[18,90],t2:[16,90]},hand:0},
+ chest:{a:null,b:P({e:[38,24],w:[26,24]}),hand:0,wall:[24,-6,24,92]}
+};
+
+/* Corrections de proportions et nouvelles poses (v13) */
+(function(){const F={"push":{"a":{"h":[79.6,59.0],"s":[70.4,63],"e":[70.4,76.5],"w":[70.4,90],"p":[44.7,74.1],"k":[26.4,82.1],"a":[8,90],"t":[7,91.5]},"b":{"h":[85.2,78.5],"s":[75.3,80],"e":[61.3,80.7],"w":[70.4,90],"p":[47.6,84.1],"k":[27.8,87.1],"a":[8,90],"t":[7,91.5]},"hand":0},"plank":{"a":null,"b":{"h":[79.8,73.9],"s":[70,76],"e":[70,90],"w":[83,90],"p":[42.6,81.8],"k":[23.0,85.9],"a":[3.5,90],"t":[2.0,91.5]},"hand":0},"climb":{"a":{"h":[79.6,59.0],"s":[70.4,63],"e":[70.4,76.5],"w":[70.4,90],"p":[44.7,74.1],"k":[26.4,82.1],"a":[8,90],"t":[7,91.5]},"b":{"h":[79.6,59.0],"s":[70.4,63],"e":[70.4,76.5],"w":[70.4,90],"p":[44.7,74.1],"k":[26.4,82.1],"a":[8,90],"t":[7,91.5],"k2":[63.3,81.6],"a2":[44.3,88]},"hand":0},"jump":{"a":{"a":[50,90],"t":[57,91],"k":[63,73],"p":[43,69],"s":[51,42],"h":[55,33],"e":[45,54],"w":[39,63]},"b":{"h":[50,4],"s":[50,14],"e":[50,1],"w":[50,-11],"p":[50,42],"k":[51,62],"a":[50,82],"t":[56,85]},"hand":0},"burpee":{"a":{"h":[79.6,59.0],"s":[70.4,63],"e":[70.4,76.5],"w":[70.4,90],"p":[44.7,74.1],"k":[26.4,82.1],"a":[8,90],"t":[7,91.5]},"b":{"h":[50,4],"s":[50,14],"e":[50,1],"w":[50,-11],"p":[50,42],"k":[51,62],"a":[50,82],"t":[56,85]},"hand":0},"pull":{"a":{"h":[53,15],"s":[50,25],"e":[50,13],"w":[50,1],"p":[50,53],"k":[50,73],"a":[50,91]},"b":{"h":[52,-1.5],"s":[50,8.5],"e":[62.9,3.0],"w":[50,1],"p":[50,36.5],"k":[52,56.5],"a":[48,76]},"hand":0,"topbar":[30,0,70,0]},"step":{"a":{"h":[54,14],"s":[53,24],"e":[53,38],"w":[53.5,51],"p":[52,52],"k":[72.0,52.6],"a":[67,72],"t":[73,73],"k2":[43.6,70.1],"a2":[46,90],"t2":[52,91]},"b":{"h":[64,-4],"s":[64,6],"e":[64,20],"w":[64,33],"p":[64,32],"k":[64,52],"a":[64,72],"t":[70,73],"k2":[49.8,46.1],"a2":[52,66],"t2":[57,68]},"hand":"w","box":[55,74,82,92]},"incl":{"a":{"h":[70,38],"s":[64,46],"e":[63.1,32.0],"w":[68,20],"p":[42,66],"k":[22.4,70.1],"a":[24,90],"t":[30,91]},"b":{"h":[70,38],"s":[64,46],"e":[77.9,44.1],"w":[67,37],"p":[42,66],"k":[22.4,70.1],"a":[24,90],"t":[30,91]},"hand":"w","bench":[38,74,72,42]},"bench":{"a":{"e":[70,44],"w":[70,31],"h":[79,56],"s":[70,58],"p":[42,58],"k":[28,70],"a":[26,90],"t":[32,91]},"b":{"e":[56.7,62.4],"w":[63,51],"h":[79,56],"s":[70,58],"p":[42,58],"k":[28,70],"a":[26,90],"t":[32,91]},"hand":"w","bench":[20,62,80,62]},"dip":{"a":{"h":[55,22],"s":[50,30],"e":[48,41],"w":[50,52],"p":[48,58],"k":[46,78],"a":[31,90.5]},"b":{"h":[57,33],"s":[52,43],"e":[63.0,51.7],"w":[50,52],"p":[50,71],"k":[47,90.8],"a":[28,85]},"hand":0,"par":[38,53,64,53]},"gob":{"a":{"h":[50,12],"s":[50,22],"e":[56,34],"w":[57,21.5],"p":[50,50],"k":[51,70],"a":[50,90],"t":[57,91]},"b":{"a":[50,90],"t":[57,91],"k":[63,73],"p":[40,67],"s":[50,42],"h":[54,33],"e":[58,54],"w":[59,41.5]},"hand":"w"},"sq":{"a":{"h":[51,12],"s":[50,22],"e":[40,31],"w":[45,23],"p":[50,50],"k":[51,70],"a":[50,90],"t":[57,91]},"b":{"a":[50,90],"t":[57,91],"k":[63,73],"p":[40,67],"s":[52,43],"h":[57,34.5],"e":[42,51],"w":[47,43]},"hand":"w"},"crunch":{"a":{"h":[10,85],"s":[20,86],"e":[34,88],"w":[47,88],"p":[48,86],"k":[62,70],"a":[74,88],"t":[80,89]},"b":{"h":[16,64],"s":[23,71.5],"e":[37,71],"w":[50,70],"p":[48,86],"k":[62,70],"a":[74,88],"t":[80,89]},"hand":0},"lleg":{"a":{"h":[84,85],"s":[75,86],"e":[61,89],"w":[48,90],"p":[48,86],"k":[28,86],"a":[9,87]},"b":{"h":[84,85],"s":[75,86],"e":[61,89],"w":[48,90],"p":[48,86],"k":[46,66],"a":[45,46]},"hand":0},"bridge":{"a":{"h":[89.5,86],"s":[80,88],"p":[52,86.5],"k":[42.9,104.3],"a":[30,89],"t":[36,89.5],"e":[66,90],"w":[53,90]},"b":{"h":[89.5,86],"s":[80,88],"p":[54.5,99.6],"k":[36.3,108.0],"a":[30,89],"t":[36,89.5],"e":[66,90],"w":[53,90]},"hand":0},"thrust":{"a":{"h":[84,58],"s":[76,62],"p":[56,84],"k":[52.6,103.7],"a":[38,90],"t":[44,91],"w":[57,79],"e":[63.1,67.5]},"b":{"h":[84,58],"s":[76,62],"p":[62.3,86.4],"k":[52.5,103.8],"a":[38,90],"t":[44,91],"w":[63.3,81.4],"e":[63.5,68.4]},"hand":"w","box":[70,64,92,92]},"legcurl":{"a":{"h":[84,63],"s":[74,66],"e":[82,77],"w":[94,74],"p":[46,68],"k":[26,68],"a":[6,68],"t":[4,62]},"b":{"h":[84,63],"s":[74,66],"e":[82,77],"w":[94,74],"p":[46,68],"k":[26,68],"a":[26,48],"t":[20,46]},"hand":0,"bench":[2,74,88,74],"pad":1},"backext":{"a":{"h":[69.0,82.9],"s":[64.0,74.2],"p":[50,50],"k":[35.9,64.1],"a":[21.7,78.3],"t":[18.7,81.3],"e":[53.6,68.2],"w":[55.3,78.1]},"b":{"h":[76.9,23.1],"s":[69.8,30.2],"p":[50,50],"k":[35.9,64.1],"a":[21.7,78.3],"t":[18.7,81.3],"e":[66.7,41.8],"w":[75.8,37.6]},"hand":0,"bench":[47,61,61,47]},"fold":{"a":{"h":[50,12],"s":[50,22],"e":[50,36],"w":[50,49],"p":[50,50],"k":[51,70],"a":[50,90],"t":[57,91]},"b":{"h":[66.6,84.1],"s":[63.1,74.7],"e":[64.7,88.6],"w":[52,86],"p":[50,50],"k":[51,70],"a":[50,90],"t":[57,91]},"hand":0},"splank":{"a":null,"b":{"h":[77.0,55.7],"s":[68,60],"e":[68,74],"w":[68,87],"p":[42.7,71.9],"k":[24.6,80.5],"a":[6.5,89],"t":[5.5,91],"e2":[68,46],"w2":[68,33]},"hand":0},"punch":{"a":{"h":[56,15.5],"s":[53,25],"e":[66.5,28.8],"w":[61,17],"e2":[65.9,30.5],"w2":[57,21],"p":[48,52],"k":[55.0,71.0],"a":[62,90],"t":[69,91],"k2":[41.5,71.0],"a2":[35,90],"t2":[41,91]},"b":{"h":[56,15.5],"s":[53,25],"e":[67.0,25.9],"w":[79,21],"e2":[65.9,30.5],"w2":[57,21],"p":[48,52],"k":[55.0,71.0],"a":[62,90],"t":[69,91],"k2":[41.5,71.0],"a2":[35,90],"t2":[41,91]},"hand":"w","gl":1},"sprawl":{"a":{"h":[62.9,29.1],"s":[57.1,37.3],"e":[60.0,51.0],"w":[72,46],"p":[44,62],"k":[61.9,70.9],"a":[56,90],"t":[63,91],"k2":[56.0,78.0],"a2":[40,90],"t2":[47,91]},"b":{"h":[76.7,62.7],"s":[68.7,68.5],"e":[62.5,81.1],"w":[72,90],"p":[46,85],"k":[26.2,87.8],"a":[6.2,89.2],"t":[4.2,91.5],"k2":[26.2,87.8],"a2":[6.2,89.2],"t2":[4.2,91.5]},"hand":0},"swim":{"a":{"h":[76.4,50.8],"s":[68,52],"e":[79.9,52.8],"w":[90.5,52.8],"e2":[56.3,49.9],"w2":[50,59],"p":[44.3,53.7],"k":[27.3,54.3],"a":[10.3,54.8],"t":[5.3,55.8]},"b":{"h":[76.4,50.8],"s":[68,52],"e":[56.7,55.7],"w":[47,61],"e2":[67.0,40.1],"w2":[77.6,37.3],"p":[44.3,53.7],"k":[27.3,54.3],"a":[10.3,51.8],"t":[5.3,52.8]},"hand":0,"water":47,"noground":1},"mbthrow":{"a":{"h":[48,16.3],"s":[46,26],"e":[40.8,39.5],"w":[36,52],"p":[48,53],"k":[58.4,70.1],"a":[60,90],"t":[67,91],"k2":[48.5,73.0],"a2":[38,90],"t2":[44,91]},"b":{"h":[57,16.5],"s":[54,26],"e":[67.2,30.6],"w":[80,33],"p":[48,53],"k":[58.4,70.1],"a":[60,90],"t":[67,91],"k2":[48.5,73.0],"a2":[38,90],"t2":[44,91]},"hand":"w","wall":[94,-6,94,92]},"rope":{"a":{"h":[50,12],"s":[50,22],"e":[54,35],"w":[60,44],"p":[50,50],"k":[51,70],"a":[50,89],"t":[55,91]},"b":{"h":[50,6],"s":[50,16],"e":[54,29],"w":[60,38],"p":[50,44],"k":[51,64],"a":[50,83],"t":[55,85]},"hand":0,"rope":1},"nordic":{"a":{"h":[44,30],"s":[44,40],"e":[47.4,53.6],"w":[58,46],"p":[44,68],"k":[44,88],"a":[24,88],"t":[20,85]},"b":{"h":[85.0,47.0],"s":[77.9,54.1],"e":[74.6,67.7],"w":[86,74],"p":[58.1,73.9],"k":[44,88],"a":[24,88],"t":[20,85]},"hand":0,"pad":1},"pallof":{"a":{"e":[47.0,36.7],"w":[60,36],"h":[50,13],"s":[50,23],"p":[50,51],"k":[53,70],"a":[50,90],"t":[57,91]},"b":{"e":[63.5,28.7],"w":[76,34],"h":[50,13],"s":[50,23],"p":[50,51],"k":[53,70],"a":[50,90],"t":[57,91]},"hand":0,"cable":[99,34]},"climbup":{"a":{"h":[64.5,20.6],"s":[61.9,30.3],"e":[62.7,16.3],"w":[75,12],"e2":[69.2,18.3],"w2":[75,30],"p":[58,58],"k":[53.2,77.4],"a":[73,80],"t":[77,81],"k2":[54.1,77.6],"a2":[68,92],"t2":[74,92]},"b":{"h":[67.0,6.4],"s":[64.9,16.2],"e":[67.1,2.3],"w":[75,-8],"e2":[66.4,2.2],"w2":[75,12],"p":[62,44],"k":[61.0,64.0],"a":[73,80],"t":[77,81],"k2":[52.2,61.4],"a2":[72,64],"t2":[77,65]},"hand":0,"wall":[79,-12,79,92],"holds":[[77,-8],[77,12],[77,30],[77,64],[77,81]]}};
+ for(const k in F)PAT[k]=Object.assign({},PAT[k]||{},F[k]);
+ PAT.down.b=Object.assign({},PAT.down.b,{"e":[40.4,27.2],"w":[52,33],"p":[46,66],"k":[62,66],"a":[62,88],"t":[68,89],"s":[46,40],"h":[48,30]});
+ PAT.legpress.a=Object.assign({},PAT.legpress.a,{"e":[30,68],"w":[41,73]});PAT.legpress.b=Object.assign({},PAT.legpress.b,{"e":[30,68],"w":[41,73]});
+ /* v13 : bras au-dessus de la tête décalés pour ne plus traverser la tête */
+ const U=(k,f,o)=>{PAT[k][f]=Object.assign({},PAT[k][f],o)};
+ U('ohp','b',{h:[45.5,13],e:[53,8.3],w:[54,-4.7]});
+ U('seatp','b',{h:[42,15],e:[49,10.3],w:[50,-2.7]});
+ U('down','a',{h:[42,31],e:[49,26.3],w:[50,13.3]});U('down','b',{h:[48,30],e:[46,54],w:[51,42]});
+ U('ohtri','a',{h:[55,14.5],e:[47,8.3],w:[38,17.7]});U('ohtri','b',{h:[55,14.5],e:[47,8.3],w:[45,-4.6]});
+ U('jump','b',{h:[45.5,5.5],e:[54,0.6],w:[57,-12]});U('burpee','b',{h:[45.5,5.5],e:[54,0.6],w:[57,-12]});
+ U('incl','b',{e:[53,54.6],w:[56,42]});
+ U('quad4','b',{h:[72,60],e:[79.9,67],w:[92.9,66]});
+ PAT.hleg={a:{h:[44.5,8.5],s:[50,16.5],e:[52.6,2.75],w:[55,-10],p:[50,44.5],k:[50,64.5],a:[50,84.5]},b:{h:[44.5,8.5],s:[50,16.5],e:[52.6,2.75],w:[55,-10],p:[50,44.5],k:[69.5,48],a:[89.5,48]},hand:0,topbar:[30,-10,70,-10]};
+ U('sq','a',{e:[40,33],w:[44,25]});
+ PAT.bridge.a=Object.assign({},PAT.bridge.a,{p:[52,86.5],k:[39,71.3],a:[32,90],t:[26,91.5]});PAT.bridge.b=Object.assign({},PAT.bridge.b,{p:[54.7,76],k:[35.5,70.3],a:[32,90],t:[26,91.5]});
+ PAT.thrust.a=Object.assign({},PAT.thrust.a,{h:[84,58],s:[76,62],p:[58.7,84],k:[40.9,74.9],a:[29,91],t:[23,92],e:[72.2,75.5],w:[60,80]});PAT.thrust.b=Object.assign({},PAT.thrust.b,{h:[84,58],s:[76,62],p:[49,70],k:[29,71],a:[29,91],t:[23,92],e:[63.9,69],w:[51,67]});
+ PAT.dip.par=[38,45,64,45];PAT.dip.a=Object.assign({},PAT.dip.a,{h:[55,14],s:[50,22],e:[48,33],w:[50,44],p:[48,50],k:[47,70],a:[30,80]});PAT.dip.b=Object.assign({},PAT.dip.b,{h:[57,25],s:[52,35],e:[63,43.7],w:[50,44],p:[50,63],k:[47,82.8],a:[28,77]});
+ PAT.mbpass={a:{h:[50,16.3],s:[48,26],e:[47.8,40],w:[58,32],p:[48,53],k:[58.4,70.1],a:[60,90],t:[67,91],k2:[48.5,73],a2:[38,90],t2:[44,91]},b:{h:[51,16.3],s:[48,26],e:[62,26],w:[75,26],p:[48,53],k:[58.4,70.1],a:[60,90],t:[67,91],k2:[48.5,73],a2:[38,90],t2:[44,91]},hand:'w',wall:[94,-6,94,92]};
+ PAT.pull={fr:1,a:FR({h:[50,13.8],s1:[42,23.8],s2:[58,23.8],e1:[37.9,10.4],e2:[62.1,10.4],w1:[34,-2],w2:[66,-2],p1:[46,51.8],p2:[54,51.8],k1:[45,69],k2:[55,69],a1:[46,82],a2:[54,82]}),b:FR({h:[50,-8],s1:[42,2],s2:[58,2],e1:[31,10.6],e2:[69,10.6],w1:[34,-2],w2:[66,-2],p1:[46,30],p2:[54,30],k1:[45,47],k2:[55,47],a1:[46,60],a2:[54,60]}),hand:0,topbar:[24,-2,76,-2]};
+ PAT.hang={fr:1,b:PAT.pull.a,hand:0,topbar:[24,-2,76,-2]};
+})();
+const L=(a,b,c='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"${c}/>`;
+const figFrV=p=>{const ms=[(p.s1[0]+p.s2[0])/2,(p.s1[1]+p.s2[1])/2],mp=[(p.p1[0]+p.p2[0])/2,(p.p1[1]+p.p2[1])/2];return{n0:[p.h[0],p.h[1]+6],n1:[ms[0],ms[1]+2],ms,mp}};
+function figBody(p,fr){
+ if(fr){let s=`<circle cx="${p.h[0]}" cy="${p.h[1]}" r="6.5"/>`;
+  const V=figFrV(p);s+=L(V.n0,V.n1)+L(p.s1,p.s2)+L(V.ms,V.mp)+L(p.p1,p.p2);
+  s+=L(p.s1,p.e1)+L(p.e1,p.w1)+L(p.s2,p.e2)+L(p.e2,p.w2)+L(p.p1,p.k1)+L(p.k1,p.a1)+L(p.p2,p.k2)+L(p.k2,p.a2);return s}
+ let s=`<circle cx="${p.h[0]}" cy="${p.h[1]}" r="6.5"/>`+L(p.s,p.p);
+ if(p.k2)s+=L(p.p,p.k2)+L(p.k2,p.a2)+(p.t2?L(p.a2,p.t2):'');
+ s+=L(p.p,p.k)+L(p.k,p.a)+(p.t?L(p.a,p.t):'');
+ if(p.e2)s+=L(p.s,p.e2)+L(p.e2,p.w2);
+ s+=L(p.s,p.e)+L(p.e,p.w);return s}
+function prop(eq,pt,c){if(!pt)return'';const[x,y]=pt;
+ if(eq==='bar')return `<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="${c}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="1.6" fill="${c}" stroke="none"/>`;
+ if(eq==='db')return `<rect x="${x-6}" y="${y-2.2}" width="12" height="4.4" rx="2" fill="${c}" stroke="none"/><rect x="${x-7}" y="${y-4}" width="3.4" height="8" rx="1" fill="${c}" stroke="none"/><rect x="${x+3.6}" y="${y-4}" width="3.4" height="8" rx="1" fill="${c}" stroke="none"/>`;
+ if(eq==='kb')return `<circle cx="${x}" cy="${y+6}" r="5.5" fill="${c}" stroke="none"/><path d="M${x-3.5} ${y+2}Q${x} ${y-4} ${x+3.5} ${y+2}" fill="none" stroke="${c}" stroke-width="2"/>`;
+ if(eq==='plate')return `<circle cx="${x}" cy="${y}" r="6" fill="none" stroke="${c}" stroke-width="2.6"/>`;
+ if(eq==='ball')return `<circle cx="${x}" cy="${y}" r="6" fill="${c}" stroke="none" opacity=".85"/>`;
+ return''}
+const FIG_RM=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FIG_KS='dur="2.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"';
+const FIG_FB={e2:'e',w2:'w',k2:'k',a2:'a',t2:'t'};
+const figJ=(p,n)=>p?(p[n]||(FIG_FB[n]?p[FIG_FB[n]]:null)):null;
+const figAv=(att,v0,v1)=>Math.abs(v0-v1)<.05?'':`<animate attributeName="${att}" values="${v0};${v1};${v0}" ${FIG_KS}/>`;
+const figAL=(a0,b0,a1,b1,extra='')=>`<line x1="${a1[0]}" y1="${a1[1]}" x2="${b1[0]}" y2="${b1[1]}"${extra}>${figAv('x1',a0[0],a1[0])}${figAv('y1',a0[1],a1[1])}${figAv('x2',b0[0],b1[0])}${figAv('y2',b0[1],b1[1])}</line>`;
+const figMove=(p0,p1,inner)=>{const dx=+(p0[0]-p1[0]).toFixed(1),dy=+(p0[1]-p1[1]).toFixed(1);if(!dx&&!dy)return inner;return`<g><animateTransform attributeName="transform" type="translate" values="${dx} ${dy};0 0;${dx} ${dy}" ${FIG_KS}/>${inner}</g>`};
+function figBodyAnim(a,b,fr){
+ let s=`<circle cx="${b.h[0]}" cy="${b.h[1]}" r="6.5">${figAv('cx',a.h[0],b.h[0])}${figAv('cy',a.h[1],b.h[1])}</circle>`;
+ const segs=fr?[['s1','e1'],['e1','w1'],['s2','e2'],['e2','w2'],['p1','k1'],['k1','a1'],['p2','k2'],['k2','a2'],['s1','s2'],['p1','p2']]:[['s','p'],['p','k2'],['k2','a2'],['a2','t2'],['p','k'],['k','a'],['a','t'],['s','e2'],['e2','w2'],['s','e'],['e','w']];
+ if(fr){const A=figFrV(a),B=figFrV(b);s+=figAL(A.n0,A.n1,B.n0,B.n1)+figAL(A.ms,A.mp,B.ms,B.mp)}
+ for(const[x,y]of segs){if(!fr&&!(b[x]||a[x])&&!b[y])continue;if(!fr&&!b[y]&&!a[y])continue;if(!fr&&(y==='k2'||y==='e2')&&!b[y]&&!a[y])continue;
+  const a0=figJ(a,x),b0=figJ(a,y),a1=figJ(b,x),b1=figJ(b,y);if(!a0||!b0||!a1||!b1)continue;s+=figAL(a0,b0,a1,b1)}
+ return s}
+function figSVG(pid,eq,size,still){const d=PAT[pid];if(!d)return'';const fr=!!d.fr;const ink='currentColor',acc='var(--acc,#ff5b3a)';
+ const end=d.b,beg=d.a,anim=!!(beg&&!still&&!FIG_RM);
+ let s=`<svg class="fig" viewBox="0 -14 100 110" width="${size||64}" height="${size||64}" aria-hidden="true"${anim?' data-anim="1"':''}><g stroke-linecap="round" stroke-linejoin="round">`;
+ if(!d.noground)s+=`<line x1="2" y1="92" x2="98" y2="92" stroke="${ink}" stroke-width="1.2" opacity=".35"/>`;
+ if(d.water!=null){const y=d.water;s+=`<path d="M0 ${y} q6 -3 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0" fill="none" stroke="#5ab4e6" stroke-width="2" opacity=".8"/><rect x="0" y="${y}" width="100" height="${96-y}" fill="#5ab4e6" opacity=".08"/>`}
+ const g=(x)=>`<g fill="none" stroke="${ink}" stroke-width="2.4" opacity=".55">${x}</g>`;
+ if(d.bench)s+=g(L([d.bench[0],d.bench[1]],[d.bench[2],d.bench[3]],' stroke-width="4"')+(d.bench[1]===d.bench[3]?L([d.bench[0]+6,d.bench[1]],[d.bench[0]+6,92])+L([d.bench[2]-6,d.bench[3]],[d.bench[2]-6,92]):L([d.bench[0],d.bench[1]],[d.bench[0],92])));
+ if(d.box)s+=`<rect x="${d.box[0]}" y="${d.box[1]}" width="${d.box[2]-d.box[0]}" height="${d.box[3]-d.box[1]}" fill="none" stroke="${ink}" stroke-width="2" opacity=".5"/>`;
+ if(d.topbar)s+=g(L([d.topbar[0],d.topbar[1]],[d.topbar[2],d.topbar[3]],' stroke-width="3"'));
+ if(d.par)s+=g(L([d.par[0],d.par[1]],[d.par[2],d.par[3]],' stroke-width="3"')+L([d.par[0]+4,d.par[1]],[d.par[0]+4,92])+L([d.par[2]-4,d.par[1]],[d.par[2]-4,92]));
+ if(d.wall)s+=g(L([d.wall[0],d.wall[1]],[d.wall[2],d.wall[3]],' stroke-width="3"'));
+ if(d.holds)for(const h of d.holds)s+=`<circle cx="${h[0]}" cy="${h[1]}" r="2.6" fill="${acc}" opacity=".75"/>`;
+ if(d.seat)s+=g(`<polyline points="${d.seat.map(p=>p.join(',')).join(' ')}" stroke-width="3.5"/>`);
+ if(d.bike)s+=`<g fill="none" stroke="${ink}" stroke-width="2" opacity=".55"><circle cx="24" cy="78" r="12"/><circle cx="78" cy="78" r="12"/><polyline points="24,78 42,48 50,76 24,78"/><polyline points="50,76 68,44 78,78"/><line x1="64" y1="42" x2="70" y2="42"/><line x1="38" y1="46" x2="46" y2="46"/></g>`;
+ if(d.rail)s+=g(L([10,86],[80,86],' stroke-width="3"')+L([76,74],[76,90]));
+ if(d.rope)s+=anim?`<ellipse cx="50" cy="48" rx="17" ry="46" fill="none" stroke="${acc}" stroke-width="1.6" stroke-dasharray="3 3" opacity=".7"><animate attributeName="ry" values="46;40;46" ${FIG_KS}/></ellipse>`:`<ellipse cx="50" cy="48" rx="17" ry="46" fill="none" stroke="${acc}" stroke-width="1.6" stroke-dasharray="3 3" opacity=".7"/>`;
+ if(d.cable){const w=end.w||end.w1,w0=beg?(beg.w||beg.w1):w;s+=anim?`<line x1="${d.cable[0]}" y1="${d.cable[1]}" x2="${w[0]}" y2="${w[1]}" stroke="${ink}" stroke-width="1" opacity=".55" stroke-dasharray="2 2">${figAv('x2',w0[0],w[0])}${figAv('y2',w0[1],w[1])}</line>`:`<line x1="${d.cable[0]}" y1="${d.cable[1]}" x2="${w[0]}" y2="${w[1]}" stroke="${ink}" stroke-width="1" opacity=".55" stroke-dasharray="2 2"/>`}
+ if(anim)s+=`<g fill="none" stroke="${ink}" stroke-width="3.4">${figBodyAnim(beg,end,fr)}</g>`;
+ else{if(beg)s+=`<g fill="none" stroke="${ink}" stroke-width="3" opacity=".22">${figBody(beg,fr)}</g>`;s+=`<g fill="none" stroke="${ink}" stroke-width="3.4">${figBody(end,fr)}</g>`}
+ if(d.plate){const pl=`<line x1="${end.t[0]-2}" y1="${end.t[1]-12}" x2="${end.t[0]+8}" y2="${end.t[1]+12}" stroke="${ink}" stroke-width="4" opacity=".6"/>`;s+=anim?figMove(beg.t,end.t,pl):pl}
+ if(d.pad&&end.a){const pd=`<circle cx="${end.a[0]}" cy="${end.a[1]}" r="3.5" fill="${ink}" opacity=".5"/>`;s+=anim&&beg.a?figMove(beg.a,end.a,pd):pd}
+ if(d.gl){for(const n of ['w','w2']){if(!end[n])continue;const gv=`<circle cx="${end[n][0]}" cy="${end[n][1]}" r="4.6" fill="${acc}"/>`;s+=anim&&beg[n]?figMove(beg[n],end[n],gv):gv}}
+ else if(d.hand&&eq&&eq!=='pdc'){const keys=fr?['w1','w2']:['w'];
+  if(beg&&!fr&&!anim)s+=`<g opacity=".3">${prop(eq,beg.w,acc)}</g>`;
+  for(const kk of keys){const pt=end[kk];if(!pt)continue;s+=anim&&beg[kk]?figMove(beg[kk],pt,prop(eq,pt,acc)):prop(eq,pt,acc)}}
+ return s+'</g></svg>'}
+/* Pause des animations hors de l'écran */
+if(!FIG_RM&&typeof IntersectionObserver==='function'&&typeof MutationObserver==='function'){
+ const figIO=new IntersectionObserver(es=>{for(const e of es){try{e.isIntersecting?e.target.unpauseAnimations():e.target.pauseAnimations()}catch(_){}}});
+ new MutationObserver(ms=>{for(const m of ms)for(const nd of m.addedNodes){if(nd.nodeType!==1)continue;const l=nd.matches&&nd.matches('svg.fig[data-anim]')?[nd]:nd.querySelectorAll?nd.querySelectorAll('svg.fig[data-anim]'):[];for(const v of l)figIO.observe(v)}}).observe(document.documentElement,{childList:true,subtree:true})}
+
+/* Carte des muscles (face / dos) */
+const MZ={
+ pec:['f','M40 27 Q50 24 50 30 L50 36 Q44 38 39 34 Z M60 27 Q50 24 50 30 L50 36 Q56 38 61 34 Z'],
+ del:['f','M34 24 Q39 21 41 26 L39 33 Q34 31 34 24 Z M66 24 Q61 21 59 26 L61 33 Q66 31 66 24 Z'],
+ delB:['b','M34 24 Q39 21 41 26 L39 33 Q34 31 34 24 Z M66 24 Q61 21 59 26 L61 33 Q66 31 66 24 Z'],
+ bic:['f','M33 34 L38 35 L37 46 L32 45 Z M67 34 L62 35 L63 46 L68 45 Z'],
+ avb:['f','M31 47 L37 48 L35 60 L30 59 Z M69 47 L63 48 L65 60 L70 59 Z'],
+ abs:['f','M45 38 L55 38 L55 56 L45 56 Z'],
+ obl:['f','M40 39 L44 39 L44 55 L41 54 Z M60 39 L56 39 L56 55 L59 54 Z'],
+ quad:['f','M41 60 L49 60 L48 80 L42 80 Z M59 60 L51 60 L52 80 L58 80 Z'],
+ add:['f','M48 60 L50 62 L52 60 L51 72 L49 72 Z'],
+ tib:['f','M42 84 L47 84 L46 98 L43 98 Z M58 84 L53 84 L54 98 L57 98 Z'],
+ trap:['b','M42 20 L50 17 L58 20 L56 27 L50 34 L44 27 Z'],
+ dors:['b','M40 28 L48 34 L48 48 L42 44 Z M60 28 L52 34 L52 48 L58 44 Z'],
+ lomb:['b','M46 48 L54 48 L54 56 L46 56 Z'],
+ tri:['b','M33 34 L38 35 L37 46 L32 45 Z M67 34 L62 35 L63 46 L68 45 Z'],
+ fes:['b','M41 57 L50 57 L50 66 Q44 68 41 64 Z M59 57 L50 57 L50 66 Q56 68 59 64 Z'],
+ isch:['b','M41 67 L49 67 L48 82 L42 82 Z M59 67 L51 67 L52 82 L58 82 Z'],
+ mol:['b','M42 84 L47 84 L46 98 L43 98 Z M58 84 L53 84 L54 98 L57 98 Z'],
+ abd:['b','M39 56 L42 56 L42 66 L39 64 Z M61 56 L58 56 L58 66 L61 64 Z']
+};
+const SIL='M50 4a6 6 0 1 1 0 12a6 6 0 1 1 0-12M44 18h12l10 5l3 22l2 15h-4l-3-14l-2-10v12l2 18l-1 18l1 16h-7l-1-16l-2-16l-2 16l-1 16h-7l1-16l-1-18l2-18v-12l-2 10l-3 14h-4l2-15l3-22z';
+function mapSVG(prim,sec,size){const z=(side)=>{let s='';for(const[k,[sd,d]]of Object.entries(MZ)){if(sd!==side)continue;const c=prim.includes(k)?'var(--acc,#ff5b3a)':sec.includes(k)?'var(--g,#f2a900)':null;if(c)s+=`<path d="${d}" fill="${c}"/>`}return s};
+ const body=`<path d="${SIL}" fill="currentColor" opacity=".16"/>`;
+ return `<svg class="map" viewBox="0 0 200 104" width="${size||64}" height="${(size||64)*0.52}" aria-hidden="true"><g>${body}${z('f')}</g><g transform="translate(100 0)">${body}${z('b')}</g></svg>`}
+
+/* Exercices du programme -> pictogramme (partagé par le programme et la séance du jour) */
+const SLOTFIG={squat:['sq','bar',['quad','fes'],['add','lomb']],dc:['bench','bar',['pec'],['del','tri']],dl:['hinge','bar',['lomb','fes','isch'],['dors','trap','quad']],rdl:['rdl','db',['isch','fes'],['lomb']],row:['row','db',['dors'],['bic','delB']],ohp:['ohp','db',['del'],['tri','trap']],pull:['pull','pdc',['dors'],['bic','delB']],incl:['incl','db',['pec'],['del','tri']],dips:['dip','pdc',['pec','tri'],['del']],lunge:['lunge','db',['quad','fes'],['add','isch']],split:['split','db',['quad','fes'],['add']],hip:['thrust','bar',['fes'],['isch']],face:['face','cable',['delB'],['trap']],curl:['curl','db',['bic'],['avb']],plank:['plank','pdc',['abs'],['del','fes']],abs:['crunch','pdc',['abs'],[]]};
+const SLOTHOME={mbpass:'push',squat:'sq',dc:'push',dl:'rdl',rdl:'rdl',row:'row',ohp:'push',incl:'push',dips:'dip',lunge:'lunge',split:'split',hip:'bridge',face:'rfly',curl:'curl',legcurl:'bridge',calf:'calf',lat:'lat',carry:'carry',swing:'swing'};
+const figOf=(o,home,size)=>{const f=SLOTFIG[o.s]||['sq','pdc',[],[]];return figSVG(home&&SLOTHOME[o.s]?SLOTHOME[o.s]:f[0],home?(o.s==='curl'?'band':'pdc'):f[1],size)};
+window.SLOTFIG=SLOTFIG;
+</script>
+<script>
+/* Sports proposés, familles et programmes spécifiques (données globales) */
+/* [valeur, nom, groupe, MET (Compendium 2024), famille, nom court]
+   Arts martiaux : moyenne entre « rythme lent » (5,3) et « rythme modéré » (10,3), car une séance mélange technique et combats. */
+const SPORTS=[
+ ['mus','Musculation classique (séries de 8 à 15)','Musculation et fitness',3.5,'str','Muscu'],
+ ['musI','Musculation lourde ou intense (force, bodybuilding)','Musculation et fitness',6.0,'str','Muscu'],
+ ['mix','Muscu + cardio','Musculation et fitness',5.75,'str','Muscu'],
+ ['cir','Cross-training, CrossFit, circuit training','Musculation et fitness',7.5,'str','Cross-training'],
+ ['cali','Street workout, calisthenics','Musculation et fitness',6.0,'str','Street workout'],
+ ['run','Course à pied, running','Endurance',8.0,'run','Course'],
+ ['trail','Trail','Endurance',9.3,'trail','Trail'],
+ ['bike','Vélo','Endurance',7.0,'bike','Vélo'],
+ ['swim','Natation','Endurance',6.0,'swim','Natation'],
+ ['tri','Triathlon','Endurance',8.0,'tri','Triathlon'],
+ ['boxe','Boxe anglaise','Sports de combat',7.8,'strike','Boxe'],
+ ['kick','Kickboxing, muay-thaï, boxe française','Sports de combat',7.3,'strike','Kickboxing'],
+ ['karate','Karaté, taekwondo','Sports de combat',7.8,'strike','Karaté'],
+ ['mma','MMA','Sports de combat',7.8,'mma','MMA'],
+ ['lutte','Lutte','Sports de combat',6.0,'grap','Lutte'],
+ ['jjb','Jiu-jitsu brésilien (JJB)','Sports de combat',7.8,'grap','JJB'],
+ ['grap','Grappling, no-gi','Sports de combat',7.8,'grap','Grappling'],
+ ['judo','Judo','Sports de combat',8.3,'grap','Judo'],
+ ['fight','Autre sport de combat','Sports de combat',7.8,'strike','Combat'],
+ ['foot','Football, futsal','Sports collectifs',7.0,'field','Foot'],
+ ['hand','Handball','Sports collectifs',8.0,'field','Hand'],
+ ['rugby','Rugby','Sports collectifs',8.3,'rugby','Rugby'],
+ ['basket','Basket','Sports collectifs',8.0,'court','Basket'],
+ ['volley','Volley','Sports collectifs',6.0,'court','Volley'],
+ ['team','Autre sport collectif','Sports collectifs',7.0,'field','Sport co'],
+ ['raq','Tennis, padel, badminton, squash','Autres sports',6.8,'court','Raquette'],
+ ['esc','Escalade, bloc','Autres sports',8.0,'climb','Escalade'],
+ ['rando','Randonnée, marche nordique','Autres sports',6.0,'hike','Rando'],
+ ['ski','Ski, snowboard','Autres sports',6.3,'hike','Ski'],
+ ['danse','Danse','Autres sports',5.0,'flex','Danse'],
+ ['gym','Gymnastique','Autres sports',3.8,'flex','Gym'],
+ ['yoga','Yoga, pilates, mobilité','Autres sports',2.8,'flex','Yoga'],
+ ['x','Autre sport ou je ne sais pas','Autres sports',5.0,'gen','Sport']
+];
+const SPK=Object.fromEntries(SPORTS.map(s=>[s[0],{v:s[0],n:s[1],g:s[2],met:s[3],f:s[4],sn:s[5]}]));
+
+/* Exercices de préparation physique (en plus de ceux de la muscu).
+   p : [séries, consigne de charge, repos], fonction du niveau (1 à 3) */
+const SPEX={
+ calf:{g:'Mollets debout (machine, presse ou haltères)',h:'Mollets sur une marche, sur une jambe',p:l=>[`${l<2?2:3} × 12 à 15`,'montée et descente lentes, 2 reps en réserve','1 min'],fig:['calf','db',['mol'],[]]},
+ lat:{g:'Élévations latérales aux haltères',h:"Élévations latérales avec 2 bouteilles d'eau",p:l=>[`${l<2?2:3} × 12 à 15`,'léger, 2 reps en réserve','1 min'],fig:['lat','db',['del'],['trap']]},
+ nordic:{g:'Nordic curl (ischios) : à genoux, chevilles bloquées, descends lentement',h:'Nordic curl : chevilles bloquées sous un canapé, descends lentement',p:l=>[l<2?'2 × 4 à 6':'3 × 5 à 8','descente lente de 3 à 5 s, rattrape-toi avec les mains','1 min 30'],fig:['nordic','pdc',['isch'],['fes']]},
+ pogo:{g:'Sauts pogo (petits sauts sur place, chevilles toniques)',h:'Sauts pogo (petits sauts sur place, chevilles toniques)',p:l=>[`${l<2?2:3} × 15 à 20 contacts`,'genoux presque tendus, contacts brefs','1 min'],fig:['rope','pdc',['mol'],['quad']]},
+ jumps:{g:'Sauts sur box (ou squat sauté)',h:'Squat sauté',p:l=>[`${l<2?3:4} × 5`,'explosif, réception souple et silencieuse','1 min 30'],fig:['jump','pdc',['quad','fes'],['mol']]},
+ splank:{g:'Gainage latéral',h:'Gainage latéral',p:l=>[`3 × ${l<2?'15 à 25':l<3?'25 à 40':'40 à 60'} s`,'par côté, corps bien aligné','45 s'],fig:['splank','pdc',['obl'],['abs','fes']]},
+ step:{g:'Montée sur banc (step-up) avec haltères',h:'Montée sur une chaise stable',p:l=>[`${l<2?2:3} × 8 à 10`,'par jambe, pousse avec la jambe du haut','1 min 30'],fig:['step','db',['quad','fes'],['isch']]},
+ mbthrow:{g:'Lancer de médecine-ball en rotation contre un mur',h:'Rotation explosive avec un sac lesté (sans lâcher)',p:l=>[`3 × ${l<2?5:6}`,'par côté, explosif, ballon de 3 à 6 kg','1 min 30'],fig:['mbthrow','ball',['obl'],['del','fes']]},
+ mbpass:{g:'Passe poitrine explosive au médecine-ball contre un mur',h:'Pompes explosives (mains qui décollent si tu peux)',p:l=>[`3 × ${l<2?5:6}`,'explosif, arrête dès que ça ralentit','1 min 30'],fig:['mbpass','ball',['pec','tri'],['del']]},
+ pallof:{g:'Pallof press à la poulie (anti-rotation)',h:'Pallof press avec un élastique (anti-rotation)',p:l=>['3 × 10','par côté, tiens 2 s bras tendus sans tourner','1 min'],fig:['pallof','cable',['obl','abs'],['del']]},
+ carry:{g:'Marche du fermier (haltères lourds)',h:'Marche du fermier (2 sacs lourds)',p:l=>['3 × 30 à 40 s','lourd, buste droit, épaules basses (30 à 40 m de marche)','1 min 30'],fig:['carry','db',['avb','trap'],['abs','fes']]},
+ hang:{g:'Suspension à la barre (prise de serviette si tu as un kimono)',h:'Suspension à une barre solide',p:l=>[`3 × ${l<2?'15 à 25':'30 à 45'} s`,'épaules engagées, pas relâchées','1 min 30'],fig:['hang','pdc',['avb'],['dors']]},
+ swing:{g:'Kettlebell swing',h:'Swing avec un sac à dos lesté',p:l=>['3 × 15','hanches explosives, dos plat','1 min'],fig:['swing','kb',['fes','isch'],['lomb']]},
+ sprawl:{g:'Sprawls (défense de jambes)',h:'Sprawls (défense de jambes)',p:l=>[`3 × ${l<2?6:10}`,'rapide, hanches au sol, remonte en garde','1 min'],fig:['sprawl','pdc',['abs','del'],['quad']]},
+ extrot:{g:"Rotation externe d'épaule à la poulie ou à l'élastique",h:"Rotation externe d'épaule avec un élastique",p:l=>['3 × 12 à 15','coude collé au corps, léger et contrôlé','45 s'],fig:['face','cable',['delB'],['trap']]},
+ hlegr:{g:'Relevés de jambes suspendu',h:'Relevés de jambes au sol',p:l=>[`3 × ${l<2?'6 à 8':'10 à 12'}`,'sans balancer','1 min'],fig:['hleg','pdc',['abs'],['avb']]},
+ pushup:{g:'Pompes',h:'Pompes',p:l=>[`${l<2?2:3} × ${l<2?'6 à 10':'12 à 20'}`,'corps gainé, poitrine près du sol','1 min'],fig:['push','pdc',['pec','tri'],['del','abs']]},
+ bound:{g:'Sauts latéraux (patineur)',h:'Sauts latéraux (patineur)',p:l=>['3 × 6','par côté, stabilise 1 s à chaque réception','1 min'],fig:['jump','pdc',['fes','quad'],['mol']]},
+ punch:{g:'Shadow boxing lesté (haltères de 1 kg)',h:'Shadow boxing',p:l=>[`${l<2?3:4} × 2 min`,'enchaînements rapides, garde haute','1 min'],fig:['punch','pdc',['del'],['abs']]}
+};
+
+/* Familles : séances du sport (par fréquence), renfo A/B, séances en plus, conseils */
+const LV3=(a,l)=>Array.isArray(a)?a[Math.max(0,Math.min(2,(l||1)-1))]:a;
+const SPFAM={
+ run:{n:'course à pied',fig:'run',
+  sess:[
+   {t:'Footing facile',b:[['Allure','tu peux parler en courant (endurance fondamentale)'],['Durée',['20 à 30 min, en alternant 2 min de course et 1 min de marche si besoin','35 à 45 min','45 à 60 min']]]},
+   {t:'Fractionné',b:[['Échauffement','15 min de footing + 4 accélérations'],['Corps',['6 × 1 min rapide, 2 min de marche ou de trot','6 × 3 min à allure 10 km, 2 min de trot','5 × 1 000 m à allure 5 à 10 km, 2 min de trot']],['Retour au calme','10 min de trot']]},
+   {t:'Sortie longue',b:[['Allure','très facile, plus lente que ton footing'],['Durée',['35 à 45 min','60 à 75 min','75 à 100 min']]]},
+   {t:'Footing + lignes droites',b:[['Corps','30 à 40 min facile, puis 6 accélérations progressives de 80 m'],['Récup','retour en marchant entre chaque']]},
+   {t:'Seuil',b:[['Échauffement','15 min de footing'],['Corps',['3 × 5 min « confortablement difficile », 2 min de trot','3 × 8 min à allure semi-marathon, 2 min de trot','2 × 15 min à allure semi-marathon, 3 min de trot']],['Retour au calme','10 min de trot']]},
+   {t:'Footing de récupération',b:[['Corps','25 à 30 min très facile'],['But','récupérer en bougeant']]}
+  ],
+  sc:[['squat','calf','hip','nordic','splank','pogo'],['split','rdl','step','calf','plank','jumps']],
+  cond:[{t:'Cardio sans impact',b:[['Corps','30 à 45 min de vélo, de natation ou de rameur, facile'],['But',"plus d'endurance sans choc pour les tendons"]]}],
+  tips:[['La règle des 80/20',"Environ 80 % de tes sorties en facile (tu peux parler), 20 % en intensité. C'est le schéma qu'on retrouve chez la plupart des coureurs d'endurance qui progressent.",'s20861519'],
+   ['Le renfo te rend plus économe',"2 séances de renfo par semaine améliorent l'économie de course : tu dépenses moins d'énergie à la même allure.",'s26694507'],
+   ['Monte le volume doucement','Ajoute peu de kilomètres d\'une semaine à l\'autre et garde une semaine plus légère toutes les 3 à 4 semaines.','prat']]},
+ trail:{n:'trail',fig:'run',base:'run',
+  sess:[
+   {t:'Footing facile sur sentier',b:[['Allure','tu peux parler, marche dans les montées raides'],['Durée',['30 min','45 à 60 min','60 à 75 min']]]},
+   {t:'Côtes',b:[['Échauffement','15 min de footing'],['Corps',['6 × 45 s en montée, retour en marchant','8 × 1 min en montée, retour en trottinant','10 × 1 min 30 en montée, retour en trottinant']],['Retour au calme','10 min de trot']]},
+   {t:'Sortie longue avec dénivelé',b:[['Allure','facile, marche active dans les côtes'],['Durée',['45 à 60 min','1 h 15 à 1 h 45','2 h à 3 h']],['Descentes','petits pas rapides, regard loin devant']]},
+   {t:'Fractionné',b:[['Échauffement','15 min de footing'],['Corps',['6 × 1 min rapide, 2 min de trot','6 × 3 min soutenu, 2 min de trot','5 × 4 min soutenu, 2 min de trot']],['Retour au calme','10 min de trot']]},
+   {t:'Footing de récupération',b:[['Corps','25 à 30 min très facile']]}
+  ],
+  sc:[['squat','step','calf','nordic','splank','pogo'],['split','rdl','calf','hip','plank','jumps']],
+  cond:[{t:'Marche rapide en côte',b:[['Corps','40 à 60 min de marche active en côte ou sur tapis incliné'],['But','les muscles du trail, sans les chocs de la course']]}],
+  tips:[['80/20 aussi en trail','La plupart de tes sorties restent faciles, même avec du dénivelé : marcher dans les côtes raides fait partie de la course.','s20861519'],
+   ['Prépare tes descentes','Les quadriceps travaillent en freinant dans les descentes : le renfo (squat, step-up, fentes) limite les courbatures.','s26694507'],
+   ['Chevilles et terrain',"Les sauts pogo et le gainage latéral préparent tes chevilles aux appuis instables.",'prat']]},
+ bike:{n:'vélo',fig:'bike',
+  sess:[
+   {t:'Sortie endurance',b:[['Allure','facile, tu peux parler, cadence de 85 à 95 tours/min'],['Durée',['45 min à 1 h','1 h 30 à 2 h','2 h à 3 h']]]},
+   {t:'Intervalles',b:[['Échauffement','15 min facile'],['Corps',['4 × 3 min fort, 3 min facile','5 × 4 min fort, 3 min facile','6 × 5 min fort, 3 min facile']],['Retour au calme','10 min facile']]},
+   {t:'Force en côte',b:[['Échauffement','15 min facile'],['Corps',['4 × 2 min en côte, gros braquet, cadence 50 à 60','6 × 2 min en côte, gros braquet, cadence 50 à 60','8 × 3 min en côte, gros braquet, cadence 50 à 60']],['Récup','descente tranquille entre chaque']]},
+   {t:'Sortie longue',b:[['Allure','facile et régulière, mange et bois toutes les 20 à 30 min'],['Durée',['1 h 30','2 h 30','3 h à 4 h']]]},
+   {t:'Sortie de récupération',b:[['Corps','45 min à 1 h très facile, petit braquet']]}
+  ],
+  sc:[['squat','rdl','split','plank','splank','row'],['hinge','step','calf','hip','plank','pallof']],
+  cond:[{t:'Footing facile',b:[['Corps','25 à 40 min facile'],['But','os et tendons sollicités par les impacts, ce que le vélo ne fait pas']]}],
+  tips:[['Surtout de l\'endurance facile','Comme en course, la majorité des heures se fait en facile, avec 1 à 2 séances intenses par semaine.','s20861519'],
+   ['Le dos et le gainage','Des heures penché sur le vélo : le gainage et le soulevé de terre roumain soulagent le bas du dos.','prat'],
+   ['Les impacts pour tes os','Le vélo ne porte pas ton poids : le renfo et un peu de course ou de sauts entretiennent tes os.','prat']]},
+ swim:{n:'natation',fig:'swim',
+  sess:[
+   {t:'Endurance et technique',b:[['Échauffement','200 à 400 m variés (crawl, dos, brasse)'],['Éducatifs','4 à 8 × 50 m : rattrapé, respiration tous les 3 temps, battements sur le côté'],['Corps',['6 × 100 m souple, 20 s de repos','4 × 300 m régulier, 30 s de repos','3 × 600 m régulier, 30 s de repos']],['Retour au calme','100 à 200 m souple']]},
+   {t:'Fractionné',b:[['Échauffement','300 m variés + 4 × 25 m progressifs'],['Corps',['8 × 50 m rapide, 30 s de repos','10 × 100 m soutenu, 20 s de repos','15 × 100 m soutenu, 15 s de repos']],['Retour au calme','200 m souple']]},
+   {t:'Vitesse et jambes',b:[['Échauffement','300 m variés'],['Corps',['6 × 25 m sprint, 40 s de repos + 4 × 50 m jambes avec planche','10 × 25 m sprint, 40 s de repos + 6 × 50 m jambes avec planche','12 × 25 m sprint, 30 s de repos + 8 × 50 m jambes avec planche']],['Retour au calme','200 m souple']]},
+   {t:'Pull-buoy et allonge',b:[['Corps',['4 × 100 m pull-buoy, 20 s de repos','4 × 200 m pull-buoy, 20 s de repos','5 × 300 m pull-buoy et plaquettes, 20 s de repos']],['Consigne','cherche à faire moins de mouvements de bras par longueur']]},
+   {t:'Nage de récupération',b:[['Corps',['500 m très souple','1 000 m très souple','1 500 m très souple']]]}
+  ],
+  sc:[['pull','row','extrot','squat','plank','jumps'],['pull','face','pushup','lunge','splank','hlegr']],
+  cond:[{t:'Cardio hors de l\'eau',b:[['Corps','30 à 40 min de footing ou de vélo facile'],['But','de l\'endurance qui porte ton poids, bon pour tes os']]}],
+  tips:[['La technique avant le volume',"En natation, mieux nager rapporte plus que nager plus : garde des éducatifs à chaque séance.",'prat'],
+   ['Protège tes épaules',"Le crawl sollicite beaucoup l'épaule : renforce l'arrière de l'épaule (rotation externe, face pull, rowing).",'prat'],
+   ['Les jambes et le gainage',"Départs, virages et position du corps dans l'eau : squat sauté et gainage t'aident directement.",'prat']]},
+ tri:{n:'triathlon',fig:'run',
+  sess:[
+   {t:'Natation : endurance et technique',fig:'swim',b:[['Corps',['6 × 100 m souple + éducatifs','4 × 300 m régulier + éducatifs','3 × 600 m régulier + éducatifs']]]},
+   {t:'Vélo : sortie endurance',fig:'bike',b:[['Durée',['1 h facile','1 h 30 à 2 h facile','2 h à 3 h facile']]]},
+   {t:'Course : footing facile',fig:'run',b:[['Durée',['25 à 30 min','40 min','50 min à 1 h']]]},
+   {t:'Enchaînement vélo puis course',fig:'bike',b:[['Corps',['40 min de vélo + 10 min de course','1 h de vélo + 15 à 20 min de course','1 h 30 de vélo + 30 min de course']],['But','habituer tes jambes au passage du vélo à la course']]},
+   {t:'Course : fractionné',fig:'run',b:[['Corps',['6 × 1 min rapide, 2 min de trot','6 × 3 min allure 10 km, 2 min de trot','5 × 1 000 m, 2 min de trot']]]},
+   {t:'Natation : fractionné',fig:'swim',b:[['Corps',['8 × 50 m rapide, 30 s de repos','10 × 100 m soutenu, 20 s de repos','15 × 100 m soutenu, 15 s de repos']]]}
+  ],
+  sc:[['squat','pull','calf','nordic','extrot','plank'],['split','row','rdl','step','splank','face']],
+  cond:[{t:'Natation de récupération',fig:'swim',b:[['Corps','800 à 1 200 m très souple']]}],
+  tips:[['Trois sports, une seule fatigue','Compte toutes tes séances ensemble : la majorité en facile, 2 à 3 séances intenses par semaine au total.','s20861519'],
+   ['Les enchaînements','Une fois par semaine ou toutes les deux semaines, enchaîne vélo puis course : la sensation de jambes lourdes diminue vite avec l\'habitude.','prat'],
+   ['Le renfo reste utile','Même avec beaucoup d\'heures, 1 à 2 séances de renfo courtes améliorent ton économie de course.','s26694507']]},
+ strike:{n:'sport de pieds-poings',fig:'punch',club:1,
+  sess:[
+   {t:'Technique, shadow et sac',b:[['Échauffement','3 × 3 min de corde à sauter, 1 min de repos'],['Shadow','3 rounds de 3 min : garde, déplacements, enchaînements propres'],['Sac',['4 rounds de 2 min, 1 min de repos','6 rounds de 3 min, 1 min de repos','8 rounds de 3 min, 1 min de repos']],['Fin','gainage 3 × 30 s']]},
+   {t:'Cardio rounds',b:[['Échauffement','10 min de corde et mobilité'],['Corps',['6 rounds de 2 min, 1 min de repos : corde, shadow rapide, sac','8 rounds de 3 min, 1 min de repos : corde, shadow rapide, sac, sprawls','10 rounds de 3 min, 1 min de repos : corde, shadow rapide, sac, sprawls']],['But','tenir le rythme d\'un combat']]},
+   {t:'Sparring encadré',b:[['Où','au club, avec un coach et tes protections'],['Consigne','intensité contrôlée, pas de K.-O. à l\'entraînement']]}
+  ],
+  sc:[['squat','dc','row','mbthrow','pallof','jumps'],['hinge','pull','split','mbpass','carry','splank']],
+  cond:[{t:'Footing facile',fig:'run',b:[['Allure','tu peux parler'],['Durée',['25 à 30 min','35 à 45 min','45 min à 1 h']],['But','un cœur endurant récupère mieux entre les rounds']]},{t:'Fractionné court',fig:'run',b:[['Échauffement','10 min de trot'],['Corps',['8 × 20 s vite, 40 s de marche','10 × 30 s vite, 30 s de marche','2 × 10 × 30 s vite, 30 s de marche, 3 min entre les blocs']],['Où','en course, sur un vélo ou au rameur']]}],
+  tips:[['La puissance vient du sol',"Un coup fort part des jambes et des hanches : squat, sauts et lancers en rotation sont les exercices qui comptent le plus.",'s26993133'],
+   ['Ton cardio en rounds','Entraîne-toi avec la durée de tes rounds (3 min) et la vraie récupération (1 min).','s26993133'],
+   ['Pas de perte de poids express','Fondre de plusieurs kilos en quelques jours (déshydratation) baisse tes performances et peut être dangereux : perds ton poids doucement avec ta diète.','prat']]},
+ grap:{n:'sport de préhension',fig:'sprawl',club:1,
+  sess:[
+   {t:'Technique et drills',b:[['Échauffement','10 min : crevettes, ponts, roulades, entrées de jambes à vide'],['Drills',['4 rounds de 3 min, 1 min de repos','6 rounds de 4 min, 1 min de repos','6 rounds de 5 min, 1 min de repos']],['Consigne','répète tes techniques de base avec un partenaire, sans forcer']]},
+   {t:'Cardio lutte',b:[['Échauffement','10 min de mobilité et crevettes'],['Corps',['4 × 3 min, 1 min de repos : swings, sprawls, crevettes, gainage','6 × 4 min, 1 min de repos : swings, sprawls, crevettes, ours','6 × 5 min, 1 min de repos : swings, sprawls, crevettes, ours, tirages élastique']],['But','tenir la durée de tes combats']]},
+   {t:'Randori ou combats encadrés',b:[['Où','au club, avec un coach'],['Consigne','tape tôt sur les clés et les étranglements']]}
+  ],
+  sc:[['dl','pull','split','hang','carry','splank'],['squat','row','ohp','swing','sprawl','plank']],
+  cond:[{t:'Footing ou vélo facile',fig:'run',b:[['Durée',['25 à 30 min','35 à 45 min','45 min à 1 h']],['Allure','tu peux parler']]},{t:'Fractionné court',fig:'run',b:[['Corps',['8 × 20 s vite, 40 s de marche','10 × 30 s vite, 30 s de marche','2 × 10 × 30 s vite, 30 s de marche']],['Où','en course, sur un vélo ou au rameur']]}],
+  tips:[['La force de tirage et le grip',"Tractions, rowing, suspensions et marche du fermier : tes mains et ton dos tiennent les saisies.",'s26993133'],
+   ['Le cardio du combat','Fais tes intervalles sur la durée de tes combats (5 à 6 min), avec peu de repos.','s26993133'],
+   ['Ton cou, en douceur','Pas de ponts de lutte chargés sans coach : renforce ton cou progressivement et seulement avec quelqu\'un qui sait le faire.','prat']]},
+ climb:{n:'escalade',fig:'climbup',club:1,
+  sess:[
+   {t:'Grimpe technique',b:[['Échauffement','15 min : mobilité des épaules, voies ou blocs très faciles, prises de plus en plus petites'],['Corps',['8 à 10 voies ou blocs faciles, en cherchant des pieds précis','10 à 15 voies ou blocs de ton niveau, en travaillant 1 mouvement difficile','projets à ta limite, 3 à 5 min de repos entre les essais']]]},
+   {t:'Endurance de continuité',b:[['Corps',['4 × 5 min de grimpe facile sans s\'arrêter','3 × 10 min de grimpe facile sans s\'arrêter','3 × 15 min de grimpe facile sans s\'arrêter']],['Consigne','tu dois pouvoir respirer calmement : pas de bras « tétanisés »']]},
+   {t:'Bloc puissance',b:[['Corps',['blocs à ta limite, 3 min de repos entre les essais, 45 min maximum','4 × 4 : 4 blocs enchaînés, 4 fois, 4 min de repos','4 × 4 sur des blocs plus durs + 20 min de projets']],['Consigne','arrête si la qualité baisse']]},
+   {t:'Poutre (doigts)',b:[['Qui',['pas de poutre la première année : tes tendons et tes poulies s\'adaptent plus lentement que tes muscles','poutre seulement si tu grimpes depuis 1 à 2 ans, sans douleur aux doigts','6 × 10 s de suspension sur une prise moyenne, 3 min de repos']],['Consigne','jamais à froid, jamais si un doigt fait mal']]}
+  ],
+  sc:[['pull','pushup','extrot','hlegr','squat','splank'],['row','ohp','face','hang','rdl','plank']],
+  cond:[{t:'Footing ou vélo facile',fig:'run',b:[['Durée','30 à 45 min'],['But','un cardio de base pour mieux récupérer']]}],
+  tips:[['Les antagonistes',"Tu tires beaucoup : pompes, développé et rotation externe équilibrent tes épaules.",'prat'],
+   ['Patience pour les doigts','Les tendons et les poulies des doigts se renforcent plus lentement que les muscles : monte la difficulté progressivement.','prat'],
+   ['Repos entre les séances dures','Laisse au moins 48 h entre deux séances de bloc ou de poutre intenses.','prat']]},
+ field:{n:'sport collectif',fig:'run',club:1,
+  sess:[
+   {t:'Entraînement avec ton équipe',b:[['Où','avec ton club'],['Consigne','suis ton coach, fais un vrai échauffement']]},
+   {t:'Sprints répétés',b:[['Échauffement','10 min de trot + gammes + 3 accélérations'],['Corps',['2 séries de 5 × 20 m, 30 s entre les sprints, 3 min entre les séries','2 séries de 6 × 30 m, 25 s entre les sprints, 3 min entre les séries','3 séries de 6 × 30 m, 20 s entre les sprints, 3 min entre les séries']],['Consigne','vraie vitesse, départs variés']]},
+   {t:'Intermittent 15/15',b:[['Échauffement','10 min de trot'],['Corps',['2 blocs de 6 min : 15 s vite, 15 s de trot','2 blocs de 8 min : 15 s vite, 15 s de trot','3 blocs de 10 min : 15 s vite, 15 s de trot']],['Récup','3 min de marche entre les blocs']]},
+   {t:'Appuis et changements de direction',b:[['Corps',['6 × slalom entre 5 plots, marche retour','8 × slalom + 6 × navettes 5-10-5 m','10 × slalom + 8 × navettes 5-10-5 m']]]}
+  ],
+  sc:[['squat','nordic','split','calf','plank','jumps'],['hinge','hip','step','bound','splank','pallof']],
+  cond:[{t:'Footing facile',fig:'run',b:[['Durée',['25 à 30 min','35 à 40 min','40 à 50 min']],['Allure','tu peux parler']]}],
+  tips:[['Le Nordic curl, ton assurance ischios','Les programmes qui incluent le Nordic curl divisent environ par deux les blessures aux ischios.','s_vandyk'],
+   ['Un échauffement de prévention','Les échauffements type FIFA 11+ (course, gainage, sauts, équilibre) réduisent les blessures d\'environ un tiers.','s28087568'],
+   ['Vitesse et répétitions','Ton sport, ce sont des sprints répétés : travaille la vitesse quand tu es frais, pas en fin de séance.','prat']]},
+ rugby:{n:'rugby',fig:'run',club:1,base:'field',
+  sess:[
+   {t:'Entraînement avec ton équipe',b:[['Où','avec ton club'],['Consigne','suis ton coach, échauffement complet avant les contacts']]},
+   {t:'Sprints répétés',b:[['Corps',['2 séries de 5 × 20 m','2 séries de 6 × 30 m','3 séries de 6 × 30 m']],['Récup','25 s entre les sprints, 3 min entre les séries']]},
+   {t:'Intermittent 15/15',b:[['Corps',['2 blocs de 6 min','2 blocs de 8 min','3 blocs de 10 min']],['Récup','3 min entre les blocs']]}
+  ],
+  sc:[['squat','dc','pull','nordic','carry','plank'],['dl','ohp','row','split','jumps','splank']],
+  cond:[{t:'Footing facile',fig:'run',b:[['Durée',['25 à 30 min','35 à 40 min','40 à 50 min']]]}],
+  tips:[['La force protège au contact','Squat, soulevé de terre, développé et tractions : un corps plus fort encaisse mieux les impacts.','prat'],
+   ['Le Nordic curl','Il divise environ par deux les blessures aux ischios.','s_vandyk'],
+   ['Récupère après les matchs','Le lendemain d\'un match, préfère une séance légère (vélo, mobilité) à une séance dure.','prat']]},
+ court:{n:'sport de terrain et de raquette',fig:'jump',club:1,
+  sess:[
+   {t:'Entraînement ou match',b:[['Où','au club ou entre amis'],['Consigne','échauffement complet, épaules et chevilles comprises']]},
+   {t:'Appuis et réactivité',b:[['Échauffement','10 min de trot et de gammes'],['Corps',['6 × 15 s de pas chassés et de changements de direction, 45 s de repos','8 × 20 s de déplacements spécifiques, 40 s de repos','10 × 20 s de déplacements spécifiques, 30 s de repos']]]},
+   {t:'Fractionné court',fig:'run',b:[['Corps',['8 × 15 s vite, 45 s de marche','10 × 20 s vite, 40 s de marche','12 × 20 s vite, 30 s de marche']]]}
+  ],
+  sc:[['split','squat','calf','extrot','splank','bound'],['rdl','row','step','nordic','pallof','jumps']],
+  cond:[{t:'Footing facile',fig:'run',b:[['Durée',['25 à 30 min','35 à 40 min','40 à 50 min']]]}],
+  tips:[['Chevilles et genoux',"Sauts, réceptions et changements de direction : le renfo des jambes et le gainage latéral protègent tes articulations.",'s28087568'],
+   ['L\'épaule qui frappe ou qui smashe',"La rotation externe à l'élastique équilibre l'épaule de ton bras fort.",'prat'],
+   ['Des efforts courts',"Ton sport enchaîne des efforts de quelques secondes : travaille-les courts et intenses.",'prat']]},
+ hike:{n:'randonnée et sports de montagne',fig:'step',
+  sess:[
+   {t:'Sortie avec dénivelé',b:[['Allure','régulière, tu peux parler'],['Durée',['1 h à 1 h 30','2 h à 3 h','3 h à 5 h']],['Matériel','bâtons pour les descentes, eau et en-cas']]},
+   {t:'Marche rapide en côte',b:[['Corps',['30 à 40 min de marche active en côte ou sur tapis incliné','45 à 60 min','60 à 75 min, sac un peu chargé']]]}
+  ],
+  sc:[['step','squat','calf','plank','rdl','splank'],['split','hip','row','carry','calf','plank']],
+  cond:[{t:'Footing ou vélo facile',fig:'run',b:[['Durée','30 à 45 min'],['But','plus de cardio pour monter plus facilement']]}],
+  tips:[['Les descentes',"Elles fatiguent les cuisses en freinant : step-up et fentes préparent tes quadriceps.",'prat'],
+   ['Le sac à dos',"Augmente la charge du sac progressivement, et garde le dos et les abdos solides avec le gainage.",'prat'],
+   ['Ski','Pour le ski, commence le renfo des jambes 6 à 8 semaines avant la saison.','prat']]},
+ flex:{n:'pratique souplesse et expression',fig:'fold',club:1,
+  sess:[
+   {t:'Ta séance de pratique',b:[['Où','en cours ou chez toi'],['Consigne','échauffement progressif avant les grands écarts et les sauts']]},
+   {t:'Mobilité et souplesse',fig:'fold',b:[['Corps','20 à 30 min : hanches, épaules, dos, 30 à 60 s par position'],['Consigne','respire, sans douleur']]}
+  ],
+  sc:[['squat','pushup','row','lat','calf','plank'],['hinge','ohp','pull','lunge','calf','splank']],
+  cond:[{t:'Cardio facile',fig:'run',b:[['Durée','25 à 40 min']]}],
+  tips:[['Force et souplesse vont ensemble','Le renfo en grande amplitude te rend plus stable dans les positions extrêmes.','prat'],
+   ['Les sauts et les réceptions','Mollets et cuisses solides protègent tes chevilles et tes genoux.','prat'],
+   ['Un peu de cardio',"Il améliore ta récupération entre les enchaînements.",'prat']]},
+ gen:{n:'ton sport',fig:'run',club:1,
+  sess:[
+   {t:'Ta séance de sport',b:[['Consigne','échauffe-toi 10 min, termine par 5 min de retour au calme']]}
+  ],
+  sc:[['squat','dc','row','lat','calf','plank'],['hinge','ohp','pull','lunge','calf','abs']],
+  cond:[{t:'Cardio facile',fig:'run',b:[['Durée',['25 à 30 min','35 à 45 min','45 min à 1 h']],['Allure','tu peux parler']]},{t:'Fractionné court',fig:'run',b:[['Corps',['8 × 20 s vite, 40 s de marche','10 × 30 s vite, 30 s de marche','2 × 10 × 30 s vite, 30 s de marche']]]}],
+  tips:[['Un renfo complet','Deux séances full body par semaine suffisent pour progresser dans la plupart des sports.','s22002517'],
+   ['Facile la plupart du temps','Garde la majorité de ton cardio en facile.','s20861519'],
+   ['Écoute ta récupération','Si tu es fatigué plusieurs jours de suite, allège une séance.','prat']]}
+};
+SPFAM.mma={n:'MMA',fig:'punch',club:1,
+ sess:[SPFAM.strike.sess[0],SPFAM.grap.sess[0],SPFAM.strike.sess[1],SPFAM.grap.sess[1],SPFAM.strike.sess[2]],
+ sc:[['squat','dc','row','mbthrow','sprawl','splank'],['dl','pull','split','hang','carry','pallof']],
+ cond:SPFAM.strike.cond,
+ tips:[SPFAM.strike.tips[0],SPFAM.grap.tips[0],SPFAM.strike.tips[2]]};
+const SPSRC={
+ s20861519:['Seiler 2010, intensité et volume chez les sportifs d\'endurance','https://pubmed.ncbi.nlm.nih.gov/20861519/','m'],
+ s26694507:['Balsalobre-Fernández 2016, méta-analyse renfo et économie de course','https://pubmed.ncbi.nlm.nih.gov/26694507/','s'],
+ s26993133:['James 2016, préparation physique des sports de combat','https://pubmed.ncbi.nlm.nih.gov/26993133/','m'],
+ s_vandyk:['van Dyk 2019, méta-analyse Nordic curl (8 459 sportifs)','https://bjsm.bmj.com/content/53/21/1362','s'],
+ s28087568:['Thorborg 2017, méta-analyse FIFA 11 et 11+','https://pubmed.ncbi.nlm.nih.gov/28087568/','s'],
+ s22002517:['Wilson 2012, méta-analyse entraînement combiné force et endurance','https://pubmed.ncbi.nlm.nih.gov/22002517/','m'],
+ met:['Compendium 2024 des activités physiques (dépense par sport)','https://pacompendium.com/sports/','s']
+};
+</script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -2396,9 +2857,9 @@ const bar=(pg,cg,fg)=>{const kc=pg*4+cg*4+fg*9||1;const a=pg*4/kc*100,b=cg*4/kc*
 /* Programme */
 const DAYS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
 const SPL={1:['FA'],2:['FA','FB'],3:['FA','FB','FA'],4:['HA','BA','HB','BB'],5:['HA','BA','PU','PL','LE'],6:['PU','PL','LE','PU','PL','LE']};
-const SN={FA:'Full body A',FB:'Full body B',HA:'Haut du corps A',BA:'Bas du corps A',HB:'Haut du corps B',BB:'Bas du corps B',PU:'Poussée (pecs, épaules, triceps)',PL:'Tirage (dos, biceps)',LE:'Jambes et abdos'};
-const SNS={FA:'Full body A',FB:'Full body B',HA:'Haut A',BA:'Bas A',HB:'Haut B',BB:'Bas B',PU:'Poussée',PL:'Tirage',LE:'Jambes'};
-const SX={FA:['squat','dc','row','plank'],FB:['hinge','ohp','pull','lunge','abs'],HA:['dc','row','ohp','pull','abs'],BA:['squat','rdl','lunge','plank'],HB:['pull','incl','row','dips','abs'],BB:['dl','split','hip','plank'],PU:['dc','ohp','incl','dips'],PL:['pull','row','face','curl'],LE:['squat','rdl','lunge','abs','plank']};
+const SN={FA:'Full body A',FB:'Full body B',FC:'Full body C',HA:'Haut du corps A',BA:'Bas du corps A',HB:'Haut du corps B',BB:'Bas du corps B',PU:'Poussée (pecs, épaules, triceps)',PL:'Tirage (dos, biceps)',LE:'Jambes et abdos',PT:'Pecs, épaules et triceps',DB:'Dos et biceps',JA:'Jambes',PE:'Pecs',EB:'Épaules et bras',JB:'Fessiers et ischios'};
+const SNS={FA:'Full body A',FB:'Full body B',FC:'Full body C',HA:'Haut A',BA:'Bas A',HB:'Haut B',BB:'Bas B',PU:'Poussée',PL:'Tirage',LE:'Jambes',PT:'Pecs-épaules',DB:'Dos-biceps',JA:'Jambes',PE:'Pecs',EB:'Épaules-bras',JB:'Fessiers'};
+const SX={FA:['squat','dc','row','lat','calf','plank'],FB:['hinge','ohp','pull','lunge','calf','abs'],FC:['split','incl','row','face','hip','plank'],HA:['dc','row','ohp','pull','abs'],BA:['squat','rdl','lunge','calf','plank'],HB:['pull','incl','row','lat','dips','abs'],BB:['dl','split','hip','calf','plank'],PU:['dc','ohp','incl','lat','dips'],PL:['pull','row','face','curl'],LE:['squat','rdl','lunge','calf','abs','plank'],PT:['dc','ohp','incl','lat','trix'],DB:['pull','row','face','curl','hlegr'],JA:['squat','rdl','lunge','legcurl','calf'],PE:['dc','incl','fly','dips'],EB:['ohp','lat','face','curl','trix'],JB:['hinge','hip','split','legcurl','calf']};
 const SDAYS={1:[0],2:[0,3],3:[0,2,4],4:[0,1,3,4],5:[0,1,2,4,5],6:[0,1,2,3,4,5]};
 const EX={
  squat:{g:'Squat à la barre',h:'Squat au poids du corps (puis avec un sac lesté)',rm:'sq',low:1},
@@ -2423,11 +2884,22 @@ const OL={mus:'Cardio facile ou mobilité, 20 à 40 min',musI:'Cardio facile ou 
 const OLS={mus:'Cardio',musI:'Cardio',mix:'Cardio',cir:'Circuit',run:'Course',bike:'Vélo',swim:'Natation',team:'Sport co',fight:'Combat',x:'Cardio'};
 const INJ=[['sh',/epaule|coiffe|clavicule/],['kn',/genou|menisque|croise|lca|rotule/],['bk',/dos|lombaire|lombalgie|hernie|sciatique|vertebr|disque|rachis|cervical/],['wr',/poignet/],['el',/coude|epicondyl/],['an',/cheville|entorse|achille/],['hi',/hanche/]];
 
+/* Sports : listes déroulantes et exercices en plus */
+Object.assign(SPEX,{
+ fly:{g:'Écarté couché aux haltères',h:"Écarté au sol avec 2 bouteilles d'eau",p:l=>[`${l<2?2:3} × 10 à 12`,'léger, bras presque tendus','1 min'],fig:['fly','db',['pec'],['del']]},
+ trix:{g:'Extension triceps à la poulie',h:'Extension triceps avec un élastique',p:l=>[`${l<2?2:3} × 10 à 12`,'2 reps en réserve','1 min'],fig:['tpush','cable',['tri'],[]]},
+ legcurl:{g:'Leg curl (ischios) à la machine',h:'Pont fessier sur une jambe, talon loin',p:l=>[`${l<2?2:3} × 10 à 12`,'2 reps en réserve','1 min'],fig:['legcurl','pdc',['isch'],['mol']]}
+});
+for(const[k,v]of Object.entries(SPEX))if(window.SLOTFIG)SLOTFIG[k]=v.fig;
+const spOpts=sel=>[...new Set(SPORTS.map(s=>s[2]))].map(g=>`<optgroup label="${g}">`+SPORTS.filter(s=>s[2]===g).map(s=>`<option value="${s[0]}"${s[0]===sel?' selected':''}>${esc(s[1])}</option>`).join('')+'</optgroup>').join('');
+$('type').innerHTML=spOpts('mus');$('t2').innerHTML=spOpts('run');$('t3').innerHTML=spOpts('yoga');
+const srcTag=k=>{if(k==='prat'||!SPSRC[k])return'<span class="ev f">Pratique courante</span>';const[t,u,e]=SPSRC[k];return`<a href="${u}">${t}</a> <span class="ev ${e}">${e==='s'?'Solide':e==='m'?'Modéré':'Faible'}</span>`};
+
 /* État */
 const S={sex:'h',diet:'o'};
 const segBind=(id,key)=>{const bs=[...document.querySelectorAll('#'+id+' button')];const set=v=>{S[key]=v;for(const b of bs)b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false')};for(const b of bs)b.addEventListener('click',()=>{set(b.dataset.v);run()});return set};
 const setSex=segBind('sex','sex'),setDiet=segBind('diet','diet'),setMens=segBind('mens','mens');
-const IDS=['age','ht','wt','goal','job','steps','avoid','ns','dur','type','lvl','place','pu','pl','sqw','sqr','bpw','bpr','dlw','dlr','plk','abs','sil','env','legs','mank','msh','hp','hpt','hm','hmt','hb','hbt','nxt','cyl','amr'];
+const IDS=['age','ht','wt','goal','job','steps','avoid','ns','dur','type','mix2','t2','n2','t3','n3','spec','np','spl','wplan','lvl','place','pu','pl','sqw','sqr','bpw','bpr','dlw','dlr','plk','abs','sil','env','legs','mank','msh','hp','hpt','hm','hmt','hb','hbt','nxt','cyl','amr'];
 const checks=()=>[...document.querySelectorAll('#alg input,#intol input,#noag input,#nohl input')];
 const ck=c=>c.closest('.chk').id+':'+c.value;
 const save=()=>{const o={sex:S.sex,diet:S.diet,mens:S.mens||'',chk:checks().filter(c=>c.checked).map(ck)};for(const id of IDS)o[id]=$(id).value;try{localStorage.setItem('nutri2',JSON.stringify(o))}catch(e){}if(window.onProfileSave)window.onProfileSave(o)};
@@ -2464,27 +2936,39 @@ const run=()=>{
  if(noDef&&goal==='p'){goal='m';goalOv=true}
  let job=$('job').value;if(!['sans','sed','phy'].includes(job)){job='sed';hyp.push('métier sédentaire')}
  let steps=num('steps',0,60000);if(steps==null){steps=job==='phy'?10000:5000;hyp.push(fmt(steps)+' pas par jour')}
- const nsv=$('ns').value;let n=nsv==='x'?2:(+nsv||0);if(nsv==='x')hyp.push('2 séances par semaine');
- let dur=$('dur').value;if(dur==='x'){dur=60;if(n>0)hyp.push("séances d'1 h")}else dur=+dur||60;
- const type=$('type').value||'x';if(type==='x'&&n>0)hyp.push('sport non précisé : intensité moyenne (5 MET)');
+ const nsv=$('ns').value;const n1=nsv==='x'?2:(+nsv||0);if(nsv==='x')hyp.push('2 séances par semaine');
+ let dur=$('dur').value;if(dur==='x'){dur=60;if(n1>0)hyp.push("séances d'1 h")}else dur=+dur||60;
+ const type=SPK[$('type').value]?$('type').value:'x';if(type==='x'&&n1>0)hyp.push('sport non précisé : intensité moyenne (5 MET)');
+ const mx=+$('mix2').value||0;
+ for(const id of ['row-t2','row-n2'])$(id).hidden=mx<1;for(const id of ['row-t3','row-n3'])$(id).hidden=mx<2;
+ const SPS=[];for(const x of [{v:type,n:n1}].concat(mx>=1?[{v:SPK[$('t2').value]?$('t2').value:'x',n:+$('n2').value||1}]:[],mx>=2?[{v:SPK[$('t3').value]?$('t3').value:'x',n:+$('n3').value||1}]:[])){if(!x.n)continue;const o=SPS.find(y=>y.v===x.v);if(o)o.n+=x.n;else SPS.push({v:x.v,n:x.n,f:SPK[x.v].f,sn:SPK[x.v].sn,met:SPK[x.v].met})}
+ const isStr=v=>SPK[v].f==='str';
+ const Sm0=sum(SPS.filter(x=>isStr(x.v)).map(x=>x.n)),others=SPS.filter(x=>!isStr(x.v)),T=sum(SPS.map(x=>x.n));
+ const spec=$('spec').value!=='n'&&others.length>0;
+ const npv=$('np').value;let np=npv==='x'?(Sm0>0||!others.length?0:T>=6?1:2):(+npv||0);if(!others.length)np=0;
+ if(npv==='x'&&np)hyp.push(np+' séance'+(np>1?'s':'')+' de préparation en plus');
+ $('row-spec').hidden=$('row-np').hidden=!others.length;
+ const fam0=others.length?(SPFAM[others[0].f]||SPFAM.gen):null;
+ const sessMET=[];const AF=(f,v)=>f==='str'?(v==='mus'?1:0.75):['run','trail','bike','swim','tri','hike'].includes(f)?0.9:0.75;for(const x of SPS)for(let i=0;i<x.n;i++)sessMET.push(1+(x.met-1)*AF(x.f,x.v));for(let i=0;i<np;i++)sessMET.push(spec?4.5:3.5);
+ const n=sessMET.length;
 
  /* Énergie */
  const ree=10*w+6.25*ht-5*age+sexK;
- const base=job==='phy'?1.6:1.4;
+ const base=job==='phy'?1.55:1.35;
  const daily=ree*(base-1);
- const stepK=Math.max(0,steps-5000)*w/3000;
- const sessK=n>0?(MET[type]-1)*w*dur/60:0,sportK=sessK*n/7;
+ const stepK=Math.max(0,steps-(job==='phy'?8000:5000))*w/3000;
+ const sessK=n>0?sum(sessMET.map(m=>(m-1)*w*dur/60))/n:0,sportK=sessK*n/7;
  const tdee=ree+daily+stepK+sportK;
- const adj=goal==='p'?-w*0.005*7700/7:goal==='g'?tdee*0.10:0;
+ const adj=goal==='p'?-w*0.005*7700/7:goal==='g'?Math.max(150,Math.min(300,tdee*0.07)):0;
  const DA=window.DIET_ADJ||{};const kAdj=Math.max(-400,Math.min(500,+DA.kcal||0));
  const kc=tdee+adj+kAdj;
- const strong=['mus','musI','mix','cir','fight'].includes(type),endur=['run','bike','swim'].includes(type);
- let pk=n>0?(strong?1.6:1.4):1.0;
- if(goal==='p')pk=Math.max(pk,n>0?2.0:1.2);
- if(goal==='g'&&n>0)pk=Math.max(pk,1.8);
+ const strong=SPS.some(x=>['str','strike','grap','mma','rugby'].includes(x.f))||np>0,endur=SPS.length>0&&['run','trail','bike','swim','tri'].includes(SPS[0].f);
+ let pk=n>0?(strong?1.8:1.4):1.0;
+ if(goal==='p')pk=Math.max(pk,n>0?(strong?2.2:2.0):1.2);
+ if(goal==='g'&&n>0)pk=Math.max(pk,strong?2.0:1.8);
  if(S.diet==='vg')pk*=1.1;
- const P=pk*w;let fatPct=n>=4?.25:.30;
- if(endur&&n>=4){const need=(kc-P*4-5*w*4)/kc;if(need<fatPct)fatPct=Math.max(.20,need)}
+ const P=pk*w;let fatPct=goal!=='p'&&n>=4?.27:.30;
+ fatPct=Math.min(.35,Math.max(fatPct,0.8*w*9/kc));
  const Fg=kc*fatPct/9,C=Math.max(0,(kc-P*4-Fg*9)/4);
  const trainK=kc+sessK*(1-n/7),restK=kc-sessK*n/7,dblK=kc+sessK*(2-n/7);
 
@@ -2519,17 +3003,47 @@ const run=()=>{
   why=sc.length?'estimé avec tes perfs, à titre indicatif':'par défaut, faute de données, pour commencer prudemment';
  }else why='choisi par toi';
  const L=LV[lv];
- const nP=n===0?2:n;
- const strT=['mus','musI','mix','cir','x'].includes(type)||n===0;
- let Sn,On,bonus=false;
- if(strT){Sn=Math.min(nP,L.cap);On=nP-Sn}
- else{Sn=nP>=5?2:nP>=3?1:0;On=nP-Sn;if(!Sn){Sn=1;bonus=true}}
- const spl=SPL[Sn];
- const week=DAYS.map(()=>[]);
- SDAYS[Sn].forEach((d,i)=>week[d].push({s:1,k:spl[i],t:SN[spl[i]]+(bonus?' (bonus, si tu peux)':''),ts:SNS[spl[i]]}));
- const free=[1,3,5,2,4,0].filter(d=>!week[d].length);
- let o=On;for(const d of free){if(o<=0)break;week[d].push({s:0,t:OL[type],ts:OLS[type]});o--}
- for(const d of [0,2,4,1,3,5]){if(o<=0)break;week[d].push({s:0,t:OL[type]+' (2e séance du jour)',ts:OLS[type]});o--}
+ /* Semaine : muscu, sports et préparation */
+ const T0=T===0&&np===0;
+ let Sm=T0?2:Sm0,xC=0;if(Sm>L.cap){xC=Sm-L.cap;Sm=L.cap}
+ let scN=0,cdN=0,gN=0;if(np>0){if(spec){scN=Sm>0?0:Math.min(2,np);cdN=np-scN}else gN=np}
+ const SnG=Math.min(6,Sm+gN),spv=$('spl').value;
+ $('row-spl').hidden=SnG===0;
+ const SPLX={fb:['FA','FB','FC','FA','FB','FC'],hb:['HA','BA','HB','BB','HA','BA'],ppl:['PU','PL','LE','PU','PL','LE']};
+ let splitNote='';
+ const pickSplit=N=>{if(!N)return[];
+  if(spv==='fb')return SPLX.fb.slice(0,N);
+  if(spv==='hb'){if(N<2){splitNote='Avec 1 séance de muscu par semaine, le full body reste le plus efficace.';return['FA']}return SPLX.hb.slice(0,N)}
+  if(spv==='ppl'){if(N<3){splitNote='Le push / pull / legs demande au moins 3 séances de muscu : en attendant, '+(N===1?'full body.':'haut / bas du corps.');return N===1?['FA']:['HA','BA']}return SPLX.ppl.slice(0,N)}
+  if(spv==='mix'){if(N<3){splitNote='Le programme mixte demande au moins 3 séances de muscu.';return N===1?['FA']:['HA','BA']}return({3:['HA','BA','FA'],4:['PU','PL','LE','FA'],5:['HA','BA','PU','PL','LE'],6:['HA','BA','PU','PL','LE','FA']})[N]}
+  if(spv==='bro'){if(N<3){splitNote='Le split par muscle demande au moins 3 séances de muscu : en attendant, full body.';return SPLX.fb.slice(0,N)}return({3:['PT','DB','JA'],4:['PE','DB','JA','EB'],5:['PE','DB','JA','EB','JB'],6:['PE','DB','JA','EB','JB','FA']})[N]}
+  return SPL[N]};
+ const spl=pickSplit(SnG);
+ const fam=fam0||SPFAM.gen;
+ SX.SA=fam.sc[0];SX.SB=fam.sc[1];const snL=x=>/^[A-Z]{2,}$/.test(x.sn)?x.sn:x.sn.toLowerCase();const spN=others.length?snL(others[0]):fam.n;SN.SA='Renfo '+spN+' A';SN.SB='Renfo '+spN+' B';SNS.SA='Renfo A';SNS.SB='Renfo B';
+ const scK=['SA','SB'].slice(0,scN);
+ /* Ajout d'exercices spécifiques dans la muscu quand on mélange avec un autre sport */
+ const addSp=spec&&Sm>0?fam.sc[0].filter(x=>SPEX[x]&&!['calf','lat'].includes(x)).slice(0,1):[];
+ const items=[],COND=[];
+ spl.forEach((k,i)=>items.push({id:'m'+i,s:1,k,t:SN[k],ts:SNS[k]}));
+ scK.forEach((k,i)=>items.push({id:'r'+i,s:1,k,t:SN[k],ts:SNS[k]}));
+ for(const x of others){const F=SPFAM[x.f]||SPFAM.gen;for(let i=0;i<x.n;i++){
+  const w0=spec?F.sess[i%F.sess.length]:null;let c=-1;
+  if(w0){c=COND.findIndex(y=>y.t===w0.t&&y.sp===x.sn);if(c<0){COND.push({t:w0.t,sp:x.sn,fig:w0.fig||F.fig,b:w0.b,club:!!F.club});c=COND.length-1}}
+  items.push({id:x.v+i,s:0,sp:1,t:w0?x.sn+' : '+w0.t:x.sn,ts:x.sn,c})}}
+ for(let i=0;i<cdN;i++){const w0=fam.cond[i%fam.cond.length];let c=COND.findIndex(y=>y.t===w0.t&&y.sp==='Préparation '+spN);if(c<0){COND.push({t:w0.t,sp:'Préparation '+spN,fig:w0.fig||fam.fig,b:w0.b});c=COND.length-1}items.push({id:'c'+i,s:0,t:w0.t,ts:'Cardio',c})}
+ /* Footing et cardio en plus, liés au sport : proposés, pas placés dans le calendrier */
+ if(spec)for(const x of others){const F=SPFAM[x.f]||SPFAM.gen;for(const w0 of F.cond||[]){if(COND.some(y=>y.t===w0.t))continue;COND.push({t:w0.t,sp:'En plus pour '+snL(x),fig:w0.fig||F.fig,b:w0.b,opt:1})}}
+ for(let i=0;i<xC;i++)items.push({id:'x'+i,s:0,t:'Cardio facile ou mobilité, 20 à 40 min',ts:'Cardio',c:-1});
+ const nP=items.length;
+ {const sI=items.filter(x=>x.s),oI=items.filter(x=>!x.s);const sd=SDAYS[Math.min(6,sI.length)]||[];sI.forEach((x,i)=>{x.d=sd[i]!=null?sd[i]:i%6});
+  const ld=d=>items.filter(x=>x.d===d).length;
+  for(const x of oI){let d=[1,3,5,2,4,0].find(d=>ld(d)===0);if(d==null)d=[0,2,4,1,3,5].reduce((b,d)=>ld(d)<ld(b)?d:b,0);x.d=d}}
+ let WP={};try{WP=JSON.parse($('wplan').value||'{}')||{}}catch(e){WP={}}
+ for(const x of items)if(Number.isInteger(WP[x.id])&&WP[x.id]>=0&&WP[x.id]<7)x.d=WP[x.id];
+ const week=DAYS.map(()=>[]);for(const x of items)week[x.d].push(x);
+ for(const d of week)d.sort((a,b)=>b.s-a.s);
+ const wkTxt=[Sm+gN+scN?`${Sm+gN+scN} de renfo`:'',...others.map(x=>`${x.n} de ${snL(x)}`),cdN?`${cdN} de cardio`:'',xC?`${xC} de cardio`:''].filter(Boolean).join(', ');
 
  /* Haut de page */
  $('olabel').textContent=(goal==='p'?'Ta diète pour perdre du gras':goal==='g'?'Ta diète pour prendre du muscle':'Ta diète pour garder ton poids')+' · moyenne par jour';
@@ -2545,7 +3059,7 @@ const run=()=>{
  const warn=[];
  if(goal==='g'&&n===0)warn.push("Prendre du muscle sans t'entraîner donne surtout du gras : ajoute des séances (ton programme est en bas).");
  if(goal==='p'&&kc<ree*1.2)warn.push("Ton apport est proche de ton métabolisme de repos : risque de manque d'énergie. Perds plus lentement.");
- if(endur&&n>=4&&C/w<5)warn.push("Pour ce volume d'endurance, vise au moins 5 g/kg de glucides.");
+ if(endur&&n*dur>=420&&goal!=='p'&&C/w<5)warn.push("Avec plus de 7 h d'endurance par semaine, ajoute des glucides autour des longues séances (plus de 90 min) : ces jours-là, 5 g/kg et plus peuvent être utiles.");
  if(hm==='o')warn.push('Tu as un suivi médical : montre ce plan à ton médecin.');
  if(goalOv)warn.push(amr==='g'?'Objectif passé en maintien : pas de perte de poids pendant une grossesse ou un allaitement.':'Objectif passé en maintien : pas de déficit tant qu\'un médecin n\'a pas vu pourquoi tu n\'as pas de règles.');
  $('owarn').textContent=warn.join(' ');
@@ -2555,7 +3069,7 @@ const run=()=>{
  /* Diète : intro, énergie, cibles */
  const jobN={sans:'sans emploi',sed:'métier sédentaire',phy:'métier physique'}[job];
  const dietN={o:'',v:', végétarien',vg:', végan'}[S.diet];
- $('dlead').innerHTML=`${sx==='h'?'Homme':sx==='f'?'Femme':'Personne'}, ${fmt(age)} ans, ${fmt(ht)} cm, ${f1(w)} kg, ${jobN}, ${fmt(steps)} pas par jour, ${n>0?n+' séance'+(n>1?'s':'')+' de '+TN[type]+' de '+dur+' min par semaine':"pas de sport pour l'instant"}${dietN}. Objectif : <b>${goal==='p'?'perdre du gras':goal==='g'?'prendre du muscle':'garder ton poids'}</b>.`;
+ $('dlead').innerHTML=`${sx==='h'?'Homme':sx==='f'?'Femme':'Personne'}, ${fmt(age)} ans, ${fmt(ht)} cm, ${f1(w)} kg, ${jobN}, ${fmt(steps)} pas par jour, ${n>0?n+' séance'+(n>1?'s':'')+' par semaine ('+wkTxt+'), '+dur+' min chacune':"pas de sport pour l'instant"}${dietN}. Objectif : <b>${goal==='p'?'perdre du gras':goal==='g'?'prendre du muscle':'garder ton poids'}</b>.`;
  const segs=[['Repos (métabolisme de base)',ree,'var(--low)'],['Vie quotidienne et métier',daily,'var(--w)'],['Pas au-delà de 5 000',stepK,'var(--f)'],['Sport (moyenne par jour)',sportK,'var(--acc)']];
  $('ebar').innerHTML=segs.filter(s=>s[1]>0).map(s=>`<div style="width:${s[1]/tdee*100}%;background:${s[2]}">${Math.round(s[1]/tdee*100)} %</div>`).join('');
  $('eleg').innerHTML=segs.map(s=>`<li><span class="dot" style="background:${s[2]}"></span>${s[0]}<b>${fmt(s[1])} kcal</b></li>`).join('')+`<li style="border-top:1px solid var(--line);padding-top:7px"><b style="margin-left:0">Tu dépenses ≈ ${fmt(tdee)} kcal/jour</b></li>`;
@@ -2568,7 +3082,7 @@ const run=()=>{
   ['<span class="dot" style="background:var(--f)"></span> Fibres','≥ 25 g','',''],
   ['<span class="dot" style="background:var(--g)"></span> Sucres libres','< '+fmt(kc*0.1/4)+' g','','< 10 %']
  ].map(r=>'<tr>'+r.map((c,i)=>`<td${i?' class="num"':''}>${c}</td>`).join('')+'</tr>').join('');
- $('tgtn').textContent=(S.diet==='vg'?'Protéines augmentées de 10 % car tu es végan. ':'')+(n===0?"Sans sport, 1 g/kg de protéines suffit ; dès que tu t'entraînes, la cible monte. ":'')+(fatPct<.3?'Lipides à '+Math.round(fatPct*100)+" % pour laisser plus de place aux glucides avec ton volume d'entraînement (jamais sous 20 %).":'');
+ $('tgtn').textContent=(S.diet==='vg'?'Protéines augmentées de 10 % car tu es végan. ':'')+(n===0?"Sans sport, 1 g/kg de protéines suffit ; dès que tu t'entraînes, la cible monte. ":'')+(fatPct<.3?'Lipides à '+Math.round(fatPct*100)+" % pour laisser un peu plus de place aux glucides avec ton volume d'entraînement (jamais sous 0,8 g/kg).":'')+'Les glucides sont ce qui reste une fois les protéines et les lipides placés : ils ne sont pas gonflés artificiellement.';
 
  /* Exclusions */
  const ex=new Set();
@@ -2742,10 +3256,12 @@ const perTag=dd=>{const q=pdOf(dd.d);if(!(q>=0&&q<5))return '';return `<span cla
 
  /* Programme */
  const fl={};for(const[k,re]of INJ)fl[k]=re.test(htxt)&&(hp==='o'||hb==='o');
- $('pweek').innerHTML=week.map((d,i)=>`<div class="day"><b>${DAYS[i]}</b>${d.length?d.map(x=>`<span class="${x.s?'s':'o'}">${esc(x.t)}</span>`).join(''):'<span class="r">Repos : marche, étirements</span>'}</div>`).join('');
- $('pweekn').textContent=(n===0?"Tu n'as pas encore de séances : voici 2 séances full body pour démarrer. ":'')+(nP>=8?"C'est un gros volume : garde au moins 1 jour de repos complet, dors suffisamment et mange assez (voir « Énergie totale » dans les réactions du corps). ":'')+(strT&&nP>L.cap?`À ton niveau, ${L.cap} séances de muscu par semaine suffisent : les autres deviennent du cardio ou de la mobilité. `:'')+(!strT&&n>0?`Le renforcement complète ta pratique (${TN[type]}) : il ne la remplace pas.`:'');
+ const DSH=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+ $('pweek').innerHTML=week.map((d,i)=>`<div class="day"><b>${DAYS[i]}</b>${d.length?d.map(x=>`<span class="${x.s?'s':x.sp?'o':'c'}">${esc(x.t)}<select class="mv" data-id="${esc(x.id)}" aria-label="Changer le jour : ${esc(x.t)}">${DSH.map((nm,j)=>`<option value="${j}"${j===i?' selected':''}>${j===i?'Jour : ':'→ '}${nm}</option>`).join('')}</select></span>`).join(''):'<span class="r">Repos : marche, étirements</span>'}</div>`).join('');
+ $('preplan').hidden=!Object.keys(WP).length;
+ $('pweekn').textContent=(T0?"Tu n'as pas encore de séances : voici 2 séances full body pour démarrer. ":'')+(nP>=8?"C'est un gros volume : garde au moins 1 jour de repos complet, dors suffisamment et mange assez. ":'')+(xC?`À ton niveau, ${L.cap} séances de muscu par semaine suffisent : les autres deviennent du cardio ou de la mobilité. `:'')+(others.length&&!spec&&gN?`Le renforcement complète ta pratique : il ne la remplace pas. `:'')+splitNote;
  $('pinc').textContent=lv===1?'+2,5 kg sur les mouvements du haut, +5 kg sur ceux du bas':'+1 à 2,5 kg sur les mouvements du haut, +2,5 à 5 kg sur ceux du bas';
- $('plead').innerHTML=`<b>${L.n}</b> (${why}) · ${nP} séance${nP>1?'s':''} par semaine${n===0?' (proposées)':''}, dont ${Sn} de renforcement · ${home?'à la maison':'en salle'}${moKnown?' · adapté à ta morphologie':''}. Ce programme est un point de départ éducatif, pas une prescription médicale.`;
+ $('plead').innerHTML=`<b>${L.n}</b> (${why}) · ${nP} séance${nP>1?'s':''} par semaine${T0?' (proposées)':''} : ${wkTxt||'2 de renfo'} · ${home?'à la maison':'en salle'}${moKnown?' · adapté à ta morphologie':''}. Ce programme est un point de départ éducatif, pas une prescription médicale.`;
  const SRC_S='<a href="https://uwi.edu/sport/sites/sport/files/ACSM-ReccommendationsforPHEScreening.pdf">ACSM 2015, dépistage avant l\'activité physique</a>';
  const hb2=[];
  if(hm==='o')hb2.push(`<div class="danger" style="margin-bottom:14px"><h3>Suivi médical : feu vert de ton médecin d'abord</h3><p>Avec une maladie connue du cœur, des reins ou du métabolisme (diabète), il faut l'accord de ton médecin avant un entraînement intense. Montre-lui ce programme${$('hmt').value.trim()?' (tu as noté : '+esc($('hmt').value.trim())+')':''}.</p><p class="src">Source : ${SRC_S} <span class="ev s">Solide</span></p></div>`);
@@ -2787,6 +3303,12 @@ const perTag=dd=>{const q=pdOf(dd.d);if(!(q>=0&&q<5))return '';return `<span cla
   bk:{dl:'Hip thrust',rdl:'Pont fessier',squat:'Goblet squat léger (ou presse à cuisses)'},
   wr:{},el:{dips:'Pompes'},an:{lunge:'Fentes statiques, appui stable',split:'Pont fessier sur une jambe'},hi:{split:'Pont fessier',lunge:'Pont fessier'}
  };
+ Object.assign(AD.sh,{lat:"Élévations latérales très légères, sous l'horizontale",mbpass:'Pallof press (anti-rotation)',hang:'Tirage horizontal léger',pushup:'Pompes mains surélevées, amplitude sans douleur',hlegr:'Relevés de jambes au sol',punch:'Shadow boxing sans lest, amplitude sans douleur',fly:'Écarté très léger, amplitude réduite'});
+ Object.assign(AD.kn,{jumps:'Pont fessier sur une jambe',pogo:'Vélo 5 min (pas de sauts tant que le genou fait mal)',bound:'Pont fessier',step:'Montée sur une marche basse, sans douleur',nordic:'Pont fessier sur une jambe',sprawl:'Gainage planche'});
+ Object.assign(AD.bk,{carry:'Gainage planche',swing:'Pont fessier',mbthrow:'Pallof press (anti-rotation)',sprawl:'Gainage planche'});
+ Object.assign(AD.an,{calf:'Mollets assis, amplitude sans douleur',pogo:'Vélo 5 min (pas de sauts tant que la cheville fait mal)',jumps:'Pont fessier',bound:'Pont fessier'});
+ Object.assign(AD.wr,{pushup:'Pompes sur poignées ou poings fermés',mbpass:'Pallof press (anti-rotation)'});
+ Object.assign(AD.el,{hang:'Gainage planche'});
  const morph=(s,name)=>{let nmx=name,cue='',mo=false;
   if(s==='squat'){if(MO.ank==='non'){nmx=home?'Squat talons surélevés (sur un livre épais)':'Goblet squat talons surélevés (cale ou petits disques)';mo=true;cue='ta mobilité de cheville limite la profondeur : la cale t\'aide à rester droit'}
    else if(MO.longLegs||MO.tall||MO.ank==='diff'){nmx=home?'Squat pieds un peu plus écartés':'Squat à la barre, pieds un peu plus écartés, talons légèrement surélevés';mo=true;cue='tes leviers longs font pencher le buste : cette position te garde plus droit'}
@@ -2798,8 +3320,13 @@ const perTag=dd=>{const q=pdOf(dd.d);if(!(q>=0&&q<5))return '';return `<span cla
   if(s==='pull'){if(MO.sh==='non'){nmx+=' (prise neutre si possible)';mo=true}if(MO.tall||MO.longArms){cue='plus de chemin à parcourir pour toi : sois patient, ajoute 1 rep à la fois';mo=true}else if(MO.small){cue='ton gabarit est un avantage ici';mo=true}}
   if(s==='lunge'&&(MO.longLegs||MO.tall)){nmx=home?'Fentes arrière':'Fentes arrière aux haltères';mo=true;cue='plus stables avec de grands segments'}
   return[nmx.replace(' ,',','),cue,mo]};
+ const BWX=['nordic','pogo','jumps','splank','mbpass','sprawl','hang','hlegr','pushup','bound','punch'];
  const lineO=slot=>{
-  let s=slot==='hinge'?(lv>=2?'dl':'rdl'):slot;const e=EX[s];let name,sets,load,rest,warnA='',cue='',mo=false,kg=null;
+  let s=slot==='hinge'?(lv>=2?'dl':'rdl'):slot;
+  if(!EX[s]&&SPEX[s]){const X=SPEX[s];let name=home?X.h:X.g,[sets,load,rest]=X.p(lv),warnA='';
+   for(const k in AD)if(fl[k]&&AD[k][s]){name=AD[k][s];load='léger, sans douleur';warnA='⚠ '}
+   return{s,name,sets,load,rest,warnA,cue:'',mo:false,kg:null,main:false,low:false,bw:home||BWX.includes(s)}}
+  const e=EX[s];let name,sets,load,rest,warnA='',cue='',mo=false,kg=null;
   const main=!!e.rm;
   if(e.g==='PULL'){[name,sets,load]=bwPL();rest=L.mrest}
   else if(e.g==='PLANK'){[name,sets,load]=bwPK();rest='1 min'}
@@ -2815,16 +3342,30 @@ const perTag=dd=>{const q=pdOf(dd.d);if(!(q>=0&&q<5))return '';return `<span cla
    else if(k==='el'&&e.g==='PULL'){warnA='⚠ ';name+=' (prise neutre)'}
    else if(k==='hi'&&s==='squat'){warnA='⚠ ';load+=' · profondeur sans douleur'}}
   return{s,name,sets,load,rest,warnA,cue,mo,kg,main:main&&!home,low:!!e.low,bw:home||['PULL','PLANK','ABS'].includes(e.g)}};
- const line=slot=>{const{name,sets,load,rest,warnA,cue,mo}=lineO(slot);
-  return `<tr><td>${warnA?'<span class="adapt">'+warnA+'</span>':''}<b>${name}</b>${mo?'<span class="mtag">morpho</span>':''}${cue?'<span class="cue">'+cue+'</span>':''}</td><td class="num">${sets}</td><td>${load}</td><td class="num">${rest}</td></tr>`};
- const warm=k=>{const s0=SX[k].map(x=>x==='hinge'?(lv>=2?'dl':'rdl'):x).find(x=>EX[x].rm&&RM[EX[x].rm]&&!home);
+ const line=slot=>{const o=lineO(slot),{name,sets,load,rest,warnA,cue,mo}=o;
+  return `<tr><td><div class="exr">${typeof figOf==='function'?figOf(o,home,56):''}<div>${warnA?'<span class="adapt">'+warnA+'</span>':''}<b>${name}</b>${mo?'<span class="mtag">morpho</span>':''}${cue?'<span class="cue">'+cue+'</span>':''}</div></div></td><td class="num">${sets}</td><td>${load}</td><td class="num">${rest}</td></tr>`};
+ const warm=k=>{const s0=SX[k].map(x=>x==='hinge'?(lv>=2?'dl':'rdl'):x).find(x=>EX[x]&&EX[x].rm&&RM[EX[x].rm]&&!home);
   if(!s0)return'<p class="mini">Échauffement : 5 à 10 min de cardio léger, puis 2 séries légères du premier exercice.</p>';
   const wl=r25(RM[EX[s0].rm].m*L.pct);
   return `<p class="mini">Échauffement : 5 à 10 min de cardio léger, puis ${wl>=40?'barre à vide × 10 · ':''}${f1(r25(wl*.5))} kg × 6 · ${f1(r25(wl*.75))} kg × 3, et tu attaques tes séries.</p>`};
- const uniq=[...new Set(spl)];
- $('psessn').textContent=Sn===3?'Alterne A / B / A une semaine, puis B / A / B la suivante.':Sn===6?'Le cycle poussée / tirage / jambes revient 2 fois par semaine.':'';
- window.PROG={lv,lvl:L.n,home,goal,week:week.map(d=>d.map(x=>({s:x.s,k:x.k||null,t:x.t}))),sess:Object.fromEntries(uniq.map(k=>[k,{n:SN[k],warm:warm(k),ex:SX[k].map(lineO)}]))};
- $('psess').innerHTML=uniq.map(k=>`<div class="card sess"><h3>${SN[k]}</h3>${warm(k)}<div class="tw" style="margin-top:6px"><table class="stack"><thead><tr><th>Exercice</th><th>Séries × reps</th><th>Charge</th><th>Repos</th></tr></thead><tbody>${SX[k].map(line).join('')}</tbody></table></div></div>`).join('');
+ const uniq=[...new Set([...spl,...scK])];
+ $('psessn').textContent=spl.length===3&&spl[0]==='FA'&&spl[2]==='FA'?'Alterne A / B / A une semaine, puis B / A / B la suivante.':spl.length===6&&spl[0]==='PU'?'Le cycle poussée / tirage / jambes revient 2 fois par semaine.':'';
+ const exOf=k=>SX[k].concat(spl.includes(k)?addSp:[]);
+ window.PROG={lv,lvl:L.n,home,goal,week:week.map(d=>d.map(x=>({s:x.s,k:x.k||null,t:x.t,c:x.c==null?-1:x.c,id:x.id}))),sess:Object.fromEntries(uniq.map(k=>[k,{n:SN[k],warm:warm(k),ex:exOf(k).map(lineO)}])),cond:COND.map(c=>({t:c.t,sp:c.sp,fig:c.fig,club:!!c.club,opt:!!c.opt,b:c.b.map(([a,v])=>[a,LV3(v,lv)])}))};
+ {let h='';const fams=[...new Set(others.map(x=>x.f))];
+  if(others.length&&spec){
+   h+=`<h3 style="margin-top:30px;font-size:26px">Ton programme ${esc(others.map(snL).join(' + '))}</h3><p class="mini">Les séances de ton sport, réglées sur ton niveau (${L.n.toLowerCase()}). Elles sont placées dans ton calendrier ; si tu t'entraînes en club, suis ton coach et garde celles-ci pour tes séances seul.</p>`;
+   const cc=c=>`<div class="card sess cnd"><div class="exh">${typeof figSVG==='function'?figSVG(c.fig,'pdc',72):''}<div><h3>${esc(c.t)}</h3><p class="tg">${esc(c.sp)}</p></div></div><dl class="blk">${c.b.map(([a,v])=>`<dt>${esc(a)}</dt><dd>${esc(LV3(v,lv))}</dd>`).join('')}</dl></div>`;
+   h+=`<div class="cards wide">${COND.filter(c=>!c.opt).map(cc).join('')}</div>`;
+   const OP=COND.filter(c=>c.opt);
+   if(OP.length)h+=`<h3 style="margin-top:22px">Footing et cardio en rapport avec ton sport</h3><p class="mini">À faire en plus quand tu veux plus de cardio, sur un jour sans séance dure. Pour les placer dans ton calendrier, choisis des « séances de préparation en plus » (partie 4).</p><div class="cards wide">${OP.map(cc).join('')}</div>`;
+   if(scN)h+=`<p class="mini" style="margin-top:10px">Ton renfo spécifique (${scK.map(k=>SN[k]).join(', ')}) est dans « Tes séances » juste au-dessus.</p>`;
+   if(addSp.length)h+=`<p class="mini" style="margin-top:10px">Dans tes séances de muscu, on a ajouté un exercice pour ton sport : ${esc(lineO(addSp[0]).name.toLowerCase())}.</p>`;
+   h+=`<div class="two" style="margin-top:16px">${fams.map(f=>{const F=SPFAM[f]||SPFAM.gen;return`<div class="card"><h3>Conseils ${esc(F.n)}</h3><ul>${F.tips.map(t=>`<li><b>${esc(t[0])} :</b> ${esc(t[1])}<br><small>${srcTag(t[2])}</small></li>`).join('')}</ul></div>`}).join('')}</div>`;
+   h+=`<p class="src">Dépense d'énergie de chaque sport : ${srcTag('met')}. Les séances types (durées, fractionnés, rounds) sont des repères de pratique courante à adapter avec ton coach.</p>`;
+  }else if(others.length){h+=`<p class="mini" style="margin-top:16px">Tu as choisi un programme général : tes séances de ${esc(others.map(x=>x.sn.toLowerCase()).join(', '))} restent libres. Réponds « Oui » à « exercices spécifiques » (partie 4) pour avoir des séances adaptées à ton sport.</p>`}
+  $('pspec').innerHTML=h}
+ $('psess').innerHTML=uniq.map(k=>`<div class="card sess"><h3>${SN[k]}</h3>${warm(k)}<div class="tw" style="margin-top:6px"><table class="stack"><thead><tr><th>Exercice</th><th>Séries × reps</th><th>Charge</th><th>Repos</th></tr></thead><tbody>${exOf(k).map(line).join('')}</tbody></table></div></div>`).join('');
 
  /* 4 semaines de progression */
  const used=new Set(uniq.flatMap(k=>SX[k]).map(x=>x==='hinge'?(lv>=2?'dl':'rdl'):x));
@@ -2837,6 +3378,8 @@ const perTag=dd=>{const q=pdOf(dd.d);if(!(q>=0&&q<5))return '';return `<span cla
  $('p4w').innerHTML=`<h3>Tes 4 semaines</h3><p class="mini">Le même mois que tes menus. Tu n'augmentes que si tu as réussi toutes tes reps proprement la semaine d'avant.</p><div class="tw" style="margin-top:6px"><table class="stack"><thead><tr><th>Exercice</th><th>Semaine 1</th><th>Semaine 2</th><th>Semaine 3</th><th>Semaine 4</th></tr></thead><tbody>${rows4.map(r=>'<tr>'+r.map((c,i)=>i?'<td>'+c+'</td>':'<td><b>'+c+'</b></td>').join('')+'</tr>').join('')}</tbody></table></div><ul style="margin-top:10px">${goal==='p'?'<li><b>Sèche :</b> garde des charges lourdes, c\'est le signal qui protège ton muscle quand tu manges moins.</li>':goal==='g'?'<li><b>Prise de muscle :</b> en semaines 3 et 4, ajoute 1 série aux exercices complémentaires.</li>':''}<li><b>Semaine 5 :</b> refais un test (charge × reps) et entre-le en haut : tout se recalcule.</li></ul><p class="src">Sources : <a href="https://sfu.ca/~ryand/kin343/ACSMresistance.pdf">ACSM 2009 (augmenter de 2 à 10 % quand tu dépasses tes reps)</a> <span class="ev s">Solide</span>${goal==='p'?' · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492">Helms 2014 (garder la muscu lourde en sèche)</a>':''}${goal==='g'?' · Schoenfeld 2017 via <a href="https://core.ac.uk/download/200371264.pdf">Heaselgrave</a> (plus de séries, un peu plus de muscle)':''} · progression semaine par semaine : pratique courante <span class="ev f">Faible</span></p>`;
 };
 $('q').addEventListener('submit',e=>e.preventDefault());
+$('pweek').addEventListener('change',e=>{const t=e.target;if(!t.matches('select.mv'))return;let W={};try{W=JSON.parse($('wplan').value||'{}')||{}}catch(_){}W[t.dataset.id]=+t.value;$('wplan').value=JSON.stringify(W);run()});
+$('preplan').addEventListener('click',()=>{$('wplan').value='';run()});
 $('q').addEventListener('input',run);
 $('q').addEventListener('change',run);
 $('reset').addEventListener('click',()=>{for(const id of IDS)$(id).value=defaults[id];for(const c of checks())c.checked=false;setSex('h');setDiet('o');try{localStorage.removeItem('nutri2');localStorage.removeItem('nutri')}catch(e){}run()});
@@ -2875,138 +3418,6 @@ window.CIQ=[["Abat, cuit (aliment moyen)","viandes",16,40601,159.0,27.4,2.18,"\u
 (function(){const K=window.CIQ_KEYS,S=window.CIQ_SUB;
  window.FOODS=window.CIQ.map(r=>{const o={n:r[0],g:r[1],sg:S[r[2]]||'',code:r[3],por:100,k:S[r[2]]||'',src:'Anses, table de composition nutritionnelle Ciqual 2025 (aliment n° '+r[3]+')'};K.forEach((k,i)=>{o[k]=r[4+i]});return o});
 })();
-</script>
-<script>
-/* Pictogrammes d'exercices : silhouette en bâtons (fin du mouvement en plein, début en transparence) */
-const STD={h:[50,12],s:[50,22],e:[50,36],w:[50,49],p:[50,50],k:[51,70],a:[50,90],t:[57,91]};
-const P=(o)=>Object.assign({},STD,o);
-const LYB={h:[79,56],s:[70,58],p:[42,58],k:[28,70],a:[26,90],t:[32,91]};
-const SEATM={p:[46,66],k:[62,66],a:[62,88],t:[68,89],s:[46,40],h:[48,31]};
-const ROWT={a:[50,90],t:[57,91],k:[56,72],p:[40,56],s:[62,40],h:[69,35]};
-const FR=(o)=>Object.assign({h:[50,12],s1:[42,22],s2:[58,22],p1:[46,50],p2:[54,50],k1:[45,70],k2:[55,70],a1:[45,90],a2:[55,90],e1:[40,36],e2:[60,36],w1:[39,49],w2:[61,49]},o);
-const PAT={
- sq:{a:P({e:[44,28],w:[48,21]}),b:{a:[50,90],t:[57,91],k:[63,73],p:[40,67],s:[52,43],h:[56,34],e:[46,50],w:[51,42]},hand:'w',bench:0},
- fsq:{a:P({e:[58,30],w:[56,22]}),b:{a:[50,90],t:[57,91],k:[63,73],p:[40,67],s:[50,42],h:[54,33],e:[60,49],w:[58,41]},hand:'w'},
- gob:{a:P({e:[56,34],w:[54,28]}),b:{a:[50,90],t:[57,91],k:[63,73],p:[40,67],s:[50,42],h:[54,33],e:[58,54],w:[56,48]},hand:'w'},
- hinge:{a:P({w:[51,52]}),b:{a:[50,90],t:[57,91],k:[55,72],p:[36,57],s:[61,45],h:[68,41],e:[61,59],w:[61,72]},hand:'w'},
- rdl:{a:P({w:[51,52]}),b:{a:[50,90],t:[57,91],k:[53,71],p:[38,52],s:[63,44],h:[70,41],e:[63,57],w:[63,69]},hand:'w'},
- lunge:{a:P({}),b:{h:[48,28],s:[48,38],e:[48,52],w:[48,64],p:[48,64],k:[65,66],a:[65,90],t:[72,91],k2:[40,84],a2:[26,88],t2:[22,91]},hand:'w'},
- split:{a:P({}),b:{h:[46,30],s:[46,40],e:[46,54],w:[46,66],p:[46,66],k:[62,70],a:[62,90],t:[69,91],k2:[36,82],a2:[22,64],t2:[16,63]},hand:'w',box:[8,64,24,92]},
- step:{a:{h:[53,16],s:[52,26],e:[52,40],w:[52,53],p:[50,54],k:[62,62],a:[64,74],t:[70,74],k2:[48,72],a2:[46,90],t2:[52,91]},b:{h:[62,-2],s:[62,8],e:[62,22],w:[62,35],p:[62,36],k:[63,55],a:[62,74],t:[69,74],k2:[56,54],a2:[50,70],t2:[55,72]},hand:'w',box:[55,74,80,92]},
- bench:{a:Object.assign({e:[70,44],w:[70,30]},LYB),b:Object.assign({e:[62,60],w:[67,48]},LYB),hand:'w',bench:[20,62,80,62]},
- incl:{a:{h:[70,38],s:[64,46],p:[42,66],k:[28,66],a:[28,90],t:[34,91],e:[66,33],w:[68,20]},b:{h:[70,38],s:[64,46],p:[42,66],k:[28,66],a:[28,90],t:[34,91],e:[56,48],w:[62,36]},hand:'w',bench:[38,74,72,42]},
- fly:{a:Object.assign({e:[71,44],w:[71,30]},LYB),b:Object.assign({e:[66,58],w:[64,70]},LYB),hand:'w',bench:[20,62,80,62]},
- pullover:{a:Object.assign({e:[70,44],w:[70,30]},LYB),b:Object.assign({e:[84,54],w:[96,58]},LYB),hand:'w',bench:[20,62,80,62]},
- skull:{a:Object.assign({e:[71,44],w:[71,30]},LYB),b:Object.assign({e:[71,44],w:[80,52]},LYB),hand:'w',bench:[20,62,80,62]},
- ohp:{a:P({e:[57,31],w:[55,21]}),b:P({e:[51,8],w:[51,-5]}),hand:'w'},
- seatp:{a:{h:[48,14],s:[46,24],p:[44,52],k:[62,54],a:[62,78],t:[68,79],e:[54,32],w:[52,22]},b:{h:[48,14],s:[46,24],p:[44,52],k:[62,54],a:[62,78],t:[68,79],e:[47,10],w:[47,-3]},hand:'w',bench:[40,56,40,20]},
- push:{a:{h:[71,61],s:[63,66],e:[63,78],w:[63,90],p:[42,77],k:[30,83],a:[18,88],t:[16,91]},b:{h:[72,77],s:[64,81],e:[54,79],w:[63,90],p:[42,84],k:[30,86],a:[18,89],t:[16,91]},hand:0},
- dip:{a:{h:[55,22],s:[50,30],e:[48,41],w:[50,52],p:[48,58],k:[46,76],a:[37,86]},b:{h:[57,32],s:[52,42],e:[39,44],w:[50,52],p:[50,68],k:[46,84],a:[37,94]},hand:0,par:[38,53,64,53]},
- pull:{a:{h:[53,15],s:[50,25],e:[50,13],w:[50,1],p:[50,52],k:[50,72],a:[50,91]},b:{h:[54,-5],s:[50,11],e:[41,15],w:[50,1],p:[50,39],k:[52,59],a:[48,78]},hand:0,topbar:[30,0,70,0]},
- row:{a:Object.assign({e:[62,54],w:[62,67]},ROWT),b:Object.assign({e:[50,48],w:[58,58]},ROWT),hand:'w'},
- rfly:{a:Object.assign({e:[62,54],w:[62,67]},ROWT),b:Object.assign({e:[60,40],w:[58,28]},ROWT),hand:'w'},
- srow:{a:{h:[40,37],s:[38,46],p:[35,74],k:[52,66],a:[68,80],t:[70,74],e:[52,52],w:[64,58]},b:{h:[37,37],s:[36,46],p:[35,74],k:[52,66],a:[68,80],t:[70,74],e:[26,54],w:[40,61]},hand:'w',cable:[92,72]},
- down:{a:Object.assign({e:[48,26],w:[48,12]},SEATM),b:Object.assign({e:[37,51],w:[52,36]},SEATM),hand:'w',cable:[48,-10]},
- curl:{a:P({}),b:P({e:[50,36],w:[59,26]}),hand:'w'},
- tpush:{a:P({e:[49,36],w:[60,29]}),b:P({e:[49,36],w:[53,49]}),hand:'w',cable:[66,-10]},
- ohtri:{a:P({e:[55,7],w:[44,14]}),b:P({e:[55,7],w:[57,-7]}),hand:'w'},
- front:{a:P({}),b:P({e:[64,23],w:[78,23]}),hand:'w'},
- uprow:{a:P({w:[52,50]}),b:P({e:[42,17],w:[55,22]}),hand:'w'},
- face:{a:P({e:[64,23],w:[78,23]}),b:P({e:[40,17],w:[56,14]}),hand:'w',cable:[98,20]},
- lat:{fr:1,a:FR({}),b:FR({e1:[30,25],e2:[70,25],w1:[17,26],w2:[83,26]}),hand:'w'},
- shrug:{fr:1,a:FR({}),b:FR({s1:[42,18],s2:[58,18],e1:[40,32],e2:[60,32],w1:[39,45],w2:[61,45]}),hand:'w'},
- abd:{fr:1,a:FR({}),b:FR({k2:[60,69],a2:[70,87]}),hand:0},
- jack:{fr:1,a:FR({}),b:FR({e1:[33,12],e2:[67,12],w1:[30,-1],w2:[70,-1],k1:[40,70],k2:[60,70],a1:[34,90],a2:[66,90]}),hand:0},
- crunch:{a:{h:[11,85],s:[20,86],e:[14,78],w:[10,82],p:[45,86],k:[60,71],a:[72,88],t:[78,89]},b:{h:[20,68],s:[27,75],e:[24,65],w:[18,64],p:[45,86],k:[60,71],a:[72,88],t:[78,89]},hand:0},
- hleg:{a:{h:[53,15],s:[50,25],e:[50,13],w:[50,1],p:[50,52],k:[50,72],a:[50,91]},b:{h:[53,15],s:[50,25],e:[50,13],w:[50,1],p:[50,52],k:[69,50],a:[88,49]},hand:0,topbar:[30,0,70,0]},
- lleg:{a:{h:[84,85],s:[75,86],e:[68,90],w:[60,90],p:[48,86],k:[28,86],a:[9,87]},b:{h:[84,85],s:[75,86],e:[68,90],w:[60,90],p:[48,86],k:[46,66],a:[45,46]},hand:0},
- plank:{a:null,b:{h:[72,71],s:[64,76],e:[64,90],w:[76,90],p:[42,80],k:[30,84],a:[18,88],t:[16,91]},hand:0},
- splank:{a:null,b:{h:[72,49],s:[66,58],e:[66,74],w:[66,90],p:[45,72],k:[32,80],a:[18,88],t:[16,91],e2:[66,44],w2:[66,32]},hand:0},
- bridge:{a:{h:[88,86],s:[78,88],e:[70,90],w:[62,90],p:[58,86],k:[42,70],a:[38,88],t:[44,89]},b:{h:[88,86],s:[78,88],e:[70,90],w:[62,90],p:[58,70],k:[42,70],a:[38,88],t:[44,89]},hand:0},
- thrust:{a:{h:[84,58],s:[76,62],e:[64,72],w:[58,82],p:[56,84],k:[38,66],a:[36,90],t:[42,91]},b:{h:[84,58],s:[76,62],e:[64,62],w:[58,64],p:[56,64],k:[38,64],a:[36,90],t:[42,91]},hand:'w',box:[70,64,92,92]},
- calf:{a:P({}),b:{h:[50,6],s:[50,16],e:[50,30],w:[50,43],p:[50,44],k:[51,64],a:[50,84],t:[57,91]},hand:'w'},
- legpress:{a:{h:[17,49],s:[24,56],e:[30,66],w:[36,72],p:[40,74],k:[44,52],a:[60,50],t:[62,44]},b:{h:[17,49],s:[24,56],e:[30,66],w:[36,72],p:[40,74],k:[58,62],a:[75,52],t:[77,46]},hand:0,plate:1,seat:[[14,46],[38,78],[52,78]]},
- legext:{a:{h:[40,29],s:[38,38],e:[42,52],w:[48,60],p:[40,66],k:[60,66],a:[62,86],t:[68,87]},b:{h:[40,29],s:[38,38],e:[42,52],w:[48,60],p:[40,66],k:[60,66],a:[80,62],t:[82,56]},hand:0,seat:[[34,36],[36,70],[62,70]],pad:1},
- legcurl:{a:{h:[90,63],s:[80,66],e:[80,74],w:[86,74],p:[52,68],k:[30,68],a:[10,68],t:[8,62]},b:{h:[90,63],s:[80,66],e:[80,74],w:[86,74],p:[52,68],k:[30,68],a:[30,48],t:[24,46]},hand:0,bench:[8,74,92,74],pad:1},
- run:{a:null,b:{h:[57,13],s:[54,23],e:[62,35],w:[69,27],e2:[46,37],w2:[39,47],p:[50,51],k:[62,63],a:[58,82],t:[64,83],k2:[45,70],a2:[31,75],t2:[28,70]},hand:0},
- bike:{a:null,b:{h:[66,17],s:[60,24],e:[64,34],w:[67,42],p:[42,46],k:[57,57],a:[50,74],t:[56,75],k2:[50,61],a2:[44,79]},hand:0,bike:1},
- rower:{a:{h:[64,45],s:[60,54],e:[70,62],w:[78,66],p:[46,80],k:[60,62],a:[74,82],t:[76,76]},b:{h:[20,45],s:[22,54],e:[24,66],w:[36,62],p:[30,80],k:[52,78],a:[74,82],t:[76,76]},hand:0,rail:1},
- jump:{a:{a:[50,90],t:[57,91],k:[60,74],p:[42,66],s:[54,42],h:[58,33],e:[48,54],w:[42,62]},b:{h:[50,-2],s:[50,8],e:[50,-4],w:[50,-14],p:[50,36],k:[51,56],a:[50,76],t:[56,80]},hand:0},
- burpee:{a:{h:[71,61],s:[63,66],e:[63,78],w:[63,90],p:[42,77],k:[30,83],a:[18,88],t:[16,91]},b:{h:[50,-2],s:[50,8],e:[50,-4],w:[50,-14],p:[50,36],k:[51,56],a:[50,76],t:[56,80]},hand:0},
- swing:{a:{a:[50,90],t:[57,91],k:[55,72],p:[36,57],s:[61,45],h:[68,41],e:[58,58],w:[52,70]},b:P({e:[64,26],w:[78,26]}),hand:'w'},
- carry:{a:null,b:{h:[52,12],s:[51,22],e:[51,36],w:[51,49],p:[50,50],k:[57,69],a:[56,90],t:[62,91],k2:[45,70],a2:[38,89],t2:[44,91]},hand:'w'},
- twist:{a:null,b:{h:[30,49],s:[34,58],e:[44,68],w:[52,64],p:[46,84],k:[62,66],a:[76,76],t:[80,72]},hand:'w'},
- climb:{a:null,b:{h:[71,61],s:[63,66],e:[63,78],w:[63,90],p:[42,74],k:[30,82],a:[18,88],t:[16,91],k2:[55,80],a2:[44,88]},hand:0},
- backext:{a:{h:[60,97],s:[58,88],e:[62,80],w:[66,76],p:[50,64],k:[36,74],a:[24,84],t:[22,90]},b:{h:[80,48],s:[72,52],e:[66,60],w:[72,64],p:[50,64],k:[36,74],a:[24,84],t:[22,90]},hand:0,bench:[42,70,60,58]},
- quad4:{a:{h:[74,62],s:[66,68],e:[66,80],w:[66,90],p:[40,68],k:[40,88],a:[24,90],t:[22,90]},b:{h:[74,62],s:[66,68],e:[76,66],w:[88,64],p:[40,68],k:[40,88],a:[24,90],t:[22,90],k2:[26,68],a2:[12,66]},hand:0},
- fold:{a:P({}),b:{h:[64,80],s:[62,70],e:[62,80],w:[60,88],p:[50,50],k:[51,70],a:[50,90],t:[57,91]},hand:0},
- quadst:{a:null,b:P({e:[44,36],w:[42,50],k2:[50,70],a2:[42,52]}),hand:0},
- hipst:{a:null,b:{h:[48,28],s:[48,38],e:[48,52],w:[48,64],p:[44,68],k:[62,68],a:[62,90],t:[69,91],k2:[34,88],a2:[18,90],t2:[16,90]},hand:0},
- chest:{a:null,b:P({e:[38,24],w:[26,24]}),hand:0,wall:[24,-6,24,92]}
-};
-const L=(a,b,c='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"${c}/>`;
-function figBody(p,fr){
- if(fr){let s=`<circle cx="${p.h[0]}" cy="${p.h[1]}" r="6.5"/>`;
-  s+=L([50,18],[50,24])+L(p.s1,p.s2)+L([50,22],[50,50])+L(p.p1,p.p2);
-  s+=L(p.s1,p.e1)+L(p.e1,p.w1)+L(p.s2,p.e2)+L(p.e2,p.w2)+L(p.p1,p.k1)+L(p.k1,p.a1)+L(p.p2,p.k2)+L(p.k2,p.a2);return s}
- let s=`<circle cx="${p.h[0]}" cy="${p.h[1]}" r="6.5"/>`+L(p.s,p.p);
- if(p.k2)s+=L(p.p,p.k2)+L(p.k2,p.a2)+(p.t2?L(p.a2,p.t2):'');
- s+=L(p.p,p.k)+L(p.k,p.a)+(p.t?L(p.a,p.t):'');
- if(p.e2)s+=L(p.s,p.e2)+L(p.e2,p.w2);
- s+=L(p.s,p.e)+L(p.e,p.w);return s}
-function prop(eq,pt,c){if(!pt)return'';const[x,y]=pt;
- if(eq==='bar')return `<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="${c}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="1.6" fill="${c}" stroke="none"/>`;
- if(eq==='db')return `<rect x="${x-6}" y="${y-2.2}" width="12" height="4.4" rx="2" fill="${c}" stroke="none"/><rect x="${x-7}" y="${y-4}" width="3.4" height="8" rx="1" fill="${c}" stroke="none"/><rect x="${x+3.6}" y="${y-4}" width="3.4" height="8" rx="1" fill="${c}" stroke="none"/>`;
- if(eq==='kb')return `<circle cx="${x}" cy="${y+6}" r="5.5" fill="${c}" stroke="none"/><path d="M${x-3.5} ${y+2}Q${x} ${y-4} ${x+3.5} ${y+2}" fill="none" stroke="${c}" stroke-width="2"/>`;
- if(eq==='plate')return `<circle cx="${x}" cy="${y}" r="6" fill="none" stroke="${c}" stroke-width="2.6"/>`;
- if(eq==='ball')return `<circle cx="${x}" cy="${y}" r="6" fill="${c}" stroke="none" opacity=".85"/>`;
- return''}
-function figSVG(pid,eq,size){const d=PAT[pid];if(!d)return'';const fr=!!d.fr;const ink='currentColor',acc='var(--acc,#ff5b3a)';
- let s=`<svg class="fig" viewBox="0 -14 100 110" width="${size||64}" height="${size||64}" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round">`;
- s+=`<line x1="2" y1="92" x2="98" y2="92" stroke="${ink}" stroke-width="1.2" opacity=".35"/>`;
- const g=(x)=>`<g fill="none" stroke="${ink}" stroke-width="2.4" opacity=".55">${x}</g>`;
- if(d.bench)s+=g(L([d.bench[0],d.bench[1]],[d.bench[2],d.bench[3]],' stroke-width="4"')+(d.bench[1]===d.bench[3]?L([d.bench[0]+6,d.bench[1]],[d.bench[0]+6,92])+L([d.bench[2]-6,d.bench[3]],[d.bench[2]-6,92]):L([d.bench[0],d.bench[1]],[d.bench[0],92])));
- if(d.box)s+=`<rect x="${d.box[0]}" y="${d.box[1]}" width="${d.box[2]-d.box[0]}" height="${d.box[3]-d.box[1]}" fill="none" stroke="${ink}" stroke-width="2" opacity=".5"/>`;
- if(d.topbar)s+=g(L([d.topbar[0],d.topbar[1]],[d.topbar[2],d.topbar[3]],' stroke-width="3"'));
- if(d.par)s+=g(L([d.par[0],d.par[1]],[d.par[2],d.par[3]],' stroke-width="3"')+L([d.par[0]+4,d.par[1]],[d.par[0]+4,92])+L([d.par[2]-4,d.par[1]],[d.par[2]-4,92]));
- if(d.wall)s+=g(L([d.wall[0],d.wall[1]],[d.wall[2],d.wall[3]],' stroke-width="3"'));
- if(d.seat)s+=g(`<polyline points="${d.seat.map(p=>p.join(',')).join(' ')}" stroke-width="3.5"/>`);
- if(d.bike)s+=`<g fill="none" stroke="${ink}" stroke-width="2" opacity=".55"><circle cx="24" cy="78" r="12"/><circle cx="78" cy="78" r="12"/><polyline points="24,78 42,48 50,76 24,78"/><polyline points="50,76 68,44 78,78"/><line x1="64" y1="42" x2="70" y2="42"/><line x1="38" y1="46" x2="46" y2="46"/></g>`;
- if(d.rail)s+=g(L([10,86],[80,86],' stroke-width="3"')+L([76,74],[76,90]));
- const end=d.b,beg=d.a;
- if(d.cable){const w=end.w||end.w1;s+=`<line x1="${d.cable[0]}" y1="${d.cable[1]}" x2="${w[0]}" y2="${w[1]}" stroke="${ink}" stroke-width="1" opacity=".55" stroke-dasharray="2 2"/>`}
- if(beg)s+=`<g fill="none" stroke="${ink}" stroke-width="3" opacity=".22">${figBody(beg,fr)}</g>`;
- s+=`<g fill="none" stroke="${ink}" stroke-width="3.4">${figBody(end,fr)}</g>`;
- if(d.plate)s+=`<line x1="${end.t[0]-2}" y1="${end.t[1]-12}" x2="${end.t[0]+8}" y2="${end.t[1]+12}" stroke="${ink}" stroke-width="4" opacity=".6"/>`;
- if(d.pad&&end.a)s+=`<circle cx="${end.a[0]}" cy="${end.a[1]}" r="3.5" fill="${ink}" opacity=".5"/>`;
- if(d.hand&&eq&&eq!=='pdc'){const pts=fr?[end.w1,end.w2]:[end.w];if(beg&&!fr)s+=`<g opacity=".3">${prop(eq,beg.w,acc)}</g>`;for(const pt of pts)s+=prop(eq,pt,acc)}
- return s+'</g></svg>'}
-
-/* Carte des muscles (face / dos) */
-const MZ={
- pec:['f','M40 27 Q50 24 50 30 L50 36 Q44 38 39 34 Z M60 27 Q50 24 50 30 L50 36 Q56 38 61 34 Z'],
- del:['f','M34 24 Q39 21 41 26 L39 33 Q34 31 34 24 Z M66 24 Q61 21 59 26 L61 33 Q66 31 66 24 Z'],
- delB:['b','M34 24 Q39 21 41 26 L39 33 Q34 31 34 24 Z M66 24 Q61 21 59 26 L61 33 Q66 31 66 24 Z'],
- bic:['f','M33 34 L38 35 L37 46 L32 45 Z M67 34 L62 35 L63 46 L68 45 Z'],
- avb:['f','M31 47 L37 48 L35 60 L30 59 Z M69 47 L63 48 L65 60 L70 59 Z'],
- abs:['f','M45 38 L55 38 L55 56 L45 56 Z'],
- obl:['f','M40 39 L44 39 L44 55 L41 54 Z M60 39 L56 39 L56 55 L59 54 Z'],
- quad:['f','M41 60 L49 60 L48 80 L42 80 Z M59 60 L51 60 L52 80 L58 80 Z'],
- add:['f','M48 60 L50 62 L52 60 L51 72 L49 72 Z'],
- tib:['f','M42 84 L47 84 L46 98 L43 98 Z M58 84 L53 84 L54 98 L57 98 Z'],
- trap:['b','M42 20 L50 17 L58 20 L56 27 L50 34 L44 27 Z'],
- dors:['b','M40 28 L48 34 L48 48 L42 44 Z M60 28 L52 34 L52 48 L58 44 Z'],
- lomb:['b','M46 48 L54 48 L54 56 L46 56 Z'],
- tri:['b','M33 34 L38 35 L37 46 L32 45 Z M67 34 L62 35 L63 46 L68 45 Z'],
- fes:['b','M41 57 L50 57 L50 66 Q44 68 41 64 Z M59 57 L50 57 L50 66 Q56 68 59 64 Z'],
- isch:['b','M41 67 L49 67 L48 82 L42 82 Z M59 67 L51 67 L52 82 L58 82 Z'],
- mol:['b','M42 84 L47 84 L46 98 L43 98 Z M58 84 L53 84 L54 98 L57 98 Z'],
- abd:['b','M39 56 L42 56 L42 66 L39 64 Z M61 56 L58 56 L58 66 L61 64 Z']
-};
-const SIL='M50 4a6 6 0 1 1 0 12a6 6 0 1 1 0-12M44 18h12l10 5l3 22l2 15h-4l-3-14l-2-10v12l2 18l-1 18l1 16h-7l-1-16l-2-16l-2 16l-1 16h-7l1-16l-1-18l2-18v-12l-2 10l-3 14h-4l2-15l3-22z';
-function mapSVG(prim,sec,size){const z=(side)=>{let s='';for(const[k,[sd,d]]of Object.entries(MZ)){if(sd!==side)continue;const c=prim.includes(k)?'var(--acc,#ff5b3a)':sec.includes(k)?'var(--g,#f2a900)':null;if(c)s+=`<path d="${d}" fill="${c}"/>`}return s};
- const body=`<path d="${SIL}" fill="currentColor" opacity=".16"/>`;
- return `<svg class="map" viewBox="0 0 200 104" width="${size||64}" height="${(size||64)*0.52}" aria-hidden="true"><g>${body}${z('f')}</g><g transform="translate(100 0)">${body}${z('b')}</g></svg>`}
 </script>
 <script>
 /* Bibliothèque d'exercices : [nom, dessin, matériel, muscles principaux, muscles secondaires, catégorie] */
@@ -3484,14 +3895,11 @@ const renderSat=box=>{const SA=all('sat');const P=window.PLAN;
  bindDel(box,()=>renderSat(box))};
 
 /* ---------- Séance du jour ---------- */
-const SLOTFIG={squat:['sq','bar',['quad','fes'],['add','lomb']],dc:['bench','bar',['pec'],['del','tri']],dl:['hinge','bar',['lomb','fes','isch'],['dors','trap','quad']],rdl:['rdl','db',['isch','fes'],['lomb']],row:['row','db',['dors'],['bic','delB']],ohp:['ohp','db',['del'],['tri','trap']],pull:['pull','pdc',['dors'],['bic','delB']],incl:['incl','db',['pec'],['del','tri']],dips:['dip','pdc',['pec','tri'],['del']],lunge:['lunge','db',['quad','fes'],['add','isch']],split:['split','db',['quad','fes'],['add']],hip:['thrust','bar',['fes'],['isch']],face:['face','cable',['delB'],['trap']],curl:['curl','db',['bic'],['avb']],plank:['plank','pdc',['abs'],['del','fes']],abs:['crunch','pdc',['abs'],[]]};
-const SLOTHOME={squat:'sq',dc:'push',dl:'rdl',rdl:'rdl',row:'row',ohp:'push',incl:'push',dips:'dip',lunge:'lunge',split:'split',hip:'bridge',face:'rfly',curl:'curl'};
-const figOf=(o,home,size)=>{const f=SLOTFIG[o.s]||['sq','pdc',[],[]];return figSVG(home&&SLOTHOME[o.s]?SLOTHOME[o.s]:f[0],home?(o.s==='curl'?'band':'pdc'):f[1],size)};
 const FEEL=['','Facile','Bien','Dur','Trop dur'];
 const FEELH=['','4 reps ou plus en réserve','2 à 3 reps en réserve','1 rep en réserve','échec, ou technique qui se dégrade'];
 const WISH={'-':'Plus léger','=':'Garder le rythme','+':'Plus intense'};
 const strip=h=>String(h||'').replace(/<[^>]*>/g,'');
-const parseSets=str=>{const m=/^(\d+)\s*×\s*(\d+)(?:\s*à\s*(\d+))?\s*(s)?/.exec(strip(str));if(!m)return{n:3,lo:null,hi:null,fixed:true,sec:false};return{n:+m[1],lo:+m[2],hi:m[3]?+m[3]:+m[2],fixed:!m[3],sec:!!m[4]}};
+const parseSets=str=>{const m=/^(\d+)\s*×\s*(\d+)(?:\s*à\s*(\d+))?\s*(min\b|s\b)?/.exec(strip(str));if(!m)return{n:3,lo:null,hi:null,fixed:true,sec:false};const k=m[4]==='min'?60:1;return{n:+m[1],lo:+m[2]*k,hi:(m[3]?+m[3]:+m[2])*k,fixed:!m[3],sec:!!m[4]}};
 const restSec=str=>{const m=/(\d+)(?:\s*à\s*\d+)?\s*min/.exec(strip(str));return m?+m[1]*60:90};
 const exKey=o=>o.s+'|'+strip(o.name);
 const seances=()=>all('seance');
@@ -3547,17 +3955,20 @@ const renderSeance=()=>{const box=$('seance-in');if(!box)return;const P=window.P
  if(d&&d.k&&P.sess[d.k])return renderDraft(box,d,P);
  const wd=(new Date().getDay()+6)%7,items=P.week[wd]||[];const DN=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
  const st=items.filter(x=>x.s&&x.k),ca=items.filter(x=>!x.s);const N=cycleWeek();const todayK=new Set(st.map(x=>x.k));
+ const CD=P.cond||[],todayC=new Set(ca.filter(x=>x.c>=0).map(x=>x.c)),cOrd=CD.map((_,i)=>i).sort((a,b)=>{const r=i=>todayC.has(i)?0:CD[i].opt?2:1;return r(a)-r(b)});
  const order=Object.keys(P.sess).sort((a,b)=>(todayK.has(b)?1:0)-(todayK.has(a)?1:0));
  box.innerHTML=`<p class="lead">${st.length||ca.length?`Aujourd'hui, ${DN[wd]}, ton programme prévoit : <b>${esc([...st.map(x=>P.sess[x.k]?.n||x.t),...ca.map(x=>x.t)].join(' + '))}</b>.`:`Aujourd'hui, ${DN[wd]}, c'est repos dans ton programme : marche, étirements. Tu peux quand même choisir une séance.`}</p>
  ${seances().length?`<p class="mini">Semaine ${N} depuis ta première séance notée${N>4?` · ${(N-1)%4===0?'début d\'un nouveau cycle de 4 semaines : refais un test de charge (questionnaire, partie 4) si tu peux':'cycle '+(Math.floor((N-1)/4)+1)}`:''}.</p>`:''}
  ${adaptHTML(false)}
  <h3 style="margin-top:14px">Choisis ta séance</h3>
  <div class="spick">${order.map(k=>{const v=P.sess[k];return`<div class="card sp${todayK.has(k)?' today':''}"><div class="sph"><h3>${esc(v.n)}</h3>${todayK.has(k)?'<span class="tday">Prévue aujourd\'hui</span>':''}</div><ul class="spl">${v.ex.map(o=>{const T=nextTarget(o);const L=T.last&&T.last.sets.filter(x=>x.ok&&+x.r>0);return`<li><span>${esc(strip(o.name))}</span><b>${tgtTxt(T,o)}</b>${L&&L.length?`<small>avant : ${esc(L.map(x=>(+x.kg?f1(+x.kg)+' kg × ':'')+x.r).join(', '))}</small>`:''}</li>`}).join('')}</ul><button class="go" data-k="${esc(k)}">Commencer cette séance</button></div>`}).join('')}</div>
- <div class="sdo" style="margin-top:14px">${ca.map((x,i)=>`<button class="go alt2" data-c="${i}">Noter : ${esc(x.t)}</button>`).join('')}<button class="chipb" data-c="x">Noter du cardio ou un autre sport</button></div>
+ ${CD.length?`<h3 style="margin-top:18px">Tes séances de sport et de cardio</h3><div class="spick">${cOrd.map(i=>{const c=CD[i];return`<div class="card sp cnd${todayC.has(i)?' today':''}"><div class="sph"><div class="exh">${figSVG(c.fig,'pdc',56)}<h3>${esc(c.t)}</h3></div>${todayC.has(i)?'<span class="tday">Prévue aujourd\'hui</span>':''}</div><p class="tg">${esc(c.sp)}</p><dl class="blk">${c.b.map(([a,v])=>`<dt>${esc(a)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><button class="go alt2" data-cd="${i}">Noter cette séance</button></div>`}).join('')}</div>`:''}
+ <div class="sdo" style="margin-top:14px">${ca.filter(x=>!(x.c>=0)).map((x,i)=>`<button class="go alt2" data-c="${ca.indexOf(x)}">Noter : ${esc(x.t)}</button>`).join('')}<button class="chipb" data-c="x">Noter du cardio ou un autre sport</button></div>
  <div id="cardio-f"></div>
  ${histHTML()}`;
  box.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>startSession(b.dataset.k)));
  box.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>cardioForm(b.dataset.c==='x'?'Cardio ou autre sport':ca[+b.dataset.c].t)));
+ box.querySelectorAll('[data-cd]').forEach(b=>b.addEventListener('click',()=>{cardioForm(CD[+b.dataset.cd].t);const f=$('cardio-f');if(f)f.scrollIntoView({block:'center'})}));
  bindDel(box,renderSeance)};
 const cardioForm=t=>{const c=$('cardio-f');c.innerHTML=`<div class="card" style="margin-top:16px"><h3>${esc(t)}</h3><form id="fc" class="sform"><div class="row3"><label>Durée (min)<input type="number" id="cmin" min="1" max="600" inputmode="numeric" required></label><label>Distance (km, facultatif)<input type="number" id="ckm" min="0" max="500" step="0.1" inputmode="decimal"></label><label>Ressenti<select id="cfeel">${[1,2,3,4].map(v=>`<option value="${v}"${v===2?' selected':''}>${FEEL[v]}</option>`).join('')}</select></label></div><label>Note (facultatif)<input type="text" id="cnote" maxlength="200"></label><button class="go" type="submit">Enregistrer</button></form></div>`;
  $('fc').addEventListener('submit',e=>{e.preventDefault();const min=+$('cmin').value;if(!(min>0))return;addItem('seance',{id:uid(),d:today(),k:'cardio',n:t,min,km:+$('ckm').value||null,feel:+$('cfeel').value,note:$('cnote').value.trim().slice(0,200)});renderSeance()});$('cmin').focus()};
@@ -3655,6 +4066,9 @@ const renderBilan=box=>{const months=[...new Set([...seances().map(x=>x.d.slice(
  $('bm').addEventListener('change',e=>{bMonth=e.target.value;renderBilan(box)})};
 /* ---------- Compte ---------- */
 const CHANGES=[
+['14/12/2026','Calories et glucides revus à la baisse après les retours de sportifs et de coachs : activité de base, temps actif des séances et dépense des sports de combat corrigés, prise de masse plus douce (+7 %, 150 à 300 kcal), protéines à 2,2 g/kg en sèche.'],
+['14/12/2026','33 sports au choix (combat, natation, course, escalade, sports collectifs…), avec la fréquence, un 2e et un 3e sport, et un programme propre à chaque sport : séances, renfo adapté, footing et cardio, conseils sourcés.'],
+['14/12/2026','Muscu : full body avec épaules et mollets, haut / bas, push / pull / legs, split par muscle ou mixte. Un calendrier pour placer tes séances. Images animées et corrigées, et une image par exercice dans les programmes.'],
 ['13/12/2026','Suivi sportif : tu choisis ta séance, tes anciennes perfs s\'affichent à côté de chaque série, bilan du mois en graphiques, et ta diète s\'ajuste selon ton ressenti.'],
  ['13/12/2026','Onglet Aliments : les 3 444 aliments de la table officielle Ciqual 2025 de l\'Anses, avec sucres, fibres, sel, minéraux et vitamines.'],
  ['13/12/2026','Nouvel onglet Séance du jour : tu remplis tes séries pendant la séance, et tes prochaines séances s\'adaptent. Le suivi du poids prend ton ressenti.'],
