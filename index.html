@@ -493,6 +493,7 @@ dl.blk dd{margin:0;font-size:15px}
 <a href="#/hormones" data-v="hormones"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="17" r="2.5"/><path d="M8.2 8.3l2.6 6.4M15.8 8.3l-2.6 6.4M8.5 7h7"/></svg><span>Hormones<small>Le guide adapté à toi</small></span></a>
 <a href="#/suivi" data-v="suivi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 16l5-5 4 3 7-8"/><path d="M15 6h5v5"/></svg><span>Suivi sportif<small>Séance du jour, poids, bilan du mois</small></span></a>
 <a href="#/compte" data-v="compte"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg><span>Compte<small>Installer l'app, rappels, nouveautés</small></span></a>
+<button type="button" id="mreset" class="mreset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg><span>Réinitialiser<small>Effacer le profil, repartir de zéro</small></span></button>
 </aside>
 <div id="scrim" hidden></div>
 <main id="main">
@@ -1951,6 +1952,18 @@ td.plt{background:rgba(231,102,36,.08)}
 @media(min-width:900px){.jgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1180px){.jgrid{grid-template-columns:1fr 1.35fr 1fr 1fr}}
 .month td>b+.dt.now{margin-left:6px}
+
+/* ---- Réinitialiser ---- */
+#drawer .mreset{display:flex;align-items:center;gap:14px;margin-top:auto;padding:12px 14px 6px;border:0;border-top:1px solid rgba(255,255,255,.12);border-radius:0;background:transparent;color:var(--soft);font:600 15px/1.25 Inter,system-ui,sans-serif;text-align:left;cursor:pointer;min-height:52px}
+#drawer .mreset svg{width:22px;height:22px;stroke:currentColor}
+#drawer .mreset small{display:block;font-weight:500;font-size:12.5px;opacity:.8;margin-top:2px}
+#drawer .mreset:hover,#drawer .mreset:focus-visible{color:#fff;outline:none}
+#drawer .mreset:focus-visible{box-shadow:0 0 0 3px var(--acc);border-radius:10px}
+.rsk{display:flex;gap:10px;align-items:flex-start;margin:18px 0 8px;padding:14px;border:1px solid var(--line);border-radius:12px;font-size:15px;line-height:1.45}
+.rsk input{margin-top:3px;flex:none;width:18px;height:18px}
+.rsact{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.go.dz{background:#e5484d;color:#fff;box-shadow:none;font:700 15px Inter,system-ui,sans-serif;margin-top:0}
+.go.dz:disabled{opacity:.6;cursor:wait}
 
 </style>
 <header class="band hero">
@@ -4842,7 +4855,25 @@ const renderJour=()=>{const box=$('jour-in');if(!box||cur!=='jour')return;
  const b2=$('j-pd-ok');if(b2)b2.addEventListener('click',()=>{if(addReg($('j-pd').value))ok('C\'est noté : ton cycle est recalé sur le '+dFR($('j-pd').value)+'.')})};
 
 window.renderJour=renderJour;
+/* ---------- Réinitialiser : repartir de zéro ---------- */
+const resetAll=async full=>{
+ try{for(const k of ['nutri2','nutri','plan-start','menu-swaps','nxt-date','courses1'])localStorage.removeItem(k)}catch(e){}
+ dropDraft();
+ if(full){const keys=Object.keys(ST.cache);ST.cache={};if(ST.mode==='cloud'){for(const k of keys){try{await ST.db.doc('data/users/'+ST.uid+'/'+k).delete()}catch(e){}}}else{const o=lget();for(const k of keys)delete o[k];lset(o)}}
+ if(ST.mode==='cloud'){try{await ST.db.doc('data/users/'+ST.uid+'/profile').delete()}catch(e){}}
+ lastProf='';syncHooks();
+ if(window.APP&&APP.setMens)APP.setMens('');const r=$('reset');if(r)r.click()};
+const openReset=from=>{window.openSheetHTML(`<p class="kick">Réinitialiser</p><h2 id="fsh-t">Repartir de zéro</h2>
+ <p>Tu repars d'un questionnaire vide. On efface tes réponses au questionnaire, ta diète et tes menus, tes plats remplacés, ta liste de courses, ton programme et une séance en cours.</p>
+ <label class="ck rsk"><input type="checkbox" id="rs-all"> <span>Effacer aussi tout mon suivi : pesées, séances notées, journal des règles, satiété des repas et ajustements de ma diète</span></label>
+ <p class="mini">Sans cette case, ton suivi est gardé. ${ST.mode==='cloud'?'Ça s\'applique à ton compte, donc sur tous tes appareils.':'Ça concerne ce navigateur, sur cet appareil.'} On ne peut pas revenir en arrière.</p>
+ <div class="rsact"><button type="button" class="go dz" id="rs-go">Réinitialiser mon profil</button><button type="button" class="chipb" id="rs-no">Annuler</button></div><p class="okline" id="rs-msg" role="status" hidden></p>`,from);
+ const all_=$('rs-all'),go=$('rs-go');all_.addEventListener('change',()=>{go.textContent=all_.checked?'Tout effacer et repartir de zéro':'Réinitialiser mon profil'});
+ $('rs-no').addEventListener('click',()=>window.closeSheetX());
+ go.addEventListener('click',async()=>{go.disabled=true;go.textContent='Effacement…';await resetAll(all_.checked);window.closeSheetX(true);if(location.hash==='#top')route();else location.hash='#top';window.scrollTo({top:0,behavior:'instant'})})};
+$('mreset').addEventListener('click',e=>{closeMenu(false);openReset(burger)});
 const CHANGES=[
+ ['14/12/2026',"Bouton « Réinitialiser » en bas du menu : efface ton profil pour repartir de zéro, avec ou sans ton suivi (pesées, séances, règles). Une confirmation est demandée avant."],
  ['14/12/2026',"Nouvel écran « Aujourd'hui » : ta séance, ton cycle, tes menus, ton eau et ta pesée du jour sur une seule page. C'est la page d'accueil."],
  ['14/12/2026',"Journal des règles (Suivi, « Mes règles ») : un bouton « Mes règles ont commencé aujourd'hui ». Ton cycle, tes menus et ton rappel de calendrier se recalent sur les vraies dates, avec ta durée moyenne et un repère de régularité."],
  ['14/12/2026',"Alerte santé : si tes règles disparaissent (sans contraception, grossesse ni ménopause), ou se dérèglent avec une perte de poids ou beaucoup d'entraînement, un message te le signale. En perte de gras, ton énergie disponible ne descend plus sous 30 kcal par kg de masse maigre (25 pour les hommes)."],
