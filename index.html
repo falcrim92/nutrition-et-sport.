@@ -549,14 +549,15 @@ dl.blk dd{margin:0;font-size:15px}
 </fieldset>
 <fieldset><legend>4 · Ton sport</legend>
 <div class="form">
-<label class="full">Ton sport principal<select id="type"></select></label>
-<label>Combien de fois par semaine ?<select id="ns"><option value="0">Aucune séance pour l'instant</option><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="x">Je ne sais pas</option></select></label>
+<p class="full mini" style="margin:0">Tes sports : choisis ton sport 1, puis ajoute un sport 2 et un sport 3 seulement si tu en pratiques plusieurs.</p>
+<label>Sport 1<select id="type"></select></label>
+<label>Fois par semaine (sport 1)<select id="ns"><option value="0">Aucune séance pour l'instant</option><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="x">Je ne sais pas</option></select></label>
+<label>Sport 2 (facultatif)<select id="t2"></select></label>
+<label id="row-n2">Fois par semaine (sport 2)<select id="n2"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
+<label>Sport 3 (facultatif)<select id="t3"></select></label>
+<label id="row-n3">Fois par semaine (sport 3)<select id="n3"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
 <label>Durée d'une séance<select id="dur"><option value="30">30 min</option><option value="45">45 min</option><option value="60" selected>1 h</option><option value="75">1 h 15</option><option value="90">1 h 30</option><option value="120">2 h</option><option value="x">Je ne sais pas</option></select></label>
-<label class="full">Tu le mélanges avec d'autres sports ?<select id="mix2"><option value="0" selected>Non, seulement celui-là</option><option value="1">Oui, avec 1 autre sport</option><option value="2">Oui, avec 2 autres sports</option></select></label>
-<label id="row-t2">2e sport<select id="t2"></select></label>
-<label id="row-n2">Fois par semaine (2e sport)<select id="n2"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
-<label id="row-t3">3e sport<select id="t3"></select></label>
-<label id="row-n3">Fois par semaine (3e sport)<select id="n3"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
+<input type="hidden" id="mix2" value="0"><input type="hidden" id="spv" value="2">
 <label class="full" id="row-spec">Tu veux des exercices spécifiques à ton sport ?<select id="spec"><option value="o" selected>Oui : séances de mon sport, renfo et cardio adaptés</option><option value="n">Non : un programme général</option></select></label>
 <label class="full" id="row-np">Séances de préparation physique en plus de ton sport<select id="np"><option value="x" selected>Je ne sais pas (on choisit pour toi)</option><option value="0">Aucune</option><option value="1">1 par semaine</option><option value="2">2 par semaine</option><option value="3">3 par semaine</option><option value="4">4 par semaine</option></select></label>
 <input type="hidden" id="wplan" value="">
@@ -2947,14 +2948,14 @@ Object.assign(SPEX,{
 });
 for(const[k,v]of Object.entries(SPEX))if(window.SLOTFIG)SLOTFIG[k]=v.fig;
 const spOpts=sel=>[...new Set(SPORTS.map(s=>s[2]))].map(g=>`<optgroup label="${g}">`+SPORTS.filter(s=>s[2]===g).map(s=>`<option value="${s[0]}"${s[0]===sel?' selected':''}>${esc(s[1])}</option>`).join('')+'</optgroup>').join('');
-$('type').innerHTML=spOpts('mus');$('t2').innerHTML=spOpts('run');$('t3').innerHTML=spOpts('yoga');
+$('type').innerHTML=spOpts('mus');$('t2').innerHTML='<option value="" selected>Aucun</option>'+spOpts('');$('t3').innerHTML='<option value="" selected>Aucun</option>'+spOpts('');
 const srcTag=k=>{if(k==='prat'||!SPSRC[k])return'<span class="ev f">Pratique courante</span>';const[t,u,e]=SPSRC[k];return`<a href="${u}">${t}</a> <span class="ev ${e}">${e==='s'?'Solide':e==='m'?'Modéré':'Faible'}</span>`};
 
 /* État */
 const S={sex:'h',diet:'o'};
 const segBind=(id,key)=>{const bs=[...document.querySelectorAll('#'+id+' button')];const set=v=>{S[key]=v;for(const b of bs)b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false')};for(const b of bs)b.addEventListener('click',()=>{set(b.dataset.v);run()});return set};
 const setSex=segBind('sex','sex'),setDiet=segBind('diet','diet'),setMens=segBind('mens','mens');
-const IDS=['age','ht','wt','goal','job','steps','avoid','ns','dur','type','mix2','t2','n2','t3','n3','spec','np','spl','wplan','lvl','place','pu','pl','sqw','sqr','bpw','bpr','dlw','dlr','plk','abs','sil','env','legs','mank','msh','hp','hpt','hm','hmt','hb','hbt','nxt','cyl','amr'];
+const IDS=['age','ht','wt','goal','job','steps','avoid','ns','dur','type','mix2','t2','n2','t3','n3','spv','spec','np','spl','wplan','lvl','place','pu','pl','sqw','sqr','bpw','bpr','dlw','dlr','plk','abs','sil','env','legs','mank','msh','hp','hpt','hm','hmt','hb','hbt','nxt','cyl','amr'];
 const checks=()=>[...document.querySelectorAll('#alg input,#intol input,#noag input,#nohl input')];
 const ck=c=>c.closest('.chk').id+':'+c.value;
 const save=()=>{const o={sex:S.sex,diet:S.diet,mens:S.mens||'',chk:checks().filter(c=>c.checked).map(ck)};for(const id of IDS)o[id]=$(id).value;try{localStorage.setItem('nutri2',JSON.stringify(o))}catch(e){}if(window.onProfileSave)window.onProfileSave(o)};
@@ -2963,6 +2964,8 @@ const load=()=>{let o=null;try{o=JSON.parse(localStorage.getItem('nutri2')||'nul
  if(!o){try{const a=JSON.parse(localStorage.getItem('nutri')||'null');if(a)o={sex:a.sex,age:a.age,ht:a.ht,wt:a.wt,goal:a.goal}}catch(e){}}
  if(!o)return;if(o.sex)setSex(o.sex);if(o.diet)setDiet(o.diet);if(o.mens)setMens(o.mens);
  for(const id of IDS)if(o[id]!=null&&$(id)){$(id).value=o[id];if($(id).tagName==='SELECT'&&$(id).value==='')$(id).value=defaults[id]}
+ /* ancien questionnaire : « Tu le mélanges avec d'autres sports ? » */
+ if(o.spv!=='2'){const mx=+o.mix2||0;if(mx<1)$('t2').value='';if(mx<2)$('t3').value='';$('spv').value='2'}
  if(o.chk)for(const c of checks())c.checked=o.chk.includes(ck(c))};
 /* Cases « aucun » */
 const noag=document.querySelector('#noag input'),nohl=document.querySelector('#nohl input');
@@ -2995,9 +2998,9 @@ const run=()=>{
  const nsv=$('ns').value;const n1=nsv==='x'?2:(+nsv||0);if(nsv==='x')hyp.push('2 séances par semaine');
  let dur=$('dur').value;if(dur==='x'){dur=60;if(n1>0)hyp.push("séances d'1 h")}else dur=+dur||60;
  const type=SPK[$('type').value]?$('type').value:'x';if(type==='x'&&n1>0)hyp.push('sport non précisé : intensité moyenne (5 MET)');
- const mx=+$('mix2').value||0;
- for(const id of ['row-t2','row-n2'])$(id).hidden=mx<1;for(const id of ['row-t3','row-n3'])$(id).hidden=mx<2;
- const SPS=[];for(const x of [{v:type,n:n1}].concat(mx>=1?[{v:SPK[$('t2').value]?$('t2').value:'x',n:+$('n2').value||1}]:[],mx>=2?[{v:SPK[$('t3').value]?$('t3').value:'x',n:+$('n3').value||1}]:[])){if(!x.n)continue;const o=SPS.find(y=>y.v===x.v);if(o)o.n+=x.n;else SPS.push({v:x.v,n:x.n,f:SPK[x.v].f,sn:SPK[x.v].sn,met:SPK[x.v].met})}
+ const t2v=$('t2').value,t3v=$('t3').value;$('row-n2').hidden=!t2v;$('row-n3').hidden=!t3v;
+ const XS=[t2v?{v:SPK[t2v]?t2v:'x',n:+$('n2').value||1}:null,t3v?{v:SPK[t3v]?t3v:'x',n:+$('n3').value||1}:null].filter(Boolean);const mx=XS.length;$('mix2').value=String(mx);
+ const SPS=[];for(const x of [{v:type,n:n1}].concat(XS)){if(!x.n)continue;const o=SPS.find(y=>y.v===x.v);if(o)o.n+=x.n;else SPS.push({v:x.v,n:x.n,f:SPK[x.v].f,sn:SPK[x.v].sn,met:SPK[x.v].met})}
  const isStr=v=>SPK[v].f==='str';
  const Sm0=sum(SPS.filter(x=>isStr(x.v)).map(x=>x.n)),others=SPS.filter(x=>!isStr(x.v)),T=sum(SPS.map(x=>x.n));
  const spec=$('spec').value!=='n'&&others.length>0;
@@ -4305,6 +4308,7 @@ const renderBilan=box=>{const months=[...new Set([...seances().map(x=>x.d.slice(
  $('bm').addEventListener('change',e=>{bMonth=e.target.value;renderBilan(box)})};
 /* ---------- Compte ---------- */
 const CHANGES=[
+['14/12/2026','Questionnaire : tu choisis jusqu\'à 3 sports (sport 1, sport 2, sport 3), chacun avec son nombre de séances par semaine.'],
 ['14/12/2026','Liste de courses de la semaine, rangée par rayon, à cocher au magasin, à copier ou partager.'],
 ['14/12/2026','Séance du jour propre à chaque sport (rounds, allure, randori, voies…), effort ressenti et charge de la semaine tous sports confondus, score de forme du matin qui allège la séance si besoin.'],
 ['14/12/2026','Charges recalculées toutes seules avec tes séances notées. Calendrier qui place intelligemment plusieurs sports et calories ajustées jour par jour.'],
