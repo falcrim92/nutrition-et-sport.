@@ -2088,6 +2088,154 @@ td.plt{background:rgba(231,102,36,.08)}
 @media(min-width:900px) and (max-width:1179px){.jgrid.jg3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
 
+/* ---- Lecture rapide : l'essentiel d'abord, le détail en retrait ---- */
+:root{--fxa:var(--acc,#c8f03c)}
+#hz-h,#hz-f{--fxa:var(--sun)}
+body{font-size:17.5px}
+#hz-h,#hz-f{font-size:17.5px}
+.lead{font-size:clamp(19px,2.3vw,21px);line-height:1.5}
+.mini{font-size:15px}
+mark.k{color:inherit;font-weight:700;padding:0 .06em;border-radius:3px;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--fxa) 46%,transparent) 58%) no-repeat 0 0/0% 100%;transition:background-size .9s cubic-bezier(.2,.8,.2,1) .4s}
+.in mark.k,dialog mark.k,html:not(.fx) mark.k{background-size:100% 100%}
+.fx .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.fx .rv.in{opacity:1;transform:none}
+@keyframes fxdraw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+.fx .rv.in .fx-ic svg *,.fx .fx-hic.in svg *{animation:fxdraw 1.1s ease calc(var(--i,0)*90ms + .25s) backwards}
+/* titre de section : icône animée */
+:is(#hz-h,#hz-f,body) .fx-sec .wrap>h2{font-size:clamp(34px,5.4vw,54px)}
+.fx-hic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:color-mix(in srgb,var(--fxa) 14%,transparent);color:var(--fxa);margin-bottom:14px;position:relative}
+.fx-hic .fxi{width:30px;height:30px;animation:fxfloat 4.5s ease-in-out infinite}
+.fx-hic::after{content:'';position:absolute;inset:-5px;border-radius:22px;border:2px solid var(--fxa);opacity:0;animation:fxping 3.4s ease-out 1.2s infinite}
+@keyframes fxping{0%{opacity:.55;transform:scale(.92)}70%,100%{opacity:0;transform:scale(1.2)}}
+@keyframes fxfloat{50%{transform:translateY(-3px) rotate(-4deg)}}
+/* l'essentiel */
+.fx-ess{margin-top:16px}
+.fx-pts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));max-width:1040px}
+.fx-pt{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.alt .fx-pt,.alt .fx-tile,.alt .fx-ring{background:var(--bg)}
+.fx-pt p{margin:0;font-size:18.5px;line-height:1.4;font-weight:500}
+.fx .fx-ess .fx-pt,.fx .fx-ess .fx-tile,.fx .fx-ess .fx-dk,.fx .fx-steps .fx-st{opacity:0;transform:translateY(12px);transition:opacity .5s ease calc(var(--i,0)*90ms + .1s),transform .6s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*90ms + .1s)}
+.fx .fx-ess.in .fx-pt,.fx .fx-ess.in .fx-tile,.fx .fx-ess.in .fx-dk,.fx .fx-steps.in .fx-st{opacity:1;transform:none}
+.fx-ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--fxa) 14%,transparent);color:var(--fxa)}
+.fx-ic .fxi{width:24px;height:24px}
+.fx-pts.rank{grid-template-columns:1fr;max-width:720px;gap:10px}
+.fx-pts.rank .fx-n{flex:none;width:30px;text-align:center;font:800 32px/1 'Barlow Condensed',Outfit,sans-serif;color:var(--fxa)}
+.fx-pts.rank .fx-pt:nth-child(n+3) .fx-n{opacity:.75}
+.fx-pts.rank .fx-pt:nth-child(n+4) .fx-n{opacity:.55}
+/* tuiles des macros */
+.fx-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.fx-tile{padding:18px;border-radius:20px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c)}
+.fx-tile .fx-ic{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+.fx-tn{display:block;margin-top:12px;font:800 24px/1 'Barlow Condensed',Outfit,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.fx-big{display:block;font:800 46px/1 'Barlow Condensed',Outfit,sans-serif;color:var(--c);margin:6px 0 4px}
+.fx-big small{font-size:18px;color:var(--soft);font-weight:700}
+.fx-tile p{margin:4px 0 0;font-size:17.5px;line-height:1.4}
+.fx-tile .fx-me{color:var(--soft);font-size:15.5px}
+.fx-tile .fx-me b{color:var(--ink)}
+/* journée type */
+.fx-day{margin-top:14px;overflow-x:auto;scrollbar-width:none;padding:4px 0 8px;-webkit-overflow-scrolling:touch}
+.fx-day::-webkit-scrollbar{display:none}
+.fx-dl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(112px,1fr);gap:12px;position:relative;min-width:max-content}
+.fx-dl::before{content:'';position:absolute;left:23px;right:40px;top:23px;height:2px;background:linear-gradient(90deg,var(--fxa),color-mix(in srgb,var(--fxa) 10%,transparent))}
+.fx-dk{display:flex;flex-direction:column;gap:6px;position:relative}
+.fx-dk .fx-ic{background:var(--bg);border:2px solid color-mix(in srgb,var(--fxa) 60%,transparent)}
+.alt .fx-dk .fx-ic{background:var(--panel)}
+.fx-dk b{font:800 21px/1 'Barlow Condensed',Outfit,sans-serif;margin-top:4px}
+.fx-dk span:last-child{font-size:15px;color:var(--soft);line-height:1.3}
+/* anneau du cycle */
+.fx-ring{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:16px;padding:18px;border-radius:20px;background:var(--panel);border:1px solid var(--line);max-width:640px}
+.fx-ring svg{width:min(230px,60vw);height:auto;flex:none}
+.fx-ring .arc{fill:none;stroke-dasharray:0 100}
+.fx-ess.in .fx-ring .arc,html:not(.fx) .fx-ring .arc{stroke-dasharray:var(--len) 100;transition:stroke-dasharray 1.2s cubic-bezier(.3,.7,.2,1) var(--d)}
+.fx-rt1{font:800 30px 'Barlow Condensed',Outfit,sans-serif;fill:var(--ink)}
+.fx-rt2{font:500 12.5px Inter,system-ui,sans-serif;fill:var(--soft)}
+.fx-rme{transition:transform .6s}
+.fx-rleg{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.fx-rleg li{display:flex;align-items:center;gap:10px;font-size:17px}
+.fx-rleg i{width:14px;height:14px;border-radius:4px;flex:none}
+.fx-rleg span{color:var(--soft);font-size:15px}
+/* sections gardées visibles */
+.bodygrid.fx-keep{grid-template-columns:minmax(0,560px);justify-content:center}
+.fx .rv.in .fill{animation:fxgrow 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fxgrow{from{clip-path:inset(0 100% 0 0 round 8px)}to{clip-path:inset(0 0 0 0 round 8px)}}
+/* bouton « Lire le détail » */
+.fx-more{display:flex;align-items:center;gap:12px;width:100%;max-width:540px;margin:22px 0 0;padding:15px 18px;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--fxa) 55%,transparent);background:color-mix(in srgb,var(--fxa) 8%,transparent);color:var(--ink);font:600 17.5px/1.25 Inter,system-ui,sans-serif;cursor:pointer;text-align:left;transition:background .2s,border-color .2s}
+.fx-more:hover{background:color-mix(in srgb,var(--fxa) 16%,transparent);border-color:var(--fxa)}
+.fx-more .fxi{width:22px;height:22px;color:var(--fxa);flex:none}
+.fx-more .fx-ml{flex:1}
+.fx-more small{display:block;color:var(--soft);font-weight:500;font-size:13.5px;margin-top:2px}
+.fx-more .chev{width:18px;height:18px;transition:transform .2s}
+.fx-more:hover .chev{transform:translateX(3px)}
+.fx-more.sm{display:inline-flex;width:auto;max-width:100%;margin-top:14px;padding:10px 14px;font-size:15.5px;border-radius:12px;align-self:flex-start}
+.fx-more.sm .fxi{width:19px;height:19px}
+/* textes courts */
+.fx-short .fx-lnk,.fx-lnk{display:inline-flex;align-items:center;gap:2px;background:none;border:0;padding:0;color:var(--fxa);font:inherit;font-size:.88em;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;white-space:nowrap}
+.fx-lnk .fxi{width:16px;height:16px}
+.fx-steps{display:flex;align-items:flex-start;gap:6px;margin:22px 0 4px;max-width:560px}
+.fx-st{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:66px;text-align:center}
+.fx-st .fx-ic{width:52px;height:52px;border-radius:16px}
+.fx-st .fx-ic .fxi{width:26px;height:26px}
+.fx-st b{font:800 18px/1 'Barlow Condensed',Outfit,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.fx-st small{font-size:12.5px;color:var(--soft);line-height:1.2}
+.fx-sep{flex:1;min-width:10px;height:2px;margin-top:25px;background:repeating-linear-gradient(90deg,var(--fxa) 0 6px,transparent 6px 12px);opacity:.65;animation:fxdash 1.2s linear infinite}
+@keyframes fxdash{to{background-position:12px 0}}
+.fx-tz{font-size:17px}
+.fx-tz p,.fx-tz ul{margin:6px 0 0}
+.fx-tz ul{padding-left:1.2em}
+.fx-tip{display:flex;gap:8px;align-items:center;color:var(--soft);font-size:16px;margin:4px 0 0}
+.fx-tip .fxi{width:18px;height:18px;color:var(--fxa);flex:none}
+/* sources et petites aides repliées sur une ligne */
+.fx-cl{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;line-clamp:1;overflow:hidden;cursor:pointer}
+.fx-cl.fx-op{display:block;-webkit-line-clamp:unset;line-clamp:none}
+.fx-cl:not(.fx-op)::before{content:'+ ';color:var(--fxa);font-weight:800}
+.fx-cl:focus-visible{outline:2px solid var(--fxa);outline-offset:2px}
+/* idées reçues : cartes à retourner */
+:is(#hz-h,#hz-f,body) .myth.fx-fl>.m{cursor:pointer;position:relative;padding-top:46px;min-height:150px;transition:border-color .25s,opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+:is(#hz-h,#hz-f,body) .myth.fx-fl>.m:hover{border-color:color-mix(in srgb,var(--fxa) 60%,transparent)}
+:is(#hz-h,#hz-f,body) .myth.fx-fl>.m::before{content:'Idée reçue';position:absolute;top:16px;left:18px;font:700 12px/1 Inter,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#ff6b5a}
+:is(#hz-h,#hz-f,body) .myth.fx-fl>.m::after{content:'Vrai ou faux ? Touche';position:absolute;top:12px;right:14px;padding:5px 10px;border-radius:99px;font:600 12.5px/1 Inter,system-ui,sans-serif;color:var(--bg);background:var(--fxa)}
+:is(#hz-h,#hz-f,body) .myth.fx-fl>.m.on::before{content:'La réponse';color:var(--fxa)}
+:is(#hz-h,#hz-f,body) .myth.fx-fl>.m.on::after{content:'↺';background:transparent;color:var(--soft);font-size:18px;padding:2px 6px}
+:is(#hz-h,#hz-f,body) .myth.fx-fl>.m:not(.on) .no{text-decoration:none;color:var(--ink);font-size:21px}
+:is(#hz-h,#hz-f,body) .myth.fx-fl>.m:not(.on) .yes,:is(#hz-h,#hz-f,body) .myth.fx-fl>.m:not(.on) .src{display:none}
+:is(#hz-h,#hz-f,body) .myth.fx-fl>.m.on .yes{font-size:18px}
+:is(#hz-h,#hz-f,body) .myth.fx-fl>.m.flip{animation:fxflip .46s ease}
+@keyframes fxflip{50%{transform:perspective(800px) rotateY(88deg)}}
+/* fenêtres « En savoir plus » */
+dialog.det{position:fixed;inset:0 0 0 auto;margin:0;width:min(800px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;padding:0;border:0;border-left:1px solid var(--line);background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:-30px 0 80px rgba(0,0,0,.5);font-size:17px}
+dialog.det:not([open]){display:none}
+dialog.det::backdrop{background:rgba(5,6,8,.68);backdrop-filter:blur(4px)}
+dialog.det[open]{animation:fxdin .36s cubic-bezier(.2,.8,.2,1)}
+@keyframes fxdin{from{transform:translateX(60px);opacity:0}}
+@keyframes fxdup{from{transform:translateY(90px);opacity:0}}
+.det-hd{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px 10px 20px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.det-k{display:flex;align-items:center;gap:8px;font:700 13px/1 Inter,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--fxa)}
+.det-k .fxi{width:18px;height:18px}
+.det-x{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.det-x .fxi{width:22px;height:22px}
+.det-in{padding:6px 22px calc(48px + env(safe-area-inset-bottom))}
+.det-in .det-t{font-size:clamp(26px,3.6vw,36px);margin:16px 0 18px}
+.det-b>:first-child{margin-top:0}
+.det-b .cards,.det-b .bodygrid{grid-template-columns:1fr}
+html.det-open{overflow:hidden}
+@media(max-width:760px){
+ dialog.det{inset:auto 0 0 0;width:100vw;height:94dvh;max-height:94dvh;border-left:0;border-top:1px solid var(--line);border-radius:22px 22px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.5)}
+ dialog.det[open]{animation-name:fxdup}
+ .det-in{padding:4px 16px calc(40px + env(safe-area-inset-bottom))}
+ .fx-pt p{font-size:17.5px}
+ .fx-pt{padding:12px 14px;gap:12px}
+ .fx-ic{width:42px;height:42px;border-radius:13px}
+ .fx-big{font-size:40px}
+ :is(#hz-h,#hz-f,body) .fx-sec .wrap>h2{font-size:clamp(32px,9vw,42px)}
+}
+@media print{.fx .rv{opacity:1!important;transform:none!important}mark.k{background-size:100% 100%}}
+@media(prefers-reduced-motion:reduce){.fx .rv,.fx .fx-ess .fx-pt,.fx .fx-ess .fx-tile,.fx .fx-ess .fx-dk,.fx .fx-steps .fx-st{opacity:1!important;transform:none!important}mark.k{background-size:100% 100%}.fx-ring .arc{stroke-dasharray:var(--len) 100!important}}
+.fx-jk{display:flex;align-items:center;gap:7px}
+.fx-jk .jki{width:17px;height:17px;flex:none}
+.foot .fx-short{font-size:clamp(19px,2.3vw,21px);line-height:1.5;max-width:60ch}
+span.hint.fx-cl{display:-webkit-box}
+span.hint.fx-cl.fx-op{display:block}
+
 </style>
 <header class="band hero">
 <div class="wrap">
@@ -4077,6 +4225,7 @@ const perTag=dd=>{const q=pdOf(dd.d);if(!(q>=0&&q<5))return '';return `<span cla
  if(used.has('pull')){const[a,b]=bwPL();rows4.push([a,b,'+1 rep sur la 1re série','+1 rep par série','+1 rep par série'])}
  $('p4w').innerHTML=`<h3>Tes 4 semaines</h3><p class="mini">Le même mois que tes menus. Tu n'augmentes que si tu as réussi toutes tes reps proprement la semaine d'avant.</p><div class="tw" style="margin-top:6px"><table class="stack"><thead><tr><th>Exercice</th><th>Semaine 1</th><th>Semaine 2</th><th>Semaine 3</th><th>Semaine 4</th></tr></thead><tbody>${rows4.map(r=>'<tr>'+r.map((c,i)=>i?'<td>'+c+'</td>':'<td><b>'+c+'</b></td>').join('')+'</tr>').join('')}</tbody></table></div><ul style="margin-top:10px">${goal==='p'?'<li><b>Sèche :</b> garde des charges lourdes, c\'est le signal qui protège ton muscle quand tu manges moins.</li>':goal==='g'?'<li><b>Prise de muscle :</b> en semaines 3 et 4, ajoute 1 série aux exercices complémentaires.</li>':''}${mg==='exp'?'<li><b>Explosif :</b> sur les sauts et les lancers, n\'ajoute pas de reps : cherche plus de hauteur, de distance ou de vitesse. Arrête la série dès que ça ralentit.</li>':mg==='f'?'<li><b>Force :</b> dès que toutes tes reps passent proprement, +2,5 kg. Une semaine plus légère (−10 %) toutes les 4 à 6 semaines t\'aide à récupérer.</li>':mg==='end'?'<li><b>Endurance :</b> +2 reps par semaine jusqu\'au haut de la fourchette, puis un peu plus lourd. Garde des repos courts (45 s à 1 min).</li>':''}<li><b>Semaine 5 :</b> refais un test (charge × reps) et entre-le en haut : tout se recalcule.</li></ul><p class="src">Sources : <a href="https://sfu.ca/~ryand/kin343/ACSMresistance.pdf">ACSM 2009 (augmenter de 2 à 10 % quand tu dépasses tes reps)</a> <span class="ev s">Solide</span>${goal==='p'?' · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492">Helms 2014 (garder la muscu lourde en sèche)</a>':''}${goal==='g'?' · Schoenfeld 2017 via <a href="https://core.ac.uk/download/200371264.pdf">Heaselgrave</a> (plus de séries, un peu plus de muscle)':''} · progression semaine par semaine : pratique courante <span class="ev f">Faible</span></p>`;
  if(window.renderJour)try{window.renderJour()}catch(e){console.error(e)}
+ if(window.FX_AFTER)try{window.FX_AFTER()}catch(e){console.error(e)}
 };
 $('q').addEventListener('submit',e=>e.preventDefault());
 $('pweek').addEventListener('change',e=>{const t=e.target;if(!t.matches('select.mv'))return;let W={};try{W=JSON.parse($('wplan').value||'{}')||{}}catch(_){}W[t.dataset.id]=+t.value;$('wplan').value=JSON.stringify(W);run()});
@@ -5108,9 +5257,9 @@ const renderJour=()=>{const box=$('jour-in');if(!box||cur!=='jour')return;
  jMsg='';
  /* eau et pesée */
  const ow=$('ow'),wtxt=ow?ow.textContent.replace(/^Eau\s*:\s*/,'').replace('/jour',' par jour'):'';
- const eau=`<div class="card jt"><p class="jk">Ton eau</p><h3>${esc(wtxt.replace(/\s*\+ la sueur$/,''))}</h3><p class="mini">Boissons et aliments compris. ${hasS?'Jour de séance : ajoute ce que tu transpires, bois pendant et après selon ta soif.':'Bois selon ta soif, un grand verre à chaque repas.'}</p></div>`;
+ const eau=`<div class="card jt"><p class="jk">Ton eau</p><h3>${esc(wtxt.replace(/\s*\+ la sueur$/,''))}</h3><p class="mini">${hasS?'Jour de séance : bois aussi pendant et après, selon ta soif.':'Selon ta soif, un grand verre à chaque repas.'}</p></div>`;
  const W=all('weight'),lw=W[W.length-1],dd=lw?Math.round((dms(td)-dms(lw.d))/DAY):null,late=!lw||dd>=4;
- const pes=`<div class="card jt"><p class="jk">Ta pesée</p>${lw&&dd===0?`<h3>${f1(lw.kg)} kg aujourd'hui</h3><p class="okline">Pesée notée.</p>`:!lw?'<h3>Pas encore de pesée</h3><p class="mini">Le matin, à jeun, 2 à 3 fois par semaine : ta diète s\'ajuste avec ton poids et ton ressenti.</p>':dd>=4?`<h3>Pense à te peser</h3><p class="mini">Dernière pesée il y a ${dd} jours (${f1(lw.kg)} kg). Le matin, à jeun, avant de manger.</p>`:`<h3>${f1(lw.kg)} kg</h3><p class="mini">Dernière pesée ${dd===1?'hier':'il y a '+dd+' jours'}. Repère : 2 à 3 matins par semaine.</p>`}
+ const pes=`<div class="card jt"><p class="jk">Ta pesée</p>${lw&&dd===0?`<h3>${f1(lw.kg)} kg aujourd'hui</h3><p class="okline">Pesée notée.</p>`:!lw?'<h3>Pas encore de pesée</h3><p class="mini">Le matin à jeun, 2 à 3 fois par semaine.</p>':dd>=4?`<h3>Pense à te peser</h3><p class="mini">Dernière pesée il y a ${dd} jours (${f1(lw.kg)} kg). Le matin, à jeun, avant de manger.</p>`:`<h3>${f1(lw.kg)} kg</h3><p class="mini">Dernière pesée ${dd===1?'hier':'il y a '+dd+' jours'}. Repère : 2 à 3 matins par semaine.</p>`}
   <div class="jact"><a class="${late?'go':'chipb'}" href="#/suivi/poids">${lw&&dd===0?'Voir ma courbe':'Noter mon poids'}</a></div></div>`;
  /* menus */
  const dayLab=isT?'Tes menus du jour':'Menus du '+new Date(selIso+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric'});
@@ -5145,6 +5294,7 @@ const openReset=from=>{window.openSheetHTML(`<p class="kick">Réinitialiser</p><
  go.addEventListener('click',async()=>{go.disabled=true;go.textContent='Effacement…';await resetAll(all_.checked);window.closeSheetX(true);if(location.hash==='#top')route();else location.hash='#top';window.scrollTo({top:0,behavior:'instant'})})};
 $('mreset').addEventListener('click',e=>{closeMenu(false);openReset(burger)});
 const CHANGES=[
+ ['14/12/2026',"Lecture rapide : textes plus courts et plus gros, mots clés surlignés, icônes et animations, idées reçues en cartes à retourner, anneau du cycle et journée type en images. Tous les détails et les sources restent là, dans les fenêtres « Lire le détail »."],
  ['14/12/2026',"Nouveau « Bilan de la semaine » (Suivi) : poids moyen, tour de taille, séances, charge d'entraînement et diète suivie, avec graphiques et un conseil d'ajustement des calories que tu peux appliquer en un geste."],
  ['14/12/2026',"Mensurations (Suivi, « Poids et mesures ») : taille, hanches, poitrine, bras, cuisse. Si ton tour de taille baisse, ta diète n'est pas réduite même si la balance stagne."],
  ['14/12/2026',"Accueil et navigation revus : barre d'onglets en bas sur téléphone (Aujourd'hui, Diète, Séance, Suivi), ta semaine en un coup d'œil, un dessin pour chaque plat, « Tu as suivi ta diète ? » chaque soir et des transitions plus douces."],
@@ -5245,6 +5395,166 @@ const renderCompte=()=>{const box=$('compte-in');if(!box)return;const pf=ST.pref
 syncHooks();initFoods();route();
 setTimeout(initCloud,0);
 }
+</script>
+<script>
+/* Icônes : Lucide (lucide.dev), licence ISC, Copyright (c) 2026 Lucide Icons and Contributors */
+const ICO={"dumbbell":"<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\"/><path d=\"m2.5 21.5 1.4-1.4\"/><path d=\"m20.1 3.9 1.4-1.4\"/><path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\"/><path d=\"m9.6 14.4 4.8-4.8\"/>","flame":"<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\"/>","droplet":"<path d=\"M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7\"/>","droplets":"<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05\"/><path d=\"M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>","coffee":"<path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","utensils":"<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"/><path d=\"M7 2v20\"/><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7\"/>","wheat":"<path d=\"M2 22 16 8\"/><path d=\"M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94\"/><path d=\"M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94\"/><path d=\"M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94\"/><path d=\"M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4\"/><path d=\"M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0\"/><path d=\"M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0\"/><path d=\"M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0\"/>","egg":"<path d=\"M12 2C8 2 4 8 4 14a8 8 0 0 0 16 0c0-6-4-12-8-12\"/>","beef":"<path d=\"M16.4 13.7A6.5 6.5 0 1 0 6.28 6.6c-1.1 3.13-.78 3.9-3.18 6.08A3 3 0 0 0 5 18c4 0 8.4-1.8 11.4-4.3\"/><path d=\"m18.5 6 1.754 3.5a6.48 6.48 0 0 1-1.854 8.2C15.4 20.2 11 22 7 22a3 3 0 0 1-2.68-1.66L2.4 16.5\"/><circle cx=\"12.5\" cy=\"8.5\" r=\"2.5\"/>","fish":"<path d=\"M6.5 12c.94-3.46 4.94-6 8.5-6s6.06 2.54 7 6c-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6\"/><path d=\"M18 12v.5\"/><path d=\"M16 17.93a9.77 9.77 0 0 1 0-11.86\"/><path d=\"M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33\"/><path d=\"M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4\"/><path d=\"m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98\"/>","leaf":"<path d=\"M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20\"/><path d=\"M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13\"/>","pill":"<path d=\"m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7\"/><path d=\"m8.5 8.5 7 7\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","x":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","brain":"<path d=\"M12 18V5\"/><path d=\"M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4\"/><path d=\"M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294\"/><path d=\"M17.996 5.125a4 4 0 0 1 2.526 5.77\"/><path d=\"M18 18a4 4 0 0 0 2-7.465\"/><path d=\"M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517\"/><path d=\"M6 18a4 4 0 0 1-2-7.465\"/><path d=\"M6.004 5.125a4 4 0 0 0-2.526 5.77\"/>","heart":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/>","heart-pulse":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/><path d=\"M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\"/>","calendar-days":"<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M8 13h.01\"/><path d=\"M12 13h.01\"/><path d=\"M16 13h.01\"/><path d=\"M8 17h.01\"/><path d=\"M12 17h.01\"/><path d=\"M16 17h.01\"/>","trending-up":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","trending-down":"<path d=\"M16 17h6v-6\"/><path d=\"m22 17-8.5-8.5-5 5L2 7\"/>","scale":"<path d=\"M12 3v18\"/><path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\"/><path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M7 21h10\"/>","bed":"<path d=\"M2 4v16\"/><path d=\"M2 8h18a2 2 0 0 1 2 2v10\"/><path d=\"M2 17h20\"/><path d=\"M6 8v9\"/>","book-open":"<path d=\"M12 5v16\"/><path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"/>","shield-check":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>","salad":"<path d=\"M19.496 12a2.5 2.5 0 0 0 .399-2.214A2 2 0 0 0 20.32 6.5 2 2 0 0 0 19 3a2 2 0 0 0-1.5.68 2 2 0 0 0-3.287.424 2.5 2.5 0 0 0-3.189 2.06A3 3 0 0 0 12 12l4-4\"/><path d=\"M4 12a1 1 0 0 0-.99 1.133A9 9 0 0 0 12 21a9 9 0 0 0 8.99-7.867A1 1 0 0 0 20 12z\"/><path d=\"M7 21h10\"/><path d=\"M9.85 6.907A3.5 3.5 0 0 0 5.05 12\"/>","apple":"<path d=\"M12 6.528V3a1 1 0 0 1 1-1\"/><path d=\"M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21\"/>","milk":"<path d=\"M8 2h8\"/><path d=\"M9 2v2.789a4 4 0 0 1-.672 2.219l-.656.984A4 4 0 0 0 7 10.212V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9.789a4 4 0 0 0-.672-2.219l-.656-.984A4 4 0 0 1 15 4.788V2\"/><path d=\"M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0\"/>","hourglass":"<path d=\"M5 22h14\"/><path d=\"M5 2h14\"/><path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\"/><path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\"/>","timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\"/><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>","activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>","zap":"<path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\"/>","battery-low":"<path d=\"M22 14v-4\"/><path d=\"M6 14v-4\"/><rect x=\"2\" y=\"6\" width=\"16\" height=\"12\" rx=\"2\"/>","sunrise":"<path d=\"M12 3v6\"/><path d=\"M16 17a4 4 0 0 0-8 0\"/><path d=\"m19.07 9.93-1.41 1.41\"/><path d=\"M2 17h2\"/><path d=\"M20 17h2\"/><path d=\"M22 21H2\"/><path d=\"m4.93 9.93 1.41 1.41\"/><path d=\"m9 6 3-3 3 3\"/>","sunset":"<path d=\"M12 9V3\"/><path d=\"m15 6-3 3-3-3\"/><path d=\"M16 17a4 4 0 0 0-8 0\"/><path d=\"m19.07 9.93-1.41 1.41\"/><path d=\"M2 17h2\"/><path d=\"M20 17h2\"/><path d=\"M22 21H2\"/><path d=\"m4.93 9.93 1.41 1.41\"/>","footprints":"<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0\"/><path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0\"/><path d=\"M16 17h4\"/><path d=\"M4 13h4\"/>","biceps-flexed":"<path d=\"M12.409 13.017A5 5 0 0 1 22 15c0 3.866-4 7-9 7-4.077 0-8.153-.82-10.371-2.462-.426-.316-.631-.832-.62-1.362C2.118 12.723 2.627 2 10 2a3 3 0 0 1 3 3 2 2 0 0 1-2 2c-1.105 0-1.64-.444-2-1\"/><path d=\"M15 14a5 5 0 0 0-7.584 2\"/><path d=\"M9.964 6.825C8.019 7.977 9.5 13 8 15\"/>","target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","gauge":"<path d=\"m12 14 4-4\"/><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"/>","repeat":"<path d=\"m17 2 4 4-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/><path d=\"m7 22-4-4 4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/>","sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","ban":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M4.929 4.929 19.07 19.071\"/>","candy":"<path d=\"M10 7v10.9\"/><path d=\"M14 6.1V17\"/><path d=\"M16 7V3a1 1 0 0 1 1.707-.707 2.5 2.5 0 0 0 2.152.717 1 1 0 0 1 1.131 1.131 2.5 2.5 0 0 0 .717 2.152A1 1 0 0 1 21 8h-4\"/><path d=\"M16.536 7.465a5 5 0 0 0-7.072 0l-2 2a5 5 0 0 0 0 7.07 5 5 0 0 0 7.072 0l2-2a5 5 0 0 0 0-7.07\"/><path d=\"M8 17v4a1 1 0 0 1-1.707.707 2.5 2.5 0 0 0-2.152-.717 1 1 0 0 1-1.131-1.131 2.5 2.5 0 0 0-.717-2.152A1 1 0 0 1 3 16h4\"/>","cup-soda":"<path d=\"m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8\"/><path d=\"M5 8h14\"/><path d=\"M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0\"/><path d=\"m12 8 1-6h2\"/>","wine":"<path d=\"M8 22h8\"/><path d=\"M7 10h10\"/><path d=\"M12 15v7\"/><path d=\"M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5\"/>","thermometer":"<path d=\"M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0\"/>","sprout":"<path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\"/><path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\"/><path d=\"M5 21h14\"/>","venus":"<path d=\"M12 15v7\"/><path d=\"M9 19h6\"/><circle cx=\"12\" cy=\"9\" r=\"6\"/>","mars":"<path d=\"M16 3h5v5\"/><path d=\"m21 3-6.75 6.75\"/><circle cx=\"10\" cy=\"14\" r=\"6\"/>","badge-check":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76\"/><path d=\"m16 9-5.5 5.5L8 12\"/>","library":"<path d=\"m16 6 4 14\"/><path d=\"M12 6v14\"/><path d=\"M8 8v12\"/><path d=\"M4 4v16\"/>","flask-conical":"<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"/><path d=\"M6.453 15h11.094\"/><path d=\"M8.5 2h7\"/>","chart-column-increasing":"<path d=\"M13 17V9\"/><path d=\"M18 17V5\"/><path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M8 17v-3\"/>","layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","chevron-right":"<path d=\"m9 18 6-6-6-6\"/>","rotate-ccw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","clipboard-list":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>","list-checks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","shopping-cart":"<path d=\"m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18\"/><path d=\"M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25\"/><circle cx=\"18\" cy=\"20\" r=\"2\"/><circle cx=\"8\" cy=\"20\" r=\"2\"/>","chef-hat":"<path d=\"M10 11v5\"/><path d=\"M14 11v5\"/><path d=\"M6 12.65c0-.457-.316-.844-.727-1.041A4 4 0 0 1 7.52 4.034a1.53 1.53 0 0 0 1.367-.547 4 4 0 0 1 6.225 0 1.53 1.53 0 0 0 1.367.547 4 4 0 0 1 2.248 7.575c-.411.197-.727.584-.727 1.04V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z\"/><path d=\"M6 16h12\"/>","circle-help":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\"/><path d=\"M12 17h.01\"/>","eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","smartphone":"<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" ry=\"2\"/><path d=\"M12 18h.01\"/>","lamp-desk":"<path d=\"M10.293 2.293a1 1 0 0 1 1.414 0l2.5 2.5 5.994 1.227a1 1 0 0 1 .506 1.687l-7 7a1 1 0 0 1-1.687-.506l-1.227-5.994-2.5-2.5a1 1 0 0 1 0-1.414z\"/><path d=\"m14.207 4.793-3.414 3.414\"/><path d=\"M3 20a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z\"/><path d=\"m9.086 6.5-4.793 4.793a1 1 0 0 0-.18 1.17L7 18\"/>"};
+</script>
+<script>
+/* ---- Lecture rapide : l'essentiel en premier, le détail dans des fenêtres « En savoir plus » ----
+   Rien n'est supprimé : chaque texte retiré de la vue principale est DÉPLACÉ (même nœud, mêmes id)
+   dans une fenêtre <dialog> placée dans sa section, donc les mises à jour de script.js continuent de marcher. */
+(()=>{
+const D=document,$i=id=>D.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ico=(n,c='')=>`<svg class="fxi ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(ICO[n]||'').replace(/<(path|circle|rect|line|polyline|polygon|ellipse)\b/g,'<$1 pathLength="1"')}</svg>`;
+const el=(tag,cls,html)=>{const e=D.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
+const words=n=>(n.textContent||'').trim().split(/\s+/).length;
+const K=s=>s.replace(/\[([^\]]+)\]/g,'<mark class="k">$1</mark>');
+
+/* ---------- fenêtres ---------- */
+let lastF=null;
+const mkDlg=(title,kick)=>{const d=el('dialog','det');d.setAttribute('aria-label',title);
+ d.innerHTML=`<div class="det-hd"><span class="det-k">${ico(kick==='Sources'?'library':'book-open')}${esc(kick||'En savoir plus')}</span><button type="button" class="det-x" aria-label="Fermer">${ico('x')}</button></div><div class="det-in"><h2 class="det-t">${esc(title)}</h2><div class="det-b"></div></div>`;
+ d.querySelector('.det-x').addEventListener('click',()=>d.close());
+ d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});
+ d.addEventListener('close',()=>{if(!D.querySelector('dialog.det[open]'))D.documentElement.classList.remove('det-open');if(lastF&&lastF.isConnected)try{lastF.focus({preventScroll:true})}catch(e){}});
+ return d};
+const openDlg=(d,from)=>{lastF=from||D.activeElement;D.querySelectorAll('dialog.det[open]').forEach(x=>{if(x!==d)x.close()});
+ if(typeof d.showModal==='function'){if(!d.open)d.showModal()}else d.setAttribute('open','');
+ D.documentElement.classList.add('det-open');d.scrollTop=0;const x=d.querySelector('.det-x');x&&x.focus({preventScroll:true})};
+window.FX_OPEN=openDlg;
+addEventListener('hashchange',()=>D.querySelectorAll('dialog.det[open]').forEach(d=>d.close()));
+const moreBtn=(d,label,sub,cls='')=>{const b=el('button','fx-more '+cls,`${ico(label.startsWith('Voir les')?'library':'book-open')}<span class="fx-ml">${esc(label)}${sub?`<small>${esc(sub)}</small>`:''}</span>${ico('chevron-right','chev')}`);b.type='button';b.addEventListener('click',()=>openDlg(d,b));return b};
+const rt=b=>`${Math.max(1,Math.round(words(b)/200))} min de lecture`;
+
+/* ---------- l'essentiel de chaque section du guide ---------- */
+const G={
+ lire:{t:"Mode d'emploi",ic:'book-open',keep:['.keys'],short:60,pts:[['layers',"3 [macros] donnent l'énergie : protéines, glucides, lipides."],['badge-check',"Chaque conseil a sa [source] et un badge de fiabilité."],['shield-check',"Un guide éducatif, [pas un avis médical]."]]},
+ macros:{t:'Les 3 macros',ic:'layers',vis:'macros'},
+ besoins:{t:'Tes besoins chiffrés',ic:'gauge',keep:['.bars'],pts:[['wheat',"Les [glucides] suivent ton volume d'entraînement."],['egg',"Les [protéines] restent assez stables : 1,4 à 2,2 g/kg."],['droplet',"Les [lipides] comblent le reste, sans descendre trop bas."]]},
+ timing:{t:'Avant, pendant, après',ic:'clock',pts:[['sunrise',"[Avant] : des glucides 1 à 4 h avant, peu de gras et de fibres."],['timer',"[Pendant] : sous 1 h 15 d'effort, de l'eau suffit."],['utensils',"[Après] : protéines et glucides, sans alcool."],['target',"Le plus important : ton [total de protéines] sur la journée."]]},
+ eau:{t:'Eau et caféine',ic:'droplets',keep:['.bars'],pts:[['droplet',"Environ [2 à 2,5 L] d'eau par jour, plus ta sueur."],['trending-down',"Dès [−2 %] de ton poids en eau, la perf baisse."],['coffee',"[Caféine] : effet prouvé, mais 400 mg par jour au maximum."]]},
+ corps:{t:'Trop peu, trop : ce qui se passe',ic:'activity',pts:[['battery-low',"Pas assez de [glucides] : fatigue, l'intensité chute."],['biceps-flexed',"Pas assez de [protéines] : moins de muscle réparé."],['triangle-alert',"Pas assez d'[énergie] au total : hormones, os et règles en souffrent."],['scale',"Trop de calories : le surplus est [stocké en gras]."]]},
+ frequence:{t:'Quoi manger, et à quel rythme',ic:'calendar-days',pts:[['salad',"Des [légumes] à chaque repas, des légumineuses plusieurs fois par semaine."],['fish',"Du [poisson] 2 fois par semaine, dont 1 gras."],['egg',"Des [protéines] toutes les 3 à 4 h."],['candy',"Sucres ajoutés, sodas, charcuterie : [à limiter]."]]},
+ complements:{t:'Compléments : 5, pas plus',ic:'pill',pts:[['utensils',"[L'assiette d'abord] : les compléments passent en dernier."],['badge-check',"Preuve [solide] : whey, créatine, caféine."],['circle-help',"Preuve [faible] : oméga-3, collagène."]]},
+ mythes:{myth:1,ic:'sparkles'},
+ sources:{src:1},
+ 'hh-lire':{t:"Mode d'emploi",ic:'book-open',keep:['.keys'],short:70,pts:[['zap',"Une hormone est un [messager] : une glande l'envoie, un organe obéit."],['badge-check',"Chaque conseil a sa [source] et un badge de fiabilité."],['shield-check',"Fatigue qui dure, libido en baisse : [parles-en à un médecin]."]]},
+ 'hh-corps':{t:'Tout part du cerveau',ic:'brain',keep:['.bodygrid'],pull:[':scope>div'],pts:[['brain',"Le [cerveau] donne les ordres aux glandes."],['repeat',"Il freine quand il y en a assez, comme un [thermostat]."],['utensils',"Estomac, pancréas et graisse réagissent à [ce que tu fais]."]]},
+ 'hh-fiches':{t:'Les hormones une par une',ic:'flask-conical',pts:[['biceps-flexed',"[Construisent] : testostérone, GH, IGF-1."],['flame',"[Libèrent l'énergie] : cortisol, GH, thyroïde."],['utensils',"[Rangent et règlent la faim] : insuline, leptine, ghréline."],['moon',"La [mélatonine] cale ton horloge."]]},
+ 'hh-horloge':{t:'Ton horloge de 24 h',ic:'clock',keep:['.day'],pts:[['moon',"La [nuit répare] : grosse bouffée de GH au premier sommeil."],['sunrise',"Le [matin lance] : pic de cortisol et de testostérone."],['sunset',"Le [soir], le sucre passe moins bien."]]},
+ 'hh-leviers':{t:'Les leviers naturels',ic:'target',rank:1,pts:[['bed',"[Dormir 7 h] ou plus"],['dumbbell',"[Muscu] : chaque muscle 2 fois par semaine"],['egg',"[Protéines] : environ 1,6 g/kg par jour"],['scale',"[Perdre du gras] si tu as du ventre"],['droplet',"[Garder du bon gras] à chaque repas"]]},
+ 'hh-manger':{t:'Manger ou jeûner',ic:'utensils',keep:['.bars'],pts:[['dumbbell',"Après la séance : [protéines + glucides]."],['moon',"La nuit : [jeûne naturel], dîner 3 à 4 h avant le coucher."],['hourglass',"Le jeûne n'est pas magique : le [total de calories] compte d'abord."]]},
+ 'hh-journee':{t:'Ta journée type',ic:'calendar-days',vis:'day',pts:[['repeat',"Décale tout selon tes horaires : la [régularité] compte plus que l'heure exacte."]],day:[['7 h','sun','Lumière du jour'],['7 h 30','egg','Petit-déj protéiné'],['12 h 30','utensils','Déjeuner complet'],['16 h','apple','Collation'],['17 h 30','dumbbell','Séance'],['19 h 30','chef-hat','Protéines + glucides'],['21 h 30','lamp-desk','Lumières tamisées'],['23 h','moon','Au lit, 7 h et plus']]},
+ 'hh-mythes':{myth:1,ic:'sparkles'},
+ 'hh-sources':{src:1},
+ 'hf-lire':{t:"Mode d'emploi",ic:'book-open',keep:['.keys'],short:70,pts:[['zap',"Une hormone est un [messager] : une glande l'envoie, un organe obéit."],['pill',"Sous [pilule combinée], les courbes du cycle ne s'appliquent pas telles quelles."],['shield-check',"Règles qui s'arrêtent, douleurs fortes : [parles-en à un médecin]."]]},
+ 'hf-corps':{t:'Tout part du cerveau',ic:'brain',keep:['.bodygrid'],pull:[':scope>div'],pts:[['brain',"Le [cerveau] donne le rythme aux ovaires."],['repeat',"Le cycle se répète environ [tous les 28 jours]."],['triangle-alert',"Manger trop peu peut [arrêter les règles]."]]},
+ 'hf-fiches':{t:'Les hormones une par une',ic:'flask-conical',pts:[['venus',"[Œstradiol] : 1re moitié du cycle, protège muscle et os."],['thermometer',"[Progestérone] : 2e moitié, corps un peu plus chaud."],['biceps-flexed',"[GH, IGF-1, testostérone] : réparent et construisent."],['utensils',"[Insuline, leptine, ghréline] : rangent et règlent la faim."]]},
+ 'hf-cycle':{t:'Le cycle en 4 phases',ic:'repeat',vis:'cycle',keep:['.bars'],pts:[['dumbbell',"Pour la muscu, le cycle [change peu de choses]."],['droplet',"Pendant les règles, pense au [fer]."],['utensils',"En phase lutéale, [plus faim] : c'est normal."]]},
+ 'hf-horloge':{t:'Ton horloge de 24 h',ic:'clock',keep:['.day'],pts:[['moon',"La [nuit répare] : gros pic de GH au premier sommeil."],['sunrise',"Le [matin lance] : pic de cortisol au réveil."],['sunset',"Le [soir], le sucre passe moins bien."]]},
+ 'hf-leviers':{t:'Les leviers naturels',ic:'target',rank:1,pts:[['utensils',"[Manger assez] : jamais de régime extrême"],['bed',"[Dormir 7 h] ou plus"],['dumbbell',"[Muscu] : chaque muscle 2 fois par semaine"],['egg',"[Protéines] : 1,4 à 1,6 g/kg par jour"],['beef',"[Fer] : viande, lentilles, avec de la vitamine C"]]},
+ 'hf-manger':{t:'Manger ou jeûner',ic:'utensils',keep:['.bars'],pts:[['dumbbell',"Après la séance : [protéines + glucides]."],['moon',"La nuit : [jeûne naturel], dîner 3 à 4 h avant le coucher."],['triangle-alert',"Règles irrégulières pendant un régime : [remange plus] et consulte."]]},
+ 'hf-journee':{t:'Ta journée type',ic:'calendar-days',vis:'day',pts:[['repeat',"Décale tout selon tes horaires : la [régularité] compte plus que l'heure exacte."]],day:[['7 h','sun','Lumière du jour'],['7 h 30','egg','Petit-déj protéiné'],['12 h 30','utensils','Déjeuner + fer'],['16 h','apple','Collation'],['17 h 30','dumbbell','Séance'],['19 h 30','chef-hat','Protéines + glucides'],['21 h 30','lamp-desk','Lumières tamisées'],['23 h','moon','Au lit, 7 h et plus']]},
+ 'hf-meno':{t:"Ménopause : la muscu d'abord",ic:'biceps-flexed',keep:['.bars'],pts:[['trending-down',"Quand l'œstradiol chute, le [muscle] fond plus vite."],['dumbbell',"La [muscu] est le meilleur outil pour le garder."]]},
+ 'hf-mythes':{myth:1,ic:'sparkles'},
+ 'hf-sources':{src:1}
+};
+const ptsHTML=c=>c.pts?`<div class="fx-pts${c.rank?' rank':''}">${c.pts.map(([i,t],k)=>`<div class="fx-pt" style="--i:${k}">${c.rank?`<span class="fx-n">${k+1}</span>`:''}<span class="fx-ic">${ico(i)}</span><p>${K(t)}</p></div>`).join('')}</div>`:'';
+const VIS={
+ macros:()=>`<div class="fx-tiles">${[['p','egg','Protéines',4,"[Construisent] le muscle",'fxP'],['g','wheat','Glucides',4,"Le [carburant] de l'effort",'fxC'],['l','droplet','Lipides',9,"Pour tes [hormones] et tes vitamines",'fxL']].map(([k,i,n,kc,t,id],j)=>`<div class="fx-tile" style="--c:var(--${k});--i:${j}"><span class="fx-ic">${ico(i)}</span><b class="fx-tn">${n}</b><span class="fx-big"><span class="fx-cnt">${kc}</span> <small>kcal/g</small></span><p>${K(t)}</p><p class="fx-me" id="${id}"></p></div>`).join('')}</div>`,
+ day:c=>`<div class="fx-day"><div class="fx-dl">${c.day.map(([h,i,t],k)=>`<div class="fx-dk" style="--i:${k}"><span class="fx-ic">${ico(i)}</span><b>${h}</b><span>${t}</span></div>`).join('')}</div></div>`,
+ cycle:()=>{const cl=28,ph=[['Règles','j 1 à 5',1,5,'#e5484d',58],['Folliculaire','j 1 à 13',1,13,'var(--e2)',80],['Ovulation','vers j 14',14,14,'var(--lh)',80],['Lutéale','j 15 à 28',15,28,'var(--pg)',80]];
+  const arc=([n,,a,b,col,r],k)=>{const st=(a-1)/cl*100,len=Math.max(1.2,(b-a+1)/cl*100-.8);return `<circle class="arc" cx="100" cy="100" r="${r}" pathLength="100" stroke="${col}" stroke-width="${r===58?12:18}" style="--len:${len.toFixed(2)};--d:${(k*.18).toFixed(2)}s" stroke-dashoffset="${(-st).toFixed(2)}" transform="rotate(-90 100 100)"/>`};
+  return `<div class="fx-ring"><svg viewBox="0 0 200 200" role="img" aria-label="Le cycle en 4 phases sur 28 jours"><circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-opacity=".08" stroke-width="18"/>${ph.map(arc).join('')}<g class="fx-rme" style="display:none"><circle r="9" fill="#fff"/><circle r="4.5" fill="#0a0b0d"/></g><text x="100" y="96" text-anchor="middle" class="fx-rt1">28 j</text><text x="100" y="118" text-anchor="middle" class="fx-rt2">en moyenne</text></svg><ul class="fx-rleg">${ph.map(([n,j,,,col])=>`<li><i style="background:${col}"></i><b>${n}</b><span>${j}</span></li>`).join('')}</ul></div>`}
+};
+const buildSec=(id,c)=>{const s=$i(id);if(!s)return;const w=s.querySelector(':scope>.wrap');if(!w||w.dataset.fx)return;w.dataset.fx='1';
+ const h2=w.querySelector(':scope>h2');if(!h2)return;const longT=h2.textContent.trim();s.classList.add('fx-sec');
+ if(c.src){const d=mkDlg(longT,'Sources'),b=d.querySelector('.det-b');[...w.children].filter(x=>x!==h2).forEach(x=>b.appendChild(x));const n=b.querySelectorAll('ol.refs>li').length;
+  w.append(moreBtn(d,`Voir les ${n} sources`,'Toutes vérifiées et datées','rv'),d);s.classList.add('fx-srcs');return}
+ if(c.ic)h2.before(el('div','fx-hic rv',ico(c.ic)));
+ if(c.myth){const m=w.querySelector(':scope>.myth');if(!m)return;m.classList.add('fx-fl');h2.after(el('p','fx-tip rv',`${ico('repeat')}Vrai ou faux ? Touche une carte pour voir la réponse.`));
+  m.querySelectorAll(':scope>.m').forEach((x,k)=>{x.classList.add('rv');x.style.setProperty('--i',k%4);x.tabIndex=0;x.setAttribute('role','button');x.setAttribute('aria-expanded','false');
+   const tg=()=>{if(x.classList.contains('flip'))return;const on=!x.classList.contains('on');x.setAttribute('aria-expanded',String(on));if(RM){x.classList.toggle('on',on);return}x.classList.add('flip');setTimeout(()=>x.classList.toggle('on',on),220);setTimeout(()=>x.classList.remove('flip'),460)};
+   x.addEventListener('click',e=>{if(e.target.closest('a'))return;tg()});x.addEventListener('keydown',e=>{if(e.target!==x)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}})});return}
+ const d=mkDlg(longT),b=d.querySelector('.det-b');
+ const keep=x=>(c.keep||[]).some(sel=>x.matches(sel))||(c.short&&x.tagName==='P'&&!x.className&&x.textContent.trim().length<c.short);
+ [...w.children].filter(x=>x!==h2&&!x.classList.contains('fx-hic')).forEach(x=>{if(keep(x)){x.classList.add('fx-keep','rv');(c.pull||[]).forEach(sel=>x.querySelectorAll(sel).forEach(y=>b.appendChild(y)))}else b.appendChild(x)});
+ h2.textContent=c.t;
+ const ess=el('div','fx-ess rv',ptsHTML(c)+(c.vis?VIS[c.vis](c):''));h2.after(ess);
+ w.append(moreBtn(d,'Lire le détail',rt(b),'rv'),d)};
+
+/* ---------- en haut de la diète : 3 étapes animées + texte court ---------- */
+const trim=(node,shortHTML,label,title,cls='',extra=[])=>{if(!node||node.dataset.fx)return;node.dataset.fx='1';const d=mkDlg(title),b=d.querySelector('.det-b');
+ const p=el('p','fx-short rv '+cls,K(shortHTML)+' ');const bt=el('button','fx-lnk',`${esc(label)}${ico('chevron-right')}`);bt.type='button';bt.addEventListener('click',()=>openDlg(d,bt));p.appendChild(bt);
+ node.before(p);b.appendChild(node);extra.forEach(x=>x&&b.appendChild(x));p.after(d);return p};
+const statics=()=>{
+ const top=$i('top'),w=top&&top.querySelector(':scope>.wrap');
+ if(w&&!w.dataset.fx){w.dataset.fx='1';const h1=w.querySelector('h1');const lead=w.querySelector(':scope>p.lead');
+  if(h1)h1.after(el('div','fx-steps rv',[['clipboard-list','Réponds','2 min'],['utensils','Mange','ta diète'],['dumbbell','Bouge','ton programme'],['trending-up','Progresse','ton suivi']].map(([i,t,s],k)=>`<div class="fx-st" style="--i:${k}"><span class="fx-ic">${ico(i)}</span><b>${t}</b><small>${s}</small></div>`).join('<i class="fx-sep" aria-hidden="true"></i>')));
+  trim(lead,"Réponds aux questions : ta [diète], tes [menus] et ton [programme] se calculent tout seuls.",'Comment ça marche ?','Comment ça marche','lead')}
+ const mh=[...D.querySelectorAll('#diete h3')].find(h=>/Ton mois de menus/.test(h.textContent));
+ if(mh){const p=mh.nextElementSibling;if(p&&p.tagName==='P'&&!p.id)trim(p,"[4 semaines] de menus qui changent chaque jour, calés sur tes séances.",'Comment ils sont calculés','Ton mois de menus','',[$i('mnote')])}
+ // en-têtes des guides hormones
+ [['hz-h',"Ce que font tes hormones, à quelle heure, et comment les aider [sans compléments]."],['hz-f',"Ce que font tes hormones sur 24 h et sur ton [cycle], et comment les aider [sans compléments]."]].forEach(([id,t])=>{const l=D.querySelector('#'+id+' header.hero .lead');if(l)trim(l,t,'En savoir plus','Le guide de tes hormones','lead')});
+ // « À retenir » en bas de page
+ const fw=D.querySelector('footer.foot>.wrap');if(fw&&!fw.dataset.fx){fw.dataset.fx='1';const ps=[...fw.children].filter(x=>x.tagName==='P');if(ps.length){const d=mkDlg('À retenir'),b=d.querySelector('.det-b');ps[0].before(el('p','fx-short rv',K("Mange assez, vise tes [protéines], bouge souvent : la [régularité] compte plus que la perfection.")));ps.forEach(x=>b.appendChild(x));fw.append(moreBtn(d,'Lire la suite','','sm'),d)}}
+ // Aujourd'hui : une icône par carte
+ const ji=$i('jour-in');if(ji&&!ji.dataset.fxo2){ji.dataset.fxo2='1';const JI=[[/séance/i,'dumbbell'],[/cycle/i,'repeat'],[/eau/i,'droplet'],[/pesée/i,'scale'],[/menus/i,'utensils'],[/semaine/i,'chart-column-increasing']];
+  const deco=()=>ji.querySelectorAll('.card .jk').forEach(k=>{if(k.querySelector('.fxi'))return;const m=JI.find(([r])=>r.test(k.textContent));if(m){k.insertAdjacentHTML('afterbegin',ico(m[1],'jki'));k.classList.add('fx-jk')}});
+  deco();new MutationObserver(deco).observe(ji,{childList:true})}
+ const ch=$i('courses-h');if(ch){const p=ch.nextElementSibling;if(p&&p.tagName==='P'&&!p.id)trim(p,"Tout pour [une semaine], rangé par rayon. Coche au magasin.",'Détails','Ta liste de courses')}
+};
+
+/* ---------- parties qui se recalculent : cartes résumées, sources repliées ---------- */
+const noId=n=>{n.removeAttribute&&n.removeAttribute('id');n.querySelectorAll&&n.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));return n};
+const teaser=b=>{const p=[...b.querySelectorAll('p:not(.src):not(.mini),li')].find(x=>x.textContent.trim().length>20);if(!p)return'';
+ if(p.tagName==='LI')return `<ul>${[...p.parentElement.children].slice(0,2).map(li=>noId(li.cloneNode(true)).outerHTML).join('')}</ul>`;
+ const t=p.textContent.replace(/\s+/g,' ').trim(),m=t.match(/^(.{30,190}?[.!?])(\s|$)/);
+ return `<p>${esc(m?m[1]:(t.length>170?t.slice(0,t.lastIndexOf(' ',160))+'…':t))}</p>`};
+const compact=(card,o={})=>{if(!card||!card.isConnected)return;let d=card.querySelector(':scope>dialog.det');const h3=card.querySelector(':scope>h3');
+ if(!d){const txt=[...card.children].filter(x=>x!==h3&&!x.matches('.src')).reduce((a,x)=>a+x.textContent.trim().length,0);if(txt<(o.min||240))return;
+  const kp=x=>(o.keep||[]).some(sel=>x.matches(sel));
+  d=mkDlg(h3?h3.textContent.trim():'En savoir plus');const b=d.querySelector('.det-b');[...card.children].filter(x=>x!==h3&&!kp(x)).forEach(x=>b.appendChild(x));
+  const tz=el('div','fx-tz');if(h3)h3.after(tz);else card.prepend(tz);card.append(moreBtn(d,o.label||'Lire la suite','','sm'),d);card.classList.add('fx-cmp')}
+ const tz=card.querySelector(':scope>.fx-tz');if(tz)tz.innerHTML=o.tz||teaser(d.querySelector('.det-b'))};
+const clampAll=root=>{root.querySelectorAll('p.src,.hint').forEach(p=>{if(p.dataset.fxc||p.closest('dialog.det'))return;p.dataset.fxc='1';if(p.textContent.trim().length<(p.classList.contains('hint')?95:120))return;
+ p.classList.add('fx-cl');p.tabIndex=0;p.setAttribute('role','button');p.setAttribute('aria-expanded','false');p.title='Afficher tout';
+ const tg=()=>{const o=p.classList.toggle('fx-op');p.setAttribute('aria-expanded',String(o))};p.addEventListener('click',e=>{if(e.target.closest('a'))return;tg()});p.addEventListener('keydown',e=>{if(e.target===p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tg()}})})};
+const SAFE="<ul><li><b>Échauffe-toi</b> 5 à 10 min, puis 2 à 3 séries légères.</li><li><b>Signaux d'arrêt :</b> douleur dans la poitrine, malaise, essoufflement anormal. Tu arrêtes et tu consultes.</li></ul>";
+const dyn=()=>{
+ // tuiles des macros : tes chiffres
+ const dP=D.querySelector('#macros .d[data-a="1.4"][data-b="2.0"]');const setMe=(id,v)=>{const e=$i(id);if(e){e.innerHTML=v?`Pour toi : <b>${esc(v)}</b>`:'';e.hidden=!v}};
+ setMe('fxP',dP&&dP.textContent.trim()?dP.textContent.trim()+' par jour':'');setMe('fxC',($i('myC')||{}).textContent||'');setMe('fxL',($i('myL')||{}).textContent||'');
+ // équilibre calorique : l'explication dans une fenêtre
+ const bal=$i('bal');const ex=bal&&bal.querySelector(':scope>.bal-ex');if(ex){const d=mkDlg('Comprendre ton équilibre calorique');d.querySelector('.det-b').appendChild(ex);
+  const bt=moreBtn(d,'Comprendre ce graphique','','sm');const tab=bal.querySelector(':scope>details.bal-tab');(tab||bal.lastElementChild).after(bt);bt.after(d)}
+ // notes de la diète et cartes du programme : titre + l'essentiel + « Lire la suite »
+ D.querySelectorAll('#dnotes>.card').forEach(c=>{if(!c.matches('.danger,.wb,.warn'))compact(c,{min:220})});
+ ['plvl','pmg','pmorph'].forEach(id=>compact($i(id)));compact($i('p4w'),{keep:['.tw','p.mini']});
+ const pr=$i('programme');if(pr)pr.querySelectorAll(':scope>.wrap>.two>.card:not([id])').forEach(c=>{const h=(c.querySelector('h3')||{}).textContent||'';if(/progresser/i.test(h))compact(c);else if(/sécurité/i.test(h))compact(c,{tz:SAFE})});
+ clampAll(D);
+ // anneau du cycle : où tu en es
+ const ci=window.CYCLE_INFO;D.querySelectorAll('.fx-ring').forEach(r=>{const g=r.querySelector('.fx-rme'),t1=r.querySelector('.fx-rt1'),t2=r.querySelector('.fx-rt2');
+  if(ci&&ci.day&&ci.cl){const a=((Math.min(ci.day,ci.cl)-.5)/ci.cl)*2*Math.PI-Math.PI/2;g.setAttribute('transform',`translate(${(100+80*Math.cos(a)).toFixed(1)} ${(100+80*Math.sin(a)).toFixed(1)})`);g.style.display='';t1.textContent='Jour '+ci.day;t2.textContent='de ton cycle'}
+  else{g.style.display='none';t1.textContent='28 j';t2.textContent='en moyenne'}});
+ scan()};
+
+/* ---------- apparition au défilement + compteurs ---------- */
+const fmtN=(v,dec)=>v.toLocaleString('fr-FR',{minimumFractionDigits:dec,maximumFractionDigits:dec}).replace(/ /g,' ');
+const count=e=>{if(e.dataset.fxn)return;e.dataset.fxn='1';const s=e.textContent,m=s.match(/^([^\d−-]*)([−-]?)(\d{1,3}(?:[\s  ]\d{3})*|\d+)(?:,(\d+))?(.*)$/);if(!m||RM)return;
+ const dec=(m[4]||'').length,to=parseFloat(m[3].replace(/\D/g,'')+(dec?'.'+m[4]:''));if(!(to>0))return;let last=null;const t0=performance.now(),dur=to>50?900:650;
+ const step=t=>{if(last!==null&&e.textContent!==last)return;const k=Math.min(1,(t-t0)/dur),v=to*(1-Math.pow(1-k,3));last=k<1?m[1]+m[2]+fmtN(v,dec)+m[5]:s;e.textContent=last;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;io.unobserve(t);t.classList.add('in');t.querySelectorAll('.fx-cnt,.bal-tiles b').forEach(count);if(t.matches('.bal-tiles b'))count(t)}),{rootMargin:'0px 0px -6% 0px',threshold:.08}):null;
+const scan=()=>{D.querySelectorAll('.rv:not(.in):not([data-fxo]),.bal-tiles:not([data-fxo])').forEach(e=>{e.dataset.fxo='1';if(!e.classList.contains('rv'))e.classList.add('rv');if(!io||RM){e.classList.add('in');return}io.observe(e)})};
+
+/* ---------- lancement ---------- */
+try{Object.entries(G).forEach(([id,c])=>{try{buildSec(id,c)}catch(e){console.error('fx',id,e)}});statics();dyn()}catch(e){console.error(e)}
+window.FX_AFTER=dyn;
+D.documentElement.classList.add('fx');
+})();
 </script>
 </body>
 </html>
