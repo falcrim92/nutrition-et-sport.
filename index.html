@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nutrition et sport</title>
 <link rel="artifact-thumbnail" href="thumb.png">
-<meta name="claude:search" content="Site interactif en français sur l'alimentation du sportif et les hormones, personnalisé et avec un compte : menu à gauche avec Diète (questionnaire, diète attitrée, un mois de menus variés, macros), Programme sportif sur 4 semaines adapté au niveau et à la morphologie, Aliments (recherche et fiches nutritionnelles : calories, protéines, glucides, sucres, lipides, graisses saturées, fibres, sel), Hormones (guide homme ou femme, cycle menstruel), Suivi sportif (poids, performances en musculation, satiété des repas, plus de 200 exercices en français classés par muscle avec dessins) et Compte (sauvegarde du suivi, préférences de mails). Sources sous chaque explication.">
+<meta name="claude:search" content="Site interactif en français sur l'alimentation du sportif et les hormones, personnalisé et avec un compte : menu à gauche avec Aujourd'hui (séance, menus, cycle, eau et pesée du jour, journal des règles), Diète (questionnaire, diète attitrée, un mois de menus variés, macros), Programme sportif sur 4 semaines adapté au niveau et à la morphologie, Aliments (recherche et fiches nutritionnelles : calories, protéines, glucides, sucres, lipides, graisses saturées, fibres, sel), Hormones (guide homme ou femme, cycle menstruel), Suivi sportif (poids, performances en musculation, satiété des repas, plus de 200 exercices en français classés par muscle avec dessins) et Compte (sauvegarde du suivi, préférences de mails). Sources sous chaque explication.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -480,12 +480,13 @@ dl.blk dd{margin:0;font-size:15px}
 
 <div class="topbar">
 <button type="button" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
-<a class="tbt" href="#/diete">Nutrition et sport</a>
+<a class="tbt" href="#/jour">Nutrition et sport</a>
 <span id="syncst" data-s="local" aria-live="polite"></span>
 <span class="ctags"><claude-people></claude-people><claude-share></claude-share></span>
 </div>
 <aside id="drawer" aria-hidden="true" aria-label="Menu principal">
 <div class="dh"><span class="dt1">Menu</span><button type="button" id="dclose" aria-label="Fermer le menu">×</button></div>
+<a href="#/jour" data-v="jour"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6"/></svg><span>Aujourd'hui<small>Séance, menus, cycle, eau, pesée</small></span></a>
 <a href="#/diete" data-v="diete"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3.5"/><path d="M3 3v6M5 3v6M3 7h2M4 9v12M21 3c-2 1-2 5-2 7h2v11"/></svg><span>Diète<small>Questionnaire, menus du mois, guide</small></span></a>
 <a href="#/programme" data-v="programme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg><span>Programme sportif<small>Tes séances sur 4 semaines</small></span></a>
 <a href="#/aliments" data-v="aliments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-1.5-1.5-5-1.8-6.5 1-1.6 3 .2 8.5 2.5 11 1.3 1.4 2.6 1.4 4 .6 1.4.8 2.7.8 4-.6 2.3-2.5 4.1-8 2.5-11-1.5-2.8-5-2.5-6.5-1z"/><path d="M12 7c0-2 1-3.5 3-4"/></svg><span>Aliments<small>Recherche et fiches nutritionnelles</small></span></a>
@@ -495,6 +496,14 @@ dl.blk dd{margin:0;font-size:15px}
 </aside>
 <div id="scrim" hidden></div>
 <main id="main">
+<div class="view" id="v-jour" hidden>
+<section class="band" id="jour"><div class="wrap">
+<p class="kick">Aujourd'hui</p>
+<h2 id="j-h">Ta journée</h2>
+<div id="jour-in"></div>
+</div></section>
+</div>
+
 <div class="view" id="v-diete">
 <header class="band hero" id="top">
 <div class="wrap">
@@ -552,32 +561,47 @@ dl.blk dd{margin:0;font-size:15px}
 </fieldset>
 <fieldset><legend>4 · Ton sport</legend>
 <div class="form">
-<p class="full mini" style="margin:0">Tes sports : choisis ton sport 1, puis ajoute un sport 2 et un sport 3 seulement si tu en pratiques plusieurs.</p>
-<label>Sport 1<select id="type"></select></label>
-<label>Fois par semaine (sport 1)<select id="ns"><option value="0">Aucune séance pour l'instant</option><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="x">Je ne sais pas</option></select></label>
-<label>Sport 2 (facultatif)<select id="t2"></select></label>
-<label id="row-n2">Fois par semaine (sport 2)<select id="n2"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
-<label>Sport 3 (facultatif)<select id="t3"></select></label>
-<label id="row-n3">Fois par semaine (sport 3)<select id="n3"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
+<div class="qg full"><p class="qgt">Tes sports</p>
+<p class="mini qgi">Choisis ton sport 1, puis ajoute un sport 2 et un sport 3 seulement si tu en pratiques plusieurs.</p>
+<div class="form qgf">
+<div class="spr full"><label>Sport 1<select id="type"></select></label>
+<label>Fois par semaine<select id="ns" aria-label="Fois par semaine (sport 1)"><option value="0">Aucune pour l'instant</option><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="x">Je ne sais pas</option></select></label></div>
+<div class="spr full"><label>Sport 2 (facultatif)<select id="t2"></select></label>
+<label id="row-n2">Fois par semaine<select id="n2" aria-label="Fois par semaine (sport 2)"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label></div>
+<div class="spr full"><label>Sport 3 (facultatif)<select id="t3"></select></label>
+<label id="row-n3">Fois par semaine<select id="n3" aria-label="Fois par semaine (sport 3)"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label></div>
+</div></div>
+<div class="qg full"><p class="qgt">Tes séances</p>
+<div class="form qgf">
 <label>Durée d'une séance<select id="dur"><option value="30">30 min</option><option value="45">45 min</option><option value="60" selected>1 h</option><option value="75">1 h 15</option><option value="90">1 h 30</option><option value="120">2 h</option><option value="x">Je ne sais pas</option></select></label>
 <input type="hidden" id="mix2" value="0"><input type="hidden" id="spv" value="2">
 <label class="full" id="row-spec">Tu veux des exercices spécifiques à ton sport ?<select id="spec"><option value="o" selected>Oui : séances de mon sport, renfo et cardio adaptés</option><option value="n">Non : un programme général</option></select></label>
 <label class="full" id="row-np">Séances de préparation physique en plus de ton sport<select id="np"><option value="x" selected>Je ne sais pas (on choisit pour toi)</option><option value="0">Aucune</option><option value="1">1 par semaine</option><option value="2">2 par semaine</option><option value="3">3 par semaine</option><option value="4">4 par semaine</option></select></label>
 <input type="hidden" id="wplan" value="">
 <label class="full" id="row-spl">Type de programme muscu<select id="spl"><option value="auto" selected>Automatique (selon ton nombre de séances)</option><option value="fb">Full body (tout le corps à chaque séance)</option><option value="hb">Haut du corps / bas du corps</option><option value="ppl">Push / pull / legs (poussée, tirage, jambes)</option><option value="mix">Mixte : haut / bas + push / pull / legs</option><option value="bro">Split par muscle (un groupe par séance)</option></select></label>
+</div></div>
+<div class="qg full"><p class="qgt">Niveau et lieu</p>
+<div class="form qgf">
 <label>Ton niveau<select id="lvl"><option value="x">Je ne sais pas (estimé)</option><option value="1">Débutant (moins de 6 mois réguliers, ou reprise)</option><option value="2">Intermédiaire (6 mois à 2 ans réguliers)</option><option value="3">Avancé (plusieurs années)</option></select></label>
 <label>Où tu t'entraînes<select id="place"><option value="gym">Salle de sport</option><option value="home">À la maison (peu de matériel)</option></select></label>
-<p class="full mini" style="margin:0">Pas de test de force à faire : tes charges se calculent toutes seules dès que tu notes tes premières séances (onglet Séance du jour). D'ici là, tes séances indiquent une charge « à l'effort ».</p>
+<p class="mini qgi full qgn">Pas de test de force à faire : tes charges se calculent toutes seules dès que tu notes tes premières séances (onglet Séance du jour). D'ici là, tes séances indiquent une charge « à l'effort ».</p>
+</div></div>
 </div>
 </fieldset>
 <fieldset><legend>5 · Ta morphologie</legend>
 <p class="hint" style="margin:4px 0 0">Elle sert à choisir les variantes de mouvements qui collent à tes leviers (bras, jambes, mobilité). Choisis « je ne sais pas » si tu hésites.</p>
 <div class="form">
+<div class="qg full"><p class="qgt">Ton gabarit</p>
+<div class="form qgf">
 <label class="full">Ta silhouette<select id="sil"><option value="x">Je ne sais pas</option><option value="long">Longiligne : fin, bras et jambes longs</option><option value="med">Médioligne : proportions moyennes</option><option value="brev">Bréviligne : trapu, bras et jambes courts</option></select></label>
 <label class="full">Envergure (cm) <span class="hint">Bras écartés à l'horizontale, du bout d'un majeur à l'autre. Vide si tu ne sais pas.</span><input id="env" type="number" inputmode="numeric" min="120" max="240" placeholder="ex. 180"></label>
 <label class="full">Tes jambes par rapport à ton buste<select id="legs"><option value="x">Je ne sais pas</option><option value="long">Plutôt longues (buste court)</option><option value="med">Moyennes</option><option value="court">Plutôt courtes (buste long)</option></select></label>
+</div></div>
+<div class="qg full"><p class="qgt">Ta mobilité</p>
+<div class="form qgf">
 <label class="full">Accroupi au plus bas, talons au sol et dos droit, tu y arrives ?<select id="mank"><option value="x">Je ne sais pas</option><option value="ok">Oui, facilement</option><option value="diff">Oui, mais les talons décollent ou le dos s'arrondit</option><option value="non">Non</option></select></label>
 <label class="full">Dos collé au mur, bras tendus au-dessus de la tête : tes pouces touchent le mur ?<select id="msh"><option value="x">Je ne sais pas</option><option value="ok">Oui</option><option value="non">Non</option></select></label>
+</div></div>
 </div>
 </fieldset>
 <fieldset><legend>6 · Ta santé</legend>
@@ -1853,6 +1877,80 @@ input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
 td.plt{background:rgba(231,102,36,.08)}
 .plc .plk{display:block;font-weight:700;margin:3px 0 2px}
 .plc .mt{display:block}
+/* Questionnaire aéré */
+.q fieldset{padding:12px 16px 20px;margin:0 0 26px}
+.q legend{font-size:19px;padding:0 10px}
+.q .form{gap:18px 14px}
+.q .form label,.q .form .lab{gap:8px;line-height:1.35}
+.q .hint{line-height:1.5;font-weight:400}
+.q .qg{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:12px;padding:14px 14px 18px}
+.q .qgt{margin:0;font:700 12.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--acc)}
+.q .qgi{margin:7px 0 0!important;line-height:1.5}
+.q .qg .qgf{margin-top:14px;gap:18px 12px}
+.q .qg .qgn{margin:0!important}
+.q .spr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,10em);gap:12px;align-items:end}
+.q .spr+.spr{padding-top:16px;border-top:1px dashed var(--line)}
+@media(max-width:560px){.q .spr{grid-template-columns:minmax(0,1fr);gap:10px}}
+.q .hq{gap:10px}
+.q .lab.full + .lab.full{margin-top:4px}
+.q .qbtn{margin-top:26px;gap:12px}
+@media(max-width:560px){.q fieldset{padding:10px 12px 18px}.q .qg{padding:12px 12px 16px}}
+
+/* ---- Remplacer un plat ---- */
+.swb{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 12px;min-height:34px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.swb svg{width:14px;height:14px}
+.swb:hover,.swb:focus-visible{border-color:var(--acc);color:var(--acc)}
+.dt.swd{background:var(--chip-o);color:var(--ink);border:1px solid var(--line)}
+.dt.now{background:var(--acc);color:var(--on-acc)}
+.month tr.today>td:first-child{box-shadow:inset 3px 0 0 var(--acc)}
+.month tr.today>td{background:rgba(200,240,60,.04)}
+.wk .dt.now{vertical-align:middle;margin-left:6px;font-family:Inter,system-ui,sans-serif;text-transform:none;letter-spacing:0}
+#fsheet-in .swcur{margin-top:14px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+#fsheet-in .swcur .mini{margin:0 0 4px}
+.swm{display:block;margin-top:4px;font-size:14px}
+.swl{display:grid;gap:14px;margin-top:12px}
+.swo{padding:16px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.swo>b{font-size:16px}
+.swo .ing{margin:10px 0 12px}
+.swo .go{width:100%;justify-content:center}
+#fsheet-in [data-swc=""]{margin-top:16px}
+
+/* ---- Aujourd'hui ---- */
+#jour-in{margin-top:18px}
+.jgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:16px}
+.jt{display:flex;flex-direction:column;gap:8px;margin:0}
+.jt h3{margin:0;font-size:24px;line-height:1.1}
+.jt p{margin:0}
+.jk{margin:0;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.jact{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:auto;padding-top:8px}
+.jact .chipb,.jact .go{text-decoration:none}
+.jal{margin:0 0 4px}
+.jcy details.jother summary{cursor:pointer;font-size:14px;color:var(--soft)}
+.jrow{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px}
+.jrow label{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.jmenu{margin-top:20px}
+.jmh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:flex-start}
+.jmh h3{margin:2px 0 4px;font-size:28px}
+.jtags{display:flex;flex-wrap:wrap;gap:4px;max-width:420px;justify-content:flex-end}
+.jmeals{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0 12px}
+.jmi{padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.025);display:flex;flex-direction:column}
+.jmi .swb{align-self:flex-start;margin-top:auto}
+.jmi .ing{margin:8px 0 10px}
+.jmn{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.jdis{margin-top:18px}
+@media(max-width:640px){
+ .jgrid{grid-template-columns:1fr;gap:12px}
+ .jt h3{font-size:22px}
+ .jtags{justify-content:flex-start}
+ .jmeals{grid-template-columns:1fr}
+ .jact .go{flex:1 1 auto;justify-content:center;text-align:center}
+}
+.swfar{display:block;margin-top:6px;color:var(--soft)}
+.jact button.go,.swo button.go{font:700 15px Inter,system-ui,sans-serif;margin-top:0}
+.jcy>p:not(.mini):not(.jk):not(.okline){font-size:15px;line-height:1.5}
+@media(min-width:900px){.jgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1180px){.jgrid{grid-template-columns:1fr 1.35fr 1fr 1fr}}
+.month td>b+.dt.now{margin-left:6px}
 
 </style>
 <header class="band hero">
@@ -2861,6 +2959,15 @@ const SPSRC={
 const $=id=>document.getElementById(id);
 const fmt=n=>Math.round(n).toLocaleString('fr-FR');
 const f1=n=>(Math.round(n*10)/10).toLocaleString('fr-FR');
+/* Dates : le mois de menus suit le calendrier (fenêtres de 28 jours qui commencent un lundi) */
+const isoD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const todayISO=()=>isoD(new Date());
+const dBetween=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
+const addD=(a,n)=>{const d=new Date(a+'T12:00:00');d.setDate(d.getDate()+n);return isoD(d)};
+const planStart=()=>{let s=null;try{s=localStorage.getItem('plan-start')}catch(e){}if(!s||!/^\d{4}-\d\d-\d\d$/.test(s)){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));s=isoD(d);try{localStorage.setItem('plan-start',s)}catch(e){}}return s};
+const monthStart=()=>{const p=planStart(),k=Math.floor(Math.max(0,dBetween(p,todayISO()))/28);return addD(p,28*k)};
+const todayIdx=()=>Math.min(27,Math.max(0,dBetween(monthStart(),todayISO())));
+const dFR2=s=>s.slice(8,10)+'/'+s.slice(5,7);
 const norm=s=>(s||'').toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
 const sing=s=>s.split(' ').map(x=>x.length>3?x.replace(/[sx]$/,''):x).join(' ');
 const num=(id,lo,hi)=>{const v=($(id).value||'').trim().replace(',','.');if(v==='')return null;const n=parseFloat(v);return isFinite(n)&&n>=lo&&n<=hi?n:null};
@@ -3108,11 +3215,21 @@ const run=()=>{
  const fem=sx==='f',mens=fem?(S.mens||''):'',cyc=mens==='d'||mens==='n',amr=mens==='a'?$('amr').value:'';
  $('menq').hidden=!fem;$('menNx').hidden=$('menCy').hidden=!cyc;$('menAm').hidden=mens!=='a';
  for(const id of ['hz-h','hz-f'])if($(id))$(id).hidden=(id==='hz-h'&&sx==='f')||(id==='hz-f'&&sx==='h');
- let nx=cyc?num('nxt',0,60):null;const cl=cyc?(num('cyl',20,45)||28):28;
+ /* Journal des règles (Suivi > Mes règles) : il prime sur le questionnaire */
+ const PL=cyc?window.PERIOD_LOG:null,hasLog=!!(PL&&PL.last),MS=monthStart(),tIdx=todayIdx();
+ let cl=cyc?(num('cyl',20,45)||28):28,nx=null,nxAbs=null;const nxv=cyc?num('nxt',0,60):null;
+ /* « prochaines règles dans N jours » : on retient la date où tu l'as écrit, pour que le cycle avance avec le calendrier */
+ if(nxv!=null){let o=null;try{o=JSON.parse(localStorage.getItem('nxt-date')||'null')}catch(e){}if(!o||o.v!==nxv||!o.d){o={v:nxv,d:todayISO()};try{localStorage.setItem('nxt-date',JSON.stringify(o))}catch(e){}}nxAbs=addD(o.d,nxv);nx=dBetween(MS,nxAbs)}
+ if(hasLog){if(PL.cl)cl=Math.round(PL.cl);nx=dBetween(MS,PL.last)}
  if(cyc&&nx==null){nx=0;hyp.push('règles placées aux jours 1 à 5 du mois')}
  const pdOf=d=>cyc?(((d-nx)%cl)+cl)%cl:-1,isPer=d=>{const q=pdOf(d);return q>=0&&q<5};
- window.CYC=cyc&&num('nxt',0,60)!=null?{nx:num('nxt',0,60),cl}:null;
- const noDef=mens==='a'&&(amr==='x'||amr==='g');let goalOv=false;
+ const since=hasLog?dBetween(PL.last,todayISO()):null,amenLog=hasLog&&since>90,lateD=hasLog&&!amenLog?since-cl:0;
+ window.CYC=cyc&&(hasLog||nxAbs)?{nx:hasLog?(since<cl?cl-since:0):((dBetween(todayISO(),nxAbs)%cl)+cl)%cl,cl,log:hasLog}:null;
+ {const cd=cyc?(hasLog&&since>=cl?since+1:pdOf(tIdx)+1):null;
+  window.CYCLE_INFO=cyc?{day:cd,cl,log:hasLog,last:hasLog?PL.last:null,since,late:lateD>0?lateD:0,amen:amenLog,irr:!!(PL&&PL.irregular),n:PL?PL.n:0,
+   phase:cd==null?null:hasLog&&since>=cl?'late':cd<=5?'regles':cd<=cl-17?'foll':cd<=cl-11?'ovu':'lut',
+   next:hasLog?addD(PL.last,cl*Math.max(1,Math.ceil((since+1)/cl))):(window.CYC?addD(todayISO(),window.CYC.nx):null)}:null}
+ const noDef=mens==='a'&&(amr==='x'||amr==='g')||amenLog;let goalOv=false;
  if(noDef&&goal==='p'){goal='m';goalOv=true}
  let job=$('job').value;if(!['sans','sed','phy'].includes(job)){job='sed';hyp.push('métier sédentaire')}
  let steps=num('steps',0,60000);if(steps==null){steps=job==='phy'?10000:5000;hyp.push(fmt(steps)+' pas par jour')}
@@ -3144,6 +3261,11 @@ const run=()=>{
  const adj=goal==='p'?-w*0.005*7700/7:goal==='g'?Math.max(150,Math.min(300,tdee*0.07)):0;
  const DA=window.DIET_ADJ||{};const kAdj=Math.max(-400,Math.min(500,+DA.kcal||0));
  let kc=tdee+adj+kAdj;const floorHit=kc<ree;if(floorHit)kc=ree;/* plancher : jamais sous le métabolisme de repos estimé */
+ /* Plancher énergie disponible (REDs) : ce qui reste une fois le sport payé, par kg de masse maigre estimée (Boer) */
+ const ffmH=0.407*w+0.267*ht-19.2,ffmF=0.252*w+0.473*ht-48.3,ffm=Math.max(25,sx==='h'?ffmH:sx==='f'?ffmF:(ffmH+ffmF)/2);
+ const eaMin=sx==='h'?25:sx==='f'?30:27.5,eaFloor=Math.min(tdee,eaMin*ffm+sportK);
+ const eaHit=goal==='p'&&kc<eaFloor-1;if(eaHit)kc=eaFloor;
+ const EA=(kc-sportK)/ffm;
  const strong=SPS.some(x=>['str','strike','grap','mma','rugby'].includes(x.f))||np>0,endur=SPS.length>0&&['run','trail','bike','swim','tri'].includes(SPS[0].f);
  let pk=n>0?(strong?1.8:1.4):1.0;
  if(goal==='p')pk=Math.max(pk,n>0?(strong?2.2:2.0):1.2);
@@ -3285,11 +3407,12 @@ const run=()=>{
  $('opm').textContent='Protéines par repas : '+fmt(w*0.25)+' à '+fmt(w*0.3)+' g';
  const warn=[];
  if(goal==='g'&&n===0)warn.push("Prendre du muscle sans t'entraîner donne surtout du gras : ajoute des séances (ton programme est en bas).");
- if(floorHit)warn.push(`Ton apport est remonté à ton métabolisme de repos estimé (${fmt(ree)} kcal) : on ne descend jamais en dessous. Ton déficit est donc plus petit que prévu.`);
+ if(eaHit)warn.push(`Ton déficit est limité pour garder assez d'énergie pour ton corps (au moins ${eaMin} kcal par kg de masse maigre, une fois le sport payé) : ta perte sera un peu plus lente.`);
+ else if(floorHit)warn.push(`Ton apport est remonté à ton métabolisme de repos estimé (${fmt(ree)} kcal) : on ne descend jamais en dessous. Ton déficit est donc plus petit que prévu.`);
  else if(goal==='p'&&kc<ree*1.1)warn.push("Ton apport est proche de ton métabolisme de repos : risque de manque d'énergie. Perds plus lentement.");
  if(endur&&n*dur>=420&&goal!=='p'&&C/w<5)warn.push("Avec plus de 7 h d'endurance par semaine, ajoute des glucides autour des longues séances (plus de 90 min) : ces jours-là, 5 g/kg et plus peuvent être utiles.");
  if(hm==='o')warn.push('Tu as un suivi médical : montre ce plan à ton médecin.');
- if(goalOv)warn.push(amr==='g'?'Objectif passé en maintien : pas de perte de poids pendant une grossesse ou un allaitement.':'Objectif passé en maintien : pas de déficit tant qu\'un médecin n\'a pas vu pourquoi tu n\'as pas de règles.');
+ if(goalOv)warn.push(amenLog?`Objectif passé en maintien : d'après ton journal, tes règles ne sont pas revenues depuis ${since} jours. Vois un médecin.`:amr==='g'?'Objectif passé en maintien : pas de perte de poids pendant une grossesse ou un allaitement.':'Objectif passé en maintien : pas de déficit tant qu\'un médecin n\'a pas vu pourquoi tu n\'as pas de règles.');
  $('owarn').textContent=warn.join(' ');
  $('ohyp').textContent=hyp.length?'Hypothèses (champs vides) : '+hyp.join(' · ')+'.':'';
  {const t=[];if(kAdj)t.push((kAdj>0?'+':'−')+fmt(Math.abs(kAdj))+' kcal par jour');if(DA.bloat)t.push(S.diet==='vg'?'conseils anti-ballonnements':'légumineuses retirées (ballonnements)');if(DA.drop&&DA.drop.length)t.push(DA.drop.length+' plat'+(DA.drop.length>1?'s':'')+' peu rassasiant'+(DA.drop.length>1?'s':'')+' remplacé'+(DA.drop.length>1?'s':''));const el=$('oadj');if(el)el.innerHTML=t.length?'Ajusté selon ton suivi : '+t.join(' · ')+'. <a href="#/suivi/poids">Voir pourquoi</a>':''}
@@ -3431,6 +3554,41 @@ const run=()=>{
   if(CH.E>Emax){if(Emax<150){CH=null;chOff=true}else{CH.K=Math.floor((CH.X+Emax)/50)*50;CH.E=CH.K-CH.X;CH.cap=true}}
   if(CH)MN=buildMonth(CH.E/5)}
  const days=MN.days,sumP=MN.sumP;
+ /* P14 : remplacer un plat. Les plats proposés viennent des mêmes listes que tes menus : régime, allergies, aliments évités et halal sont donc déjà respectés */
+ const SWK='menu-swaps',getSW=()=>{try{const o=JSON.parse(localStorage.getItem(SWK)||'{}')||{};return o.ms===MS&&o.sw?o.sw:{}}catch(e){return{}}};
+ const putSW=sw=>{try{localStorage.setItem(SWK,JSON.stringify({ms:MS,sw}))}catch(e){}};
+ const LSE=LS.concat(LE.filter(x=>!LS.some(y=>y.t===x.t))),LST=i=>i===0?LB:i===2||i===4?LSE:LL;
+ const mMac=items=>{let a=0,b=0,c=0;for(const it of items){if(it.id==='ging'||!FD[it.id])continue;const[x,y,z]=mac(it.id,it.g);a+=x;b+=y;c+=z}return[a,b,c]};
+ const altMeal=(tp,P0,C0,F0,i)=>{const K0=P0*4+C0*4+F0*9;
+  const items=[];for(const[id,gg]of tp.x)items.push({id,g:rg(id,gg)});
+  if(tp.v!=null)items.push({id:'leg',g:tp.oil?200:100,v:tp.v});
+  const[fp,fc]=mMac(items);
+  const[x,y]=solve(tp.pid,tp.cid,Math.max(0,P0-fp),Math.max(0,C0-fc));
+  const all=[{id:tp.pid,g:Math.max(rg(tp.pid,x),minG(tp.pid,tp.oil))}];
+  if(tp.cid){const yg=rg(tp.cid,y),g2=FD[tp.pid].c>=10&&FD[tp.pid].f<10?(yg>=50?yg:0):Math.max(yg,minG(tp.cid,false));if(g2>0)all.push({id:tp.cid,g:g2})}
+  all.push(...items);
+  let f=mMac(all)[2];
+  if(tp.oil&&fatId&&F0-f>3){const gg=Math.round((fatId==='huile'?Math.min(25,F0-f):Math.min(150,(F0-f)/0.179))/5)*5;if(gg>0)all.push({id:fatId,g:gg})}
+  if(!tp.oil&&i===2&&F0-f>5){const nid=['amandes','noix','courge'].find(ok);if(nid){const gg=Math.min(30,Math.round((F0-f)/(FD[nid].f/100)/5)*5);if(gg>=10){const e=all.find(it=>it.id===nid);if(e)e.g+=gg;else all.push({id:nid,g:gg})}}}
+  let[p,c,ff]=mMac(all),D=K0-(p*4+c*4+ff*9);
+  if(Math.abs(D)>K0*.04){let e=tp.cid?all.find(it=>it.id===tp.cid):null;
+   if(!e&&D>0&&i===2){const did=['dattes','raisins'].find(ok);if(did){e={id:did,g:0};all.push(e)}}
+   if(e){const k=kpg(FD[e.id]),lo=FD[e.id].cnt?FD[e.id].u[0]:Math.min(e.g||0,60),ng=Math.min(FD[e.id].max||400,Math.max(lo,rg(e.id,e.g+D/k)));e.g=ng;if(!(e.g>0))all.splice(all.indexOf(e),1)}
+   [p,c,ff]=mMac(all)}
+  return{tp,items:all,p,c,f:ff,k:p*4+c*4+ff*9}};
+ const swapOpts=(d,i)=>{const dd=days[d],m=dd&&dd.meals[i];if(!m||m.pl)return{opts:[]};const base=(dd.orig&&dd.orig[i])||m;
+  const[P0,C0,F0]=mMac(base.items),K0=P0*4+C0*4+F0*9;
+  const used=new Set(dd.meals.filter(Boolean).map(x=>x.tp.t));used.add(base.tp.t);
+  const R=[];for(const tp of LST(i)){if(used.has(tp.t))continue;const a=altMeal(tp,P0,C0,F0,i),dk=Math.abs(a.k-K0)/Math.max(1,K0),dp=Math.abs(a.p-P0)/Math.max(5,P0);a.sc=dk+dp*.5;a.lv=dk<=.12&&dp<=.2?2:dk<=.2&&dp<=.3?1:dk<=.3?0:-1;if(a.lv>=0)R.push(a)}
+  R.sort((a,b)=>(b.lv-a.lv)||a.sc-b.sc);
+  return{opts:R.slice(0,3),base,cur:m,K0,P0}};
+ {const SW=getSW();let bad=0;for(const k in SW){const[d,i]=k.split('-').map(Number),dd=days[d],m=dd&&dd.meals[i],s0=SW[k];
+   const tp=m&&!m.pl&&m.tp.t===s0.from?LST(i).find(x=>x.t===s0.to):null;if(!tp){delete SW[k];bad=1;continue}
+   const[P0,C0,F0]=mMac(m.items),a=altMeal(tp,P0,C0,F0,i);
+   if(m.items.some(it=>it.id==='ging'))a.items.push({id:'ging',g:0});
+   (dd.orig=dd.orig||[])[i]=m;dd.meals[i]={tp,items:a.items,n:m.n,sw:1};
+   const[p,c,f]=mMac(dd.meals.filter(x=>x&&!x.pl).flatMap(x=>x.items));dd.tp=p;dd.tc=c;dd.tf=f}
+  if(bad)putSW(SW)}
  const chE=CH?CH.E:0;
  const KDWm=KDW.map((k,d)=>CH&&d<5?k-chE/5:k),KDWp=KDWm.map((k,d)=>CH&&d===CH.wd?k+chE:k);
  const notCH=d=>!(CH&&d===CH.wd);
@@ -3441,22 +3599,43 @@ const run=()=>{
   const t=pa.join(' · ');$('osub').innerHTML=t.charAt(0).toUpperCase()+t.slice(1)+(n>0?'':'.')}
  if(CH&&chE>=5&&Math.min(...KDWp.slice(0,5))<ree)$('owarn').textContent=($('owarn').textContent+" Avec ton repas plaisir, tes jours de semaine passent près de ton métabolisme de repos : garde-le plus léger, ou choisis « Pas de repas plaisir ».").trim();
  {const BD=DAYS.map((nm,d)=>{const exp=tdee-sportK+(n>0?dayK[d]:0),eat=KDWp[d];return{nm,exp,eat,bal:eat-exp,pl:!!(CH&&d===CH.wd),ses:n>0&&week[d].length>0,rc:CH&&d<5?chE/5:0}});
-  window.BAL={goal,base:kc-tdee,tdee,tdee0,kc,kAdj,w,ree,floorHit,chOff,diet:S.diet,halal:!!document.querySelector('#rel input[value=halal]:checked'),CH:CH?Object.assign({},CH):null,BD};renderBal()}
+  window.BAL={goal,base:kc-tdee,tdee,tdee0,kc,kAdj,w,ree,floorHit,chOff,eaHit,eaMin,EA,ffm,sx,diet:S.diet,halal:!!document.querySelector('#rel input[value=halal]:checked'),CH:CH?Object.assign({},CH):null,BD};renderBal()}
  const cols=['Petit-déjeuner','Déjeuner','Collation','Dîner'].concat(five?['Soirée']:[]);
  const PLX=S.diet==='vg'?'un burger végétal avec des frites, un plat de restaurant et un dessert…':S.diet==='v'?'une pizza margherita entière, un burger végétarien avec des frites…':'une pizza margherita entière, un burger'+(window.HALAL?' halal':'')+' avec des frites, une vingtaine de sushis…';
- const cell=m=>m?(m.pl?`<div class="plc"><b>Repas plaisir</b><span class="plk">≈ ${fmt(CH.K)} kcal, boisson comprise</span><span class="mt">Ce que tu veux, par exemple ${PLX}</span>${m.items.length?`<ul class="ing">${m.items.map(it=>'<li>'+qty(it.id,it.g,it.v)+'</li>').join('')}</ul>`:''}</div>`:`<b>${esc(m.tp.t)}</b><ul class="ing">${m.items.map(it=>'<li>'+qty(it.id,it.g,it.v)+'</li>').join('')}</ul>`):'—';
+ const ingL=m=>`<ul class="ing">${m.items.map(it=>'<li>'+qty(it.id,it.g,it.v)+'</li>').join('')}</ul>`;
+ const swB=(m,d,i)=>d==null?'':`<button type="button" class="swb" data-sw="${d}-${i}" aria-label="Remplacer : ${esc(m.tp.t)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h10M9 2l3 3-3 3M14 11H4M7 8l-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Remplacer</button>`;
+ const cell=(m,d,i)=>m?(m.pl?`<div class="plc"><b>Repas plaisir</b><span class="plk">≈ ${fmt(CH.K)} kcal, boisson comprise</span><span class="mt">Ce que tu veux, par exemple ${PLX}</span>${m.items.length?ingL(m):''}</div>`:`<b>${esc(m.tp.t)}</b>${m.sw?'<span class="dt swd">Remplacé</span>':''}${ingL(m)}${swB(m,d,i)}`):'—';
 const perTag=dd=>{const q=pdOf(dd.d);if(!(q>=0&&q<5))return '';return `<span class="dt g">Règles J${q+1}</span>`+(mens==='d'&&q<2&&week[dd.wd].some(x=>x.s)&&n>0?'<span class="dt w">Séance douce si douleur</span>':'')};
  const dayTags=dd=>perTag(dd)+(dd.plK?'<span class="dt pl">Repas plaisir</span>':'')+(n===0?'<span class="dt r">Repos</span>':week[dd.wd].length?week[dd.wd].map(x=>`<span class="dt ${x.s?'s':'o'}">${esc(x.ts)}</span>`).join(''):'<span class="dt r">Repos</span>');
- let mh='';
+ let mh='';const prevOpen=(()=>{const L=[...document.querySelectorAll('#month details.wkd')];return L.length===4&&window.__menuKeep?L.map(x=>x.open):null})();window.__menuKeep=0;
  for(let wk=0;wk<4;wk++){
   const wd0=days.slice(wk*7,wk*7+7),wS=wd0.filter(x=>x.s>0).length;
-  mh+=`<details class="wkd"${wk===0?' open':''}><summary><span class="wk">Semaine ${wk+1}</span><span class="wks">${n>0?wS+' jour'+(wS>1?'s':'')+' de séance, '+(7-wS)+' de repos':'7 jours'} · ${cyc&&wd0.some(x=>isPer(x.d))?'règles : '+wd0.filter(x=>isPer(x.d)).map(x=>DAYS[x.wd].toLowerCase()).join(', ')+' · ':''}${new Set(wd0.flatMap(x=>[x.meals[1],x.meals[3]]).filter(m=>m&&!m.pl).map(m=>m.tp.t)).size} plats différents</span></summary><div class="tw"><table class="stack month"><thead><tr><th>Jour</th>${cols.map(c=>'<th>'+c+'</th>').join('')}<th>Total</th></tr></thead><tbody>`;
+  mh+=`<details class="wkd"${(prevOpen?prevOpen[wk]:wk===Math.floor(tIdx/7))?' open':''}><summary><span class="wk">Semaine ${wk+1}${wk===Math.floor(tIdx/7)?' <span class="dt now">Cette semaine</span>':''}</span><span class="wks">du ${dFR2(addD(MS,wk*7))} au ${dFR2(addD(MS,wk*7+6))} · ${n>0?wS+' jour'+(wS>1?'s':'')+' de séance, '+(7-wS)+' de repos':'7 jours'} · ${cyc&&wd0.some(x=>isPer(x.d))?'règles : '+wd0.filter(x=>isPer(x.d)).map(x=>DAYS[x.wd].toLowerCase()).join(', ')+' · ':''}${new Set(wd0.flatMap(x=>[x.meals[1],x.meals[3]]).filter(m=>m&&!m.pl).map(m=>m.tp.t)).size} plats différents</span></summary><div class="tw"><table class="stack month"><thead><tr><th>Jour</th>${cols.map(c=>'<th>'+c+'</th>').join('')}<th>Total</th></tr></thead><tbody>`;
   for(const dd of days.slice(wk*7,wk*7+7)){
-   mh+=`<tr><td><b>${DAYS[dd.wd]}</b><span class="mt">Jour ${dd.d+1}</span>${dayTags(dd)}<span class="mt">cible ${fmt(dd.kd+(dd.plK?dd.plK-CH.X:0))} kcal</span></td>${dd.meals.map(m=>'<td'+(m&&m.pl?' class="plt"':'')+'>'+cell(m)+'</td>').join('')}<td><b>${fmt(dd.tp*4+dd.tc*4+dd.tf*9+dd.plK)} kcal</b>${dd.plK?`<span class="mt">dont ${fmt(dd.plK)} de repas plaisir</span>`:''}<span class="mt" style="color:var(--p)">P ${fmt(dd.tp)} g</span><span class="mt" style="color:var(--g)">G ${fmt(dd.tc)} g</span><span class="mt" style="color:var(--l)">L ${fmt(dd.tf)} g</span>${dd.plK?'<span class="mt">P, G, L : hors repas plaisir</span>':''}</td></tr>`;
+   mh+=`<tr${dd.d===tIdx?' class="today"':''}><td><b>${DAYS[dd.wd]} ${dFR2(addD(MS,dd.d))}</b>${dd.d===tIdx?'<span class="dt now">Aujourd\'hui</span>':''}<span class="mt">Jour ${dd.d+1}</span>${dayTags(dd)}<span class="mt">cible ${fmt(dd.kd+(dd.plK?dd.plK-CH.X:0))} kcal</span></td>${dd.meals.map((m,i)=>'<td'+(m&&m.pl?' class="plt"':'')+'>'+cell(m,dd.d,i)+'</td>').join('')}<td><b>${fmt(dd.tp*4+dd.tc*4+dd.tf*9+dd.plK)} kcal</b>${dd.plK?`<span class="mt">dont ${fmt(dd.plK)} de repas plaisir</span>`:''}<span class="mt" style="color:var(--p)">P ${fmt(dd.tp)} g</span><span class="mt" style="color:var(--g)">G ${fmt(dd.tc)} g</span><span class="mt" style="color:var(--l)">L ${fmt(dd.tf)} g</span>${dd.plK?'<span class="mt">P, G, L : hors repas plaisir</span>':''}</td></tr>`;
   }
   mh+='</tbody></table></div></details>';
  }
  $('month').innerHTML=mh;
+ {const dLong=d=>{const t=new Date(addD(MS,d)+'T12:00:00');return t.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})};
+  const dayKc=dd=>dd.tp*4+dd.tc*4+dd.tf*9+dd.plK;
+  window.MENU_DAY=idx=>{const dd=days[idx];if(!dd)return null;
+   return{d:idx,date:addD(MS,idx),label:dLong(idx),kc:dayKc(dd),p:dd.tp,c:dd.tc,f:dd.tf,plK:dd.plK,target:dd.kd+(dd.plK?dd.plK-CH.X:0),tags:dayTags(dd),
+    html:`<div class="jmeals">${dd.meals.map((m,i)=>m?`<div class="jmi${m.pl?' plt':''}"><p class="jmn">${esc(m.n)}</p>${cell(m,idx,i)}</div>`:'').join('')}</div>`}};
+  window.SWAP={MS,tIdx,
+   opts:swapOpts,
+   set:(d,i,t)=>{const SW=getSW(),dd=days[d],k=d+'-'+i,base=dd&&((dd.orig&&dd.orig[i])||dd.meals[i]);if(!base)return;if(t&&t!==base.tp.t)SW[k]={from:base.tp.t,to:t};else delete SW[k];putSW(SW);window.__menuKeep=1;run()},
+   sheet:(d,i,from)=>{const O=swapOpts(d,i);if(!O.cur)return;const dd=days[d],sw=!!O.cur.sw;
+    const mm=x=>`<span class="swm"><b>≈ ${fmt(x.k)} kcal</b> · <span style="color:var(--p)">P ${fmt(x.p)} g</span> · <span style="color:var(--g)">G ${fmt(x.c)} g</span> · <span style="color:var(--l)">L ${fmt(x.f)} g</span></span>`;
+    const[P1,C1,F1]=mMac(O.cur.items),curM={k:P1*4+C1*4+F1*9,p:P1,c:C1,f:F1};
+    const h=`<p class="kick">Remplacer un plat</p><h2 id="fsh-t">${esc(O.cur.n)}, ${esc(dLong(d))}</h2>
+     <div class="swcur"><p class="mini">${sw?'Plat choisi':'Plat prévu'}</p><b>${esc(O.cur.tp.t)}</b>${mm(curM)}</div>
+     ${O.opts.length?`<p class="mini" style="margin-top:18px">${O.opts.length} plat${O.opts.length>1?'s':''} avec ${O.opts.every(a=>a.lv>0)?'à peu près les mêmes calories et protéines':'des calories et des protéines aussi proches que possible'}. Les quantités sont déjà ajustées.</p><div class="swl">${O.opts.map(a=>`<div class="swo"><b>${esc(a.tp.t)}</b>${mm(a)}${a.lv===0?`<span class="mini swfar">Moins proche du plat prévu (${fmt(O.K0)} kcal, ${fmt(O.P0)} g de protéines) : pas d'équivalent plus juste avec tes exclusions.</span>`:''}${ingL(a)}<button type="button" class="go" data-swc="${esc(a.tp.t)}">Choisir ce plat</button></div>`).join('')}</div>`:`<p class="mini" style="margin-top:18px">Pas d'autre plat équivalent avec tes exclusions pour ce repas.</p>`}
+     ${sw?`<button type="button" class="chipb" data-swc="">Revenir au plat prévu : ${esc(O.base.tp.t)}</button>`:''}
+     <p class="src">Ces plats respectent ton régime, tes allergies, les aliments que tu évites${window.HALAL?' et le halal':''}, comme le reste de tes menus. Écart maximal avec le plat prévu : environ 12 % des calories et 20 % des protéines. Ta liste de courses suit ton choix.</p>`;
+    const go=()=>{for(const b of document.querySelectorAll('#fsheet-in [data-swc]'))b.addEventListener('click',()=>{const t=b.dataset.swc;if(window.closeSheetX)window.closeSheetX(true);window.SWAP.set(d,i,t||null)})};
+    if(window.openSheetHTML){window.openSheetHTML(h,from);go()}}};
+  if(!window.__swBound){window.__swBound=1;document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.swb[data-sw]');if(!b||!window.SWAP)return;e.preventDefault();const[d,i]=b.dataset.sw.split('-').map(Number);window.SWAP.sheet(d,i,b)})}}
  /* Liste de courses : additionne les menus de la semaine, en poids à acheter */
  {const RAY=[['fl','Fruits et légumes',['leg','banane','pomme','orange','kiwi','fraises','myrtilles','avocat','pdt','patd']],['vi','Boucherie et volaille',['poulet','dinde','porc','steak','boeufh']],['po','Poissonnerie',['cabillaud','saumon','crevettes']],['cr','Crèmerie et œufs',['oeufs','yaourt','cottage','lait','mozza','feta']],['ve','Rayon végétal',['tofu','edamame','soja','houmous']],['fe','Épicerie : féculents et céréales',['riz','rizc','pates','quinoa','couscous','boulgour','nouilles','porridge','granola']],['cs','Épicerie : légumes secs et conserves',['lentilles','pchiches','hrouges','thon','sardines']],['gr','Épicerie : fruits secs, graines et huile',['noix','amandes','courge','pb','dattes','raisins','huile']],['bo','Boulangerie',['pain','painb','tortilla']]];
   /* cuit vers cru ou sec (rendements courants) */
@@ -3524,9 +3703,20 @@ const perTag=dd=>{const q=pdOf(dd.d);if(!(q>=0&&q<5))return '';return `<span cla
  if(/diabet/.test(mtxt))med.push('<li><b>Diabète :</b> le sport et les glucides changent ta glycémie. Adapte ton traitement avec ton médecin avant de suivre ce plan.</li>');
  if(/enceinte|grossesse|allait/.test(mtxt))med.push('<li><b>Grossesse ou allaitement :</b> pas de régime de perte. Les besoins changent : vois ta sage-femme ou ton médecin.</li>');
  if(hm==='o'||med.length)notes.push(`<div class="card danger"><h3>Ton suivi médical passe avant ce plan</h3><p>Montre cette diète à ton médecin avant de changer ton alimentation.</p>${med.length?'<ul>'+med.join('')+'</ul>':''}<p class="src">Sources : <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6236074">Devries 2018 (adultes en bonne santé)</a> · ${SRC_A}</p></div>`);
- const nxKnown=num('nxt',0,60)!=null;
- const cycCard=mens==='d'?`<div class="card"><h3>Tes règles douloureuses et ton assiette</h3><p>Tes jours de règles sont marqués <span class="dt g">Règles</span> dans tes menus${nxKnown?'':' (placés aux jours 1 à 5 faute de date : indique dans combien de jours elles arrivent pour les caler)'}. Ces jours-là, tes déjeuners et dîners privilégient les aliments riches en fer et le poisson gras, et une tisane au gingembre s'ajoute les 3 premiers jours.</p><ul><li><b>Fer :</b> 16 mg par jour pour une femme réglée, contre 11 mg pour un homme. Viande rouge, lentilles, sardines, tofu. Avec les sources végétales, ajoute de la vitamine C (kiwi, orange, poivron) : elle aide à absorber le fer. <small>(<a href="https://www.efsa.europa.eu/en/efsajournal/pub/4254">EFSA 2015, fer</a>)</small> <span class="ev s">Solide</span></li><li><b>Oméga-3 :</b> dans 8 essais, 300 à 1 800 mg par jour pendant 2 à 3 mois ont nettement réduit la douleur et la prise d'antidouleurs. Le plus simple : du poisson gras 2 fois par semaine. Sinon, c'est un des 5 compléments de ce guide. <small>(<a href="https://pubmed.ncbi.nlm.nih.gov/37545015/">méta-analyse oméga-3 et douleur des règles, Nutrition &amp; Dietetics 2024</a>)</small> <span class="ev m">Modéré</span></li><li><b>Gingembre :</b> 750 à 2 000 mg de poudre par jour, les 3 premiers jours des règles, ont soulagé plus qu'un placebo dans 6 petits essais. <small>(<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4871956">Chen 2016, gingembre</a>)</small> <span class="ev f">Faible</span></li><li><b>Appétit :</b> dans la 2<sup>e</sup> moitié du cycle, on mange en moyenne 168 kcal de plus par jour. C'est normal : garde des repas réguliers et tes collations prévues. <small>(<a href="https://academic.oup.com/nutritionreviews/article/83/3/e866/7713894">Nutrition Reviews 2025</a>)</small> <span class="ev m">Modéré</span></li></ul><p class="mini">Une douleur qui t'empêche de vivre normalement, ou des règles très abondantes (protection changée toutes les 1 à 2 h) : consulte. Ça peut cacher une endométriose ou mener à un manque de fer. <small>(<a href="https://www.nhs.uk/symptoms/period-pain/">NHS, douleurs de règles</a> · <a href="https://www.nhs.uk/conditions/heavy-periods/">NHS, règles abondantes</a>)</small></p></div>`:mens==='n'?`<div class="card"><h3>Tes règles et ton assiette</h3><p>Tes jours de règles sont marqués <span class="dt g">Règles</span> dans tes menus${nxKnown?'':' (placés aux jours 1 à 5 faute de date : indique dans combien de jours elles arrivent pour les caler)'}. Ces jours-là, tes déjeuners et dîners privilégient les aliments riches en fer.</p><ul><li><b>Fer :</b> 16 mg par jour pour une femme réglée, contre 11 mg pour un homme. Viande rouge, lentilles, sardines, tofu. Avec les sources végétales, ajoute de la vitamine C (kiwi, orange, poivron) : elle aide à absorber le fer. <small>(<a href="https://www.efsa.europa.eu/en/efsajournal/pub/4254">EFSA 2015, fer</a>)</small> <span class="ev s">Solide</span></li><li><b>Appétit :</b> dans la 2<sup>e</sup> moitié du cycle, on mange en moyenne 168 kcal de plus par jour. C'est normal : garde des repas réguliers et tes collations prévues. <small>(<a href="https://academic.oup.com/nutritionreviews/article/83/3/e866/7713894">Nutrition Reviews 2025</a>)</small> <span class="ev m">Modéré</span></li></ul><p class="mini">Règles très abondantes (protection changée toutes les 1 à 2 h) ou grosse fatigue : parle-en à ton médecin, un manque de fer est possible. <small>(<a href="https://www.nhs.uk/conditions/heavy-periods/">NHS, règles abondantes</a>)</small></p></div>`:mens==='a'?(amr==='c'?`<div class="card"><h3>Pas de règles avec ta contraception</h3><p>Avec une pilule prise en continu, un stérilet hormonal ou un implant, ne pas avoir de règles est fréquent : ton plan reste le même. Au moindre doute, demande à ton médecin.</p><p class="src">Source : <a href="https://www.nhs.uk/conditions/stopped-or-missed-periods/">NHS, règles absentes</a></p></div>`:amr==='m'?`<div class="card"><h3>Ménopause</h3><p>Ton plan reste le même. Garde la muscu et tes protéines réparties sur la journée : c'est ce qui protège tes muscles et tes os. Tout est détaillé dans la partie « Ménopause » de ton guide des hormones, en bas de page.</p></div>`:amr==='g'?`<div class="card danger"><h3>Grossesse ou allaitement : ce plan n'est pas fait pour ça</h3><p>Tes besoins changent, et ce n'est pas le moment de chercher à perdre du poids${goalOv?' (ton objectif est passé en maintien)':''}. Fais valider ton alimentation et tes séances par ta sage-femme ou ton médecin.</p></div>`:`<div class="card danger"><h3>Pas de règles sans raison connue : vois un médecin</h3><p>Consulte, surtout après 3 cycles manqués d'affilée. Chez les sportives, une cause fréquente est le manque d'énergie : trop de sport pour ce que tu manges (REDs). En attendant, ce guide ne te met pas en déficit${goalOv?' : ton objectif « perdre du gras » est passé en maintien':''}. Mange à ta faim, avec tes 3 repas et tes collations.</p><p class="src">Sources : <a href="https://www.nhs.uk/conditions/stopped-or-missed-periods/">NHS, règles absentes</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37752011/">CIO 2023, REDs</a> <span class="ev s">Solide</span></p></div>`):'';
+ const nxKnown=num('nxt',0,60)!=null||hasLog;
+ const cycCard=mens==='d'?`<div class="card"><h3>Tes règles douloureuses et ton assiette</h3><p>Tes jours de règles sont marqués <span class="dt g">Règles</span> dans tes menus${nxKnown?'':' (placés aux jours 1 à 5 faute de date : appuie sur « Mes règles ont commencé » dans Aujourd\'hui pour les caler)'}. Ces jours-là, tes déjeuners et dîners privilégient les aliments riches en fer et le poisson gras, et une tisane au gingembre s'ajoute les 3 premiers jours.</p><ul><li><b>Fer :</b> 16 mg par jour pour une femme réglée, contre 11 mg pour un homme. Viande rouge, lentilles, sardines, tofu. Avec les sources végétales, ajoute de la vitamine C (kiwi, orange, poivron) : elle aide à absorber le fer. <small>(<a href="https://www.efsa.europa.eu/en/efsajournal/pub/4254">EFSA 2015, fer</a>)</small> <span class="ev s">Solide</span></li><li><b>Oméga-3 :</b> dans 8 essais, 300 à 1 800 mg par jour pendant 2 à 3 mois ont nettement réduit la douleur et la prise d'antidouleurs. Le plus simple : du poisson gras 2 fois par semaine. Sinon, c'est un des 5 compléments de ce guide. <small>(<a href="https://pubmed.ncbi.nlm.nih.gov/37545015/">méta-analyse oméga-3 et douleur des règles, Nutrition &amp; Dietetics 2024</a>)</small> <span class="ev m">Modéré</span></li><li><b>Gingembre :</b> 750 à 2 000 mg de poudre par jour, les 3 premiers jours des règles, ont soulagé plus qu'un placebo dans 6 petits essais. <small>(<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4871956">Chen 2016, gingembre</a>)</small> <span class="ev f">Faible</span></li><li><b>Appétit :</b> dans la 2<sup>e</sup> moitié du cycle, on mange en moyenne 168 kcal de plus par jour. C'est normal : garde des repas réguliers et tes collations prévues. <small>(<a href="https://academic.oup.com/nutritionreviews/article/83/3/e866/7713894">Nutrition Reviews 2025</a>)</small> <span class="ev m">Modéré</span></li></ul><p class="mini">Une douleur qui t'empêche de vivre normalement, ou des règles très abondantes (protection changée toutes les 1 à 2 h) : consulte. Ça peut cacher une endométriose ou mener à un manque de fer. <small>(<a href="https://www.nhs.uk/symptoms/period-pain/">NHS, douleurs de règles</a> · <a href="https://www.nhs.uk/conditions/heavy-periods/">NHS, règles abondantes</a>)</small></p></div>`:mens==='n'?`<div class="card"><h3>Tes règles et ton assiette</h3><p>Tes jours de règles sont marqués <span class="dt g">Règles</span> dans tes menus${nxKnown?'':' (placés aux jours 1 à 5 faute de date : appuie sur « Mes règles ont commencé » dans Aujourd\'hui pour les caler)'}. Ces jours-là, tes déjeuners et dîners privilégient les aliments riches en fer.</p><ul><li><b>Fer :</b> 16 mg par jour pour une femme réglée, contre 11 mg pour un homme. Viande rouge, lentilles, sardines, tofu. Avec les sources végétales, ajoute de la vitamine C (kiwi, orange, poivron) : elle aide à absorber le fer. <small>(<a href="https://www.efsa.europa.eu/en/efsajournal/pub/4254">EFSA 2015, fer</a>)</small> <span class="ev s">Solide</span></li><li><b>Appétit :</b> dans la 2<sup>e</sup> moitié du cycle, on mange en moyenne 168 kcal de plus par jour. C'est normal : garde des repas réguliers et tes collations prévues. <small>(<a href="https://academic.oup.com/nutritionreviews/article/83/3/e866/7713894">Nutrition Reviews 2025</a>)</small> <span class="ev m">Modéré</span></li></ul><p class="mini">Règles très abondantes (protection changée toutes les 1 à 2 h) ou grosse fatigue : parle-en à ton médecin, un manque de fer est possible. <small>(<a href="https://www.nhs.uk/conditions/heavy-periods/">NHS, règles abondantes</a>)</small></p></div>`:mens==='a'?(amr==='c'?`<div class="card"><h3>Pas de règles avec ta contraception</h3><p>Avec une pilule prise en continu, un stérilet hormonal ou un implant, ne pas avoir de règles est fréquent : ton plan reste le même. Au moindre doute, demande à ton médecin.</p><p class="src">Source : <a href="https://www.nhs.uk/conditions/stopped-or-missed-periods/">NHS, règles absentes</a></p></div>`:amr==='m'?`<div class="card"><h3>Ménopause</h3><p>Ton plan reste le même. Garde la muscu et tes protéines réparties sur la journée : c'est ce qui protège tes muscles et tes os. Tout est détaillé dans la partie « Ménopause » de ton guide des hormones, en bas de page.</p></div>`:amr==='g'?`<div class="card danger"><h3>Grossesse ou allaitement : ce plan n'est pas fait pour ça</h3><p>Tes besoins changent, et ce n'est pas le moment de chercher à perdre du poids${goalOv?' (ton objectif est passé en maintien)':''}. Fais valider ton alimentation et tes séances par ta sage-femme ou ton médecin.</p></div>`:`<div class="card danger"><h3>Pas de règles sans raison connue : vois un médecin</h3><p>Consulte, surtout après 3 cycles manqués d'affilée. Chez les sportives, une cause fréquente est le manque d'énergie : trop de sport pour ce que tu manges (REDs). En attendant, ce guide ne te met pas en déficit${goalOv?' : ton objectif « perdre du gras » est passé en maintien':''}. Mange à ta faim, avec tes 3 repas et tes collations.</p><p class="src">Sources : <a href="https://www.nhs.uk/conditions/stopped-or-missed-periods/">NHS, règles absentes</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37752011/">CIO 2023, REDs</a> <span class="ev s">Solide</span></p></div>`):'';
  if(cycCard)notes.unshift(cycCard);
+ /* C3 : alerte santé REDs (règles absentes, perte de poids, gros volume) */
+ {const WL=window.WLOSS||null,hrs=n*dur/60,rf=[],andJ=a=>a.length>1?a.slice(0,-1).join(', ')+' et '+a[a.length-1]:a.join('');
+  if(WL&&WL.pct>=5)rf.push(`tu as perdu ${f1(WL.pct)} % de ton poids en ${WL.days} jours`);
+  if(hrs>=10)rf.push(`tu t'entraînes environ ${f1(hrs)} h par semaine`);
+  if($('goal').value==='p')rf.push('tu cherches à perdre du gras');
+  const absent=(mens==='a'&&amr==='x')||amenLog,heavy=(WL&&WL.pct>=5)||hrs>=10;let A=null;
+  if(absent)A={lv:'danger',t:'Alerte santé : déficit énergétique possible (REDs)',p:`${amenLog?`D'après ton journal, tes règles ne sont pas revenues depuis ${since} jours.`:"Tu n'as pas de règles, sans contraception, grossesse ni ménopause."}${rf.length?' De plus, '+andJ(rf)+'.':''} Chez les sportives, la cause la plus fréquente est un manque d'énergie : trop de sport pour ce que tu manges. Ton plan passe donc en maintien : mange à ta faim, avec tes 3 repas et tes collations. Consulte un médecin, idéalement du sport : sans règles, les os s'abîment et les fractures de fatigue sont plus fréquentes.`};
+  else if(cyc&&hasLog&&(PL.irregular||lateD>7)&&heavy)A={lv:'warn',t:'À surveiller : tes cycles',p:`${lateD>7?`Tes règles ont ${lateD} jours de retard`:'Tes derniers cycles sont irréguliers'}, et ${andJ(rf)}. Ça peut venir d'un manque d'énergie. Mange à ta faim les jours de séance, et parles-en à un médecin si ça continue, ou tout de suite si tes règles s'arrêtent 3 mois.`};
+  window.HEALTH_ALERT=A;
+  if(A){const card=`<div class="card ${A.lv==='danger'?'danger':'wb'}"><h3>${A.t}</h3><p>${A.p}</p><p class="src">Sources : <a href="https://pubmed.ncbi.nlm.nih.gov/37752011/">CIO 2023, consensus sur les REDs</a> <span class="ev s">Solide</span> · <a href="https://www.nhs.uk/conditions/stopped-or-missed-periods/">NHS, règles absentes</a></p></div>`;
+   if(mens==='a'&&amr==='x')notes[0]=card;else notes.unshift(card)}}
  $('dnotes').innerHTML=notes.join('');
 
  /* Le reste du guide */
@@ -3700,6 +3890,7 @@ const perTag=dd=>{const q=pdOf(dd.d);if(!(q>=0&&q<5))return '';return `<span cla
  if(home){const[a,b]=bwPU();rows4.push([a,b,'+1 rep par série','+1 rep par série','variante plus dure si tout est facile'])}
  if(used.has('pull')){const[a,b]=bwPL();rows4.push([a,b,'+1 rep sur la 1re série','+1 rep par série','+1 rep par série'])}
  $('p4w').innerHTML=`<h3>Tes 4 semaines</h3><p class="mini">Le même mois que tes menus. Tu n'augmentes que si tu as réussi toutes tes reps proprement la semaine d'avant.</p><div class="tw" style="margin-top:6px"><table class="stack"><thead><tr><th>Exercice</th><th>Semaine 1</th><th>Semaine 2</th><th>Semaine 3</th><th>Semaine 4</th></tr></thead><tbody>${rows4.map(r=>'<tr>'+r.map((c,i)=>i?'<td>'+c+'</td>':'<td><b>'+c+'</b></td>').join('')+'</tr>').join('')}</tbody></table></div><ul style="margin-top:10px">${goal==='p'?'<li><b>Sèche :</b> garde des charges lourdes, c\'est le signal qui protège ton muscle quand tu manges moins.</li>':goal==='g'?'<li><b>Prise de muscle :</b> en semaines 3 et 4, ajoute 1 série aux exercices complémentaires.</li>':''}${mg==='exp'?'<li><b>Explosif :</b> sur les sauts et les lancers, n\'ajoute pas de reps : cherche plus de hauteur, de distance ou de vitesse. Arrête la série dès que ça ralentit.</li>':mg==='f'?'<li><b>Force :</b> dès que toutes tes reps passent proprement, +2,5 kg. Une semaine plus légère (−10 %) toutes les 4 à 6 semaines t\'aide à récupérer.</li>':mg==='end'?'<li><b>Endurance :</b> +2 reps par semaine jusqu\'au haut de la fourchette, puis un peu plus lourd. Garde des repos courts (45 s à 1 min).</li>':''}<li><b>Semaine 5 :</b> refais un test (charge × reps) et entre-le en haut : tout se recalcule.</li></ul><p class="src">Sources : <a href="https://sfu.ca/~ryand/kin343/ACSMresistance.pdf">ACSM 2009 (augmenter de 2 à 10 % quand tu dépasses tes reps)</a> <span class="ev s">Solide</span>${goal==='p'?' · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492">Helms 2014 (garder la muscu lourde en sèche)</a>':''}${goal==='g'?' · Schoenfeld 2017 via <a href="https://core.ac.uk/download/200371264.pdf">Heaselgrave</a> (plus de séries, un peu plus de muscle)':''} · progression semaine par semaine : pratique courante <span class="ev f">Faible</span></p>`;
+ if(window.renderJour)try{window.renderJour()}catch(e){console.error(e)}
 };
 $('q').addEventListener('submit',e=>e.preventDefault());
 $('pweek').addEventListener('change',e=>{const t=e.target;if(!t.matches('select.mv'))return;let W={};try{W=JSON.parse($('wplan').value||'{}')||{}}catch(_){}W[t.dataset.id]=+t.value;$('wplan').value=JSON.stringify(W);run()});
@@ -3720,6 +3911,7 @@ function renderBal(){const B=window.BAL,box=document.getElementById('bal');if(!B
  const sumE=B.BD.reduce((a,x)=>a+x.exp,0),sumI=B.BD.reduce((a,x)=>a+x.eat,0);
  const tbl=B.BD.map(x=>`<tr><td><b>${x.nm}</b>${x.pl?' · repas plaisir':''}${x.ses?' · séance':''}</td><td>${fmt(x.exp)} kcal</td><td>${fmt(x.eat)} kcal</td><td><b>${sg(x.bal)}</b> kcal</td></tr>`).join('')+`<tr><td><b>Semaine</b></td><td>${fmt(sumE)} kcal</td><td>${fmt(sumI)} kcal</td><td><b>${sg(sumI-sumE)}</b> kcal</td></tr>`;
  const cTxt=`<p class="mini">Ta dépense, c'est l'estimation des formules (${fmt(B.tdee0)} kcal) moins 10 %. C'est un réglage pratique conseillé par des coachs, pas un résultat d'étude : les formules se trompent souvent d'environ 10 % d'une personne à l'autre, dans un sens ou dans l'autre. Ton suivi de poids corrige ensuite si c'est trop ou pas assez. <span class="ev f">Faible</span>${B.floorHit?` <b>Plancher de sécurité :</b> ton apport ne descend jamais sous ton métabolisme de repos estimé (${fmt(B.ree)} kcal), donc ton déficit est plus petit que prévu.`:''}</p>`;
+ const eTxt=B.goal==='p'&&B.ffm?`<p><b>Ton énergie disponible :</b> c'est ce qui reste pour faire tourner ton corps une fois ton sport payé. On la calcule ainsi : ce que tu manges, moins ce que coûte ton sport, divisé par ta masse maigre. Pour toi : (${fmt(B.kc)} − ${fmt(B.kc-B.EA*B.ffm)}) ÷ ${fmt(B.ffm)} kg ≈ <b>${fmt(B.EA)} kcal par kg de masse maigre</b>. ${B.sx==='h'?"Chez les hommes, le corps commence à économiser (testostérone, os, performance) quelque part sous 25 environ, mais le seuil est moins clair que chez les femmes.":"Sous 30 environ, le corps d'une femme commence à économiser : cycles qui se dérèglent, hormones, os, performance."} Ton plan ne descend jamais sous ${fmt(B.eaMin)}.${B.eaHit?' <b>Ici, ce plancher a joué :</b> ton déficit est plus petit que prévu, et c\'est voulu.':''} ${B.sx==='h'?'<span class="ev f">Faible</span>':'<span class="ev m">Modéré</span>'}</p><p class="mini">Ta masse maigre est estimée avec ta taille et ton poids (formule de Boer), c'est une approximation. Le seuil de 30 n'est pas une frontière nette : c'est un repère, et les signes de ton corps (règles, fatigue, blessures) comptent plus que le chiffre.</p>`:'';
  const kTxt=B.kAdj?` Ton suivi a ajusté ta diète de ${sg(B.kAdj)} kcal par jour : c'est compris dans ces chiffres.`:'';
  const gTxt=B.goal==='p'?`<p><b>Ton objectif, perdre du gras :</b> ta diète te fait manger <b>${fmt(Math.abs(Math.round(B.base)))} kcal de moins</b> que ce que tu dépenses chaque jour, soit ${sg(pct)} %. Sur une semaine, ça fait ${sg(wk)} kcal, environ <b>${f1(-wk/7700)} kg de gras</b> (1 kg de gras ≈ 7 700 kcal). ${B.floorHit?'Le plan visait 0,5 % de ton poids par semaine, mais le plancher de sécurité le ralentit. Pour info, une revue sur les sportifs de force conseille 0,5 à 1 % pour garder son muscle.':'Le plan vise 0,5 % de ton poids par semaine : une revue sur les sportifs de force conseille 0,5 à 1 % pour garder son muscle.'} <span class="ev m">Modéré</span>${kTxt}</p><p class="mini">Les 7 700 kcal par kilo sont une approximation : au fil des mois, la perte ralentit un peu car ton corps s'adapte. C'est ton suivi de poids qui corrige le tir. <span class="ev m">Modéré</span></p>`
   :B.goal==='g'?`<p><b>Ton objectif, prendre du muscle :</b> ta diète te fait manger <b>${fmt(Math.abs(Math.round(B.base)))} kcal de plus</b> que ce que tu dépenses chaque jour, soit ${sg(pct)} %. C'est une prise lente : une revue sur les pratiquants de musculation conseille +5 à +20 % selon ton niveau, pour prendre environ 0,25 à 0,5 % de ton poids par semaine (${f1(B.w*.0025)} à ${f1(B.w*.005)} kg pour toi). On part bas pour limiter le gras, et ton suivi de poids ajoute des calories si la balance ne bouge pas. <span class="ev m">Modéré</span>${kTxt}</p>`
@@ -3735,8 +3927,8 @@ function renderBal(){const B=window.BAL,box=document.getElementById('bal');if(!B
  <div class="bal-leg">${neg?'<span><i class="sw" style="background:#338ced"></i>Déficit : tu manges moins que tu dépenses</span>':''}${pos?'<span><i class="sw" style="background:#e76624"></i>Surplus : tu manges plus que tu dépenses</span>':''}<span><i class="ln0"></i>0 : tu manges ce que tu dépenses</span>${Math.abs(B.base)>=5?`<span><i class="ln"></i>Moyenne de la semaine : ${sg(B.base)} kcal/jour</span>`:''}</div>
  <div id="balch"></div>
  <details class="bal-tab"><summary>Voir les chiffres jour par jour</summary><div class="tw"><table class="stack"><thead><tr><th>Jour</th><th>Tu dépenses</th><th>Tu manges</th><th>Écart</th></tr></thead><tbody>${tbl}</tbody></table></div></details>
- <div class="bal-ex"><p>Chaque barre, c'est ce que tu manges moins ce que tu dépenses ce jour-là. Sous la ligne du 0, tu manges moins que tu ne dépenses : c'est un déficit. Au-dessus, tu manges plus : c'est un surplus. Les jours de séance, tu dépenses plus mais tu manges plus aussi, donc l'écart ne bouge pas.</p>${gTxt}${cTxt}${pTxt}</div>
- <p class="src">Sources : ${B.goal==='g'?'<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6680710">Iraki 2019 (prise de masse)</a>':'<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492">Helms 2014 (rythme de perte)</a>'} · <a href="https://pubmed.ncbi.nlm.nih.gov/17848938/">Hall 2008 (kcal par kilo perdu)</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/15883556/">Frankenfield 2005 (précision des formules)</a> · <a href="https://research.vu.nl/en/publications/the-benefits-of-behaving-badly-on-occasion-successful-regulation-/">Coelho do Vale 2016 (écarts prévus)</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/10336790/">Smith 1999 (régime souple ou rigide)</a> · <a href="https://ciqual.anses.fr/">Ciqual 2025</a></p>`;
+ <div class="bal-ex"><p>Chaque barre, c'est ce que tu manges moins ce que tu dépenses ce jour-là. Sous la ligne du 0, tu manges moins que tu ne dépenses : c'est un déficit. Au-dessus, tu manges plus : c'est un surplus. Les jours de séance, tu dépenses plus mais tu manges plus aussi, donc l'écart ne bouge pas.</p>${gTxt}${eTxt}${cTxt}${pTxt}</div>
+ <p class="src">Sources : ${B.goal==='g'?'<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6680710">Iraki 2019 (prise de masse)</a>':'<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492">Helms 2014 (rythme de perte)</a>'} · <a href="https://pubmed.ncbi.nlm.nih.gov/17848938/">Hall 2008 (kcal par kilo perdu)</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/15883556/">Frankenfield 2005 (précision des formules)</a> · <a href="https://research.vu.nl/en/publications/the-benefits-of-behaving-badly-on-occasion-successful-regulation-/">Coelho do Vale 2016 (écarts prévus)</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/10336790/">Smith 1999 (régime souple ou rigide)</a> · <a href="https://ciqual.anses.fr/">Ciqual 2025</a>${B.goal==='p'?' · <a href="https://pubmed.ncbi.nlm.nih.gov/37752011/">CIO 2023 (REDs, énergie disponible)</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9261741/">Jurov 2022 (hommes)</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/6496691/">Boer 1984 (masse maigre)</a>':''}</p>`;
  drawBal()}
 function drawBal(){const B=window.BAL,el=document.getElementById('balch');if(!B||!el)return;
  const NS='http://www.w3.org/2000/svg',sg=v=>{const r=Math.sign(v)*Math.round(Math.abs(v));return(r<0?'−':r>0?'+':'')+fmt(Math.abs(r))};
@@ -4054,7 +4246,7 @@ const sgw=s=>s.split(' ').map(w=>w.length>3?w.replace(/(s|x)$/,''):w).join(' ');
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 /* ---------- Menu et navigation ---------- */
-const VIEWS=['diete','programme','aliments','hormones','suivi','compte'];
+const VIEWS=['jour','diete','programme','aliments','hormones','suivi','compte'];
 const body=document.body,drawer=$('drawer'),burger=$('burger'),scrim=$('scrim');
 const openMenu=()=>{body.classList.add('menu-open');scrim.hidden=false;drawer.setAttribute('aria-hidden','false');burger.setAttribute('aria-expanded','true');const a=drawer.querySelector('a[aria-current=page]')||drawer.querySelector('a');a&&a.focus()};
 const closeMenu=(back)=>{body.classList.remove('menu-open');scrim.hidden=true;drawer.setAttribute('aria-hidden','true');burger.setAttribute('aria-expanded','false');if(back)burger.focus()};
@@ -4066,13 +4258,13 @@ for(const a of drawer.querySelectorAll('a'))a.addEventListener('click',()=>close
 let cur='';
 const show=v=>{for(const x of VIEWS){const el=$('v-'+x);if(el)el.hidden=x!==v}
  for(const a of drawer.querySelectorAll('a[data-v]'))a.toggleAttribute('aria-current',a.dataset.v===v),a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
- if(v!==cur){cur=v;document.title=({diete:'Diète',programme:'Programme sportif',seance:'Séance du jour',aliments:'Aliments',hormones:'Hormones',suivi:'Suivi sportif',compte:'Compte'}[v])+' · Nutrition et sport';
-  if(v==='aliments')renderFoods();if(v==='suivi')renderSuivi();if(v==='compte')renderCompte();if(v==='programme')renderAdapt()}};
-const route=()=>{if(!$('fsheet').hidden){$('fsheet').hidden=true;body.classList.remove('sheet-open')}const h=decodeURIComponent(location.hash.slice(1));let v='diete',t=null;
+ if(v!==cur){cur=v;document.title=({jour:'Aujourd\'hui',diete:'Diète',programme:'Programme sportif',seance:'Séance du jour',aliments:'Aliments',hormones:'Hormones',suivi:'Suivi sportif',compte:'Compte'}[v])+' · Nutrition et sport';
+  if(v==='jour')renderJour();if(v==='aliments')renderFoods();if(v==='suivi')renderSuivi();if(v==='compte')renderCompte();if(v==='programme')renderAdapt()}};
+const route=()=>{if(!$('fsheet').hidden){$('fsheet').hidden=true;body.classList.remove('sheet-open')}const h=decodeURIComponent(location.hash.slice(1));let v=profOK()?'jour':'diete',t=null;
  let sub=null;if(h.startsWith('/')){const[x,y]=h.slice(1).split('/');if(x==='seance'){v='suivi';sub='seance'}else if(VIEWS.includes(x)){v=x;sub=y||null}}
  if(v==='suivi'&&sub&&TABS.some(t=>t[0]===sub))stab=sub;
  else if(h){const el=document.getElementById(h);if(el){const vv=el.closest('.view');if(vv)v=vv.id.slice(2);t=el}}
- const was=cur;show(v);const jump=was!==v;if(v==='suivi'&&!jump)renderSuivi();
+ const was=cur;show(v);const jump=was!==v;if(v==='suivi'&&!jump)renderSuivi();if(v==='jour'&&!jump)renderJour();
  if(t){const vv=$('v-'+v),first=vv&&vv.querySelector('section,header');requestAnimationFrame(()=>{if(first&&(t===first||(first.contains(t)&&t.getBoundingClientRect().top-first.getBoundingClientRect().top<40)))window.scrollTo({top:0,behavior:'instant'});else t.scrollIntoView({behavior:jump?'instant':'smooth'})})}
  else if(h.startsWith('/')||jump)window.scrollTo({top:0,behavior:'instant'})};
 window.addEventListener('hashchange',route);
@@ -4180,6 +4372,8 @@ const openSheet=(f,from)=>{lastFocus=from;const g=FG.find(x=>x[0]===f.g);const e
  $('fsheet').hidden=false;body.classList.add('sheet-open');$('shx').focus()};
 const closeSheet=()=>{$('fsheet').hidden=true;body.classList.remove('sheet-open');lastFocus&&lastFocus.focus()};
 $('fsheet').addEventListener('click',e=>{if(e.target.id==='fsheet')closeSheet()});
+window.openSheetHTML=(html,from)=>{lastFocus=from||null;$('fsheet-in').innerHTML='<button class="shx" id="shx" aria-label="Fermer">×</button>'+html;$('shx').addEventListener('click',closeSheet);$('fsheet').hidden=false;body.classList.add('sheet-open');$('fsheet-in').scrollTop=0;$('shx').focus()};
+window.closeSheetX=noFocus=>{$('fsheet').hidden=true;body.classList.remove('sheet-open');if(!noFocus&&lastFocus)lastFocus.focus()};
 
 /* ---------- Bibliothèque d'exercices ---------- */
 const EXL=(typeof EX!=='undefined'?EX:[]).map(([n,pat,eq,pr,se,cat],i)=>({i,n,pat,eq,pr,se,cat,_n:norm(n),gr:cat==='cardio'?['cardio']:cat==='mob'?['mob']:[...new Set(pr.map(m=>GOF[m]))]}));
@@ -4189,10 +4383,10 @@ const exFilter=()=>{const w=norm(exq).split(' ').filter(Boolean);return EXL.filt
 
 /* ---------- Suivi sportif ---------- */
 let stab='seance';
-const TABS=[['seance','Séance du jour'],['poids','Poids et ressenti'],['bilan','Bilan du mois'],['sat','Satiété des repas'],['exos','Exercices']];
+const TABS=[['seance','Séance du jour'],['poids','Poids et ressenti'],['regles','Mes règles'],['bilan','Bilan du mois'],['sat','Satiété des repas'],['exos','Exercices']];
 const renderSuivi=()=>{const box=$('suivi-in');if(!box)return;
- $('stabs').innerHTML=TABS.map(([k,l])=>`<button class="chipb" aria-pressed="${k===stab}" data-t="${k}">${l}</button>`).join('');
- if(stab==='seance'){box.innerHTML='<div id="seance-in"></div>';renderSeance()}else if(stab==='poids')renderPoids(box);else if(stab==='bilan')renderBilan(box);else if(stab==='sat')renderSat(box);else renderExos(box,false)};
+ $('stabs').innerHTML=TABS.filter(([k])=>k!=='regles'||k===stab||window.CYCLE_INFO||all('regles').length).map(([k,l])=>`<button class="chipb" aria-pressed="${k===stab}" data-t="${k}">${l}</button>`).join('');
+ if(stab==='seance'){box.innerHTML='<div id="seance-in"></div>';renderSeance()}else if(stab==='poids')renderPoids(box);else if(stab==='regles')renderRegles(box);else if(stab==='bilan')renderBilan(box);else if(stab==='sat')renderSat(box);else renderExos(box,false)};
 $('stabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stab=b.dataset.t;renderSuivi()});
 const syncNote=()=>ST.mode==='cloud'?'<p class="mini">Tes données sont sauvegardées sur ton compte : tu les retrouves sur tous tes appareils.</p>':(SA?'<p class="mini">Tes données restent dans ce navigateur, sur cet appareil : rien n\'est envoyé sur internet.</p>':'<p class="mini">Tes données sont gardées sur cet appareil. Connecte-toi à ton compte Claude pour les retrouver partout (onglet Compte).</p>');
 const RS=[['flotte','Je flotte dans mes vêtements'],['perte','Je me sens en perte de poids'],['stagne',"J'ai l'impression de stagner"],['lourd','Sensation de lourdeur'],['muscle','Je me vois prendre du muscle'],['forme','Plein d\'énergie'],['fatigue',"Fatigue, peu d'énergie"],['gonfle',"Ventre gonflé, rétention d'eau"],['faim','Souvent faim']];
@@ -4218,8 +4412,25 @@ const sessRM=()=>{const out={};const lim=new Date(Date.now()-56*864e5).toISOStri
   for(const s of ses.slice(-2))for(const e of s.ex)if(RMSLOT[e.s]===k)for(const x of e.sets)if(okS(x)){const m=+x.kg*(1+(+x.r)/30);if(!best||m>best.m)best={w:+x.kg,r:+x.r,m:Math.round(m*10)/10,d:s.d}}
   if(best)out[k]=best}
  return out};
-let lastRM='';
-const syncHooks=()=>{const R=sessRM(),j=JSON.stringify(R);const ch=j!==lastRM&&!(lastRM===''&&j==='{}');lastRM=j;window.SESS_RM=R;const ran=applyDiet();if(ch&&!ran&&window.APP&&APP.run){try{APP.run()}catch(e){}}};
+let lastRM='',lastPL='',lastWL='';
+/* P1 : journal des règles. Durée moyenne sur les 6 derniers cycles ; régularité selon les repères FIGO 2018 (24 à 38 jours, écart de 7 à 9 jours au plus selon l'âge) */
+const periodLog=()=>{const D=[...new Set(all('regles').map(x=>x.d))].sort();if(!D.length)return null;
+ const cy=[];for(let i=1;i<D.length;i++){const g=Math.round((dms(D[i])-dms(D[i-1]))/DAY);if(g>=15&&g<=60)cy.push(g)}
+ const c6=cy.slice(-6),cl=c6.length?c6.reduce((a,b)=>a+b,0)/c6.length:null;
+ let age=null;try{age=+JSON.parse(localStorage.getItem('nutri2')||'{}').age||null}catch(e){}
+ const thr=age&&age>=26&&age<=41?7:9,rng=c6.length>=2?Math.max(...c6)-Math.min(...c6):0,why=[];
+ if(c6.length>=2&&rng>thr)why.push(`tes cycles varient de ${rng} jours entre le plus court et le plus long (repère : ${thr} jours au plus)`);
+ if(c6.length>=2&&(cl<24||cl>38))why.push(`ta durée moyenne (${Math.round(cl)} jours) sort de la plage habituelle de 24 à 38 jours`);
+ return{starts:D,last:D[D.length-1],cy:c6,cl,n:c6.length,irregular:why.length>0,why,thr,rng}};
+/* C3 : perte de poids sur 90 jours (moyennes sur 7 jours, pour lisser l'eau) */
+const wloss=()=>{const W=all('weight').filter(x=>dms(x.d)>=sinceD(90));if(W.length<2)return null;
+ const av=W.map(p=>{const t=dms(p.d),win=W.filter(q=>{const u=dms(q.d);return u<=t&&u>t-7*DAY});return{t,v:win.reduce((a,b)=>a+b.kg,0)/win.length}});
+ let mx=av[0];for(const a of av)if(a.v>mx.v)mx=a;const la=av[av.length-1],pct=(mx.v-la.v)/mx.v*100;
+ return pct>0.05?{pct:Math.round(pct*10)/10,days:Math.round((la.t-mx.t)/DAY)}:null};
+const syncHooks=()=>{const R=sessRM(),j=JSON.stringify(R);const ch=j!==lastRM&&!(lastRM===''&&j==='{}');lastRM=j;window.SESS_RM=R;
+ const pl=periodLog(),wl=wloss(),pj=JSON.stringify(pl),wj=JSON.stringify(wl);const ch2=(pj!==lastPL&&!(lastPL===''&&pj==='null'))||(wj!==lastWL&&!(lastWL===''&&wj==='null'));lastPL=pj;lastWL=wj;window.PERIOD_LOG=pl;window.WLOSS=wl;
+ const ran=applyDiet();if((ch||ch2)&&!ran&&window.APP&&APP.run){try{APP.run()}catch(e){}}};
+const addReg=d=>{if(!/^\d{4}-\d\d-\d\d$/.test(d||'')||d>today())return false;for(const x of all('regles'))if(Math.abs(dms(x.d)-dms(d))<=10*DAY)delItem('regles',x.id);addItem('regles',{id:uid(),d});syncHooks();return true};
 /* Revue de la diète après chaque pesée : poids + ressentis des 14 derniers jours */
 const dietReview=()=>{const W=all('weight');const st=dietState();const goal=window.PLAN&&PLAN.goal||'m';
  const rec=W.filter(x=>dms(x.d)>=sinceD(14));
@@ -4270,9 +4481,9 @@ const renderPoids=box=>{const W=all('weight');const pts=W.map(x=>({d:x.d,v:x.kg}
  ${W.length?`<h3 style="margin-top:22px">Historique</h3><div class="tw"><table class="stack"><thead><tr><th>Date</th><th>Poids</th><th>Ressenti</th><th></th></tr></thead><tbody>${W.slice().reverse().map(x=>`<tr><td>${dFR(x.d)}</td><td class="num">${f1(x.kg)} kg</td><td>${(x.rs||[]).map(k=>`<span class="rsc">${esc(RSN[k]||k)}</span>`).join('')}${x.por&&x.por!=='='?`<span class="rsc">Repas : ${x.por==='-'?'pas assez':'trop'}</span>`:''}${x.bal?'<span class="rsc">Ballonné</span>':''}${x.note?`<small style="display:block">${esc(x.note)}</small>`:''}${!(x.rs&&x.rs.length)&&!x.note&&!x.bal&&(!x.por||x.por==='=')?'—':''}</td><td><button class="del" data-k="weight" data-id="${esc(x.id)}" aria-label="Supprimer la pesée du ${dFR(x.d)}">Supprimer</button></td></tr>`).join('')}</tbody></table></div>`:''}`;
  $('fw').addEventListener('submit',e=>{e.preventDefault();const kg=+$('wk').value;if(!(kg>=30&&kg<=250))return;
   addItem('weight',{id:uid(),d:$('wd').value||today(),kg,rs:[...box.querySelectorAll('input[name=rs]:checked')].map(c=>c.value),por:(box.querySelector('input[name=por]:checked')||{}).value||'=',bal:$('wbal').checked,note:$('wnote').value.trim().slice(0,160)});
-  const ch=dietReview();renderPoids(box);const m=$('wmsg');if(m){m.hidden=false;m.textContent=ch?'Pesée enregistrée. Ta diète vient d\'être ajustée : regarde le détail plus bas.':'Pesée enregistrée. Ta diète reste la même pour l\'instant.'}});
+  const ch=dietReview();syncHooks();renderPoids(box);const m=$('wmsg');if(m){m.hidden=false;m.textContent=ch?'Pesée enregistrée. Ta diète vient d\'être ajustée : regarde le détail plus bas.':'Pesée enregistrée. Ta diète reste la même pour l\'instant.'}});
  const r=$('dreset');if(r)r.addEventListener('click',()=>{if(!r.dataset.ok){r.dataset.ok='1';r.textContent='Sûr ? Clique encore';return}const st=dietState();addItem('dietadj',{id:uid(),d:today(),kcal:0,bloat:false,dK:null,dB:null,delta:-(st.kcal||0),why:'retour au calcul de départ, à ta demande'});applyDiet();renderPoids(box)});
- bindDel(box,()=>renderPoids(box))};
+ bindDel(box,()=>{syncHooks();renderPoids(box)})};
 const bindDel=(box,re)=>box.querySelectorAll('.del').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.ok){delItem(b.dataset.k,b.dataset.id);re()}else{b.dataset.ok='1';b.textContent='Confirmer ?'}}));
 const renderExos=(box,pick)=>{
  box.innerHTML=`<div class="exbar"><input type="search" id="exq" placeholder="Rechercher un exercice : squat, curl, tractions…" aria-label="Rechercher un exercice" value="${esc(exq)}"></div><div class="chips" id="exg"><button class="chipb" aria-pressed="${!exg}" data-g="">Tous</button>${GRP.map(([k,l])=>`<button class="chipb" aria-pressed="${exg===k}" data-g="${k}">${l}</button>`).join('')}</div><p class="mini" id="exn"></p><div class="exgrid" id="exl"></div>`;
@@ -4383,7 +4594,7 @@ const renderSeance=()=>{const box=$('seance-in');if(!box)return;const P=window.P
  const CD=P.cond||[],todayC=new Set(ca.filter(x=>x.c>=0).map(x=>x.c)),cOrd=CD.map((_,i)=>i).sort((a,b)=>{const r=i=>todayC.has(i)?0:CD[i].opt?2:1;return r(a)-r(b)});
  const order=Object.keys(P.sess).sort((a,b)=>(todayK.has(b)?1:0)-(todayK.has(a)?1:0));
  box.innerHTML=`<p class="lead">${st.length||ca.length?`Aujourd'hui, ${DN[wd]}, ton programme prévoit : <b>${esc([...st.map(x=>P.sess[x.k]?.n||x.t),...ca.map(x=>x.t)].join(' + '))}</b>.`:`Aujourd'hui, ${DN[wd]}, c'est repos dans ton programme : marche, étirements. Tu peux quand même choisir une séance.`}</p>
- ${seances().length?`<p class="mini">Semaine ${N} depuis ta première séance notée${N>4?` · ${(N-1)%4===0?'début d\'un nouveau cycle de 4 semaines : '+(Object.keys(window.SESS_RM||{}).length?'tes charges de référence sont déjà recalculées avec tes séances':'refais un test de charge (questionnaire, partie 4) si tu peux'):'cycle '+(Math.floor((N-1)/4)+1)}`:''}.</p>`:''}
+ ${seances().length?`<p class="mini">Semaine ${N} depuis ta première séance notée${N>4?` · ${(N-1)%4===0?'début d\'un nouveau cycle de 4 semaines : '+(Object.keys(window.SESS_RM||{}).length?'tes charges de référence sont déjà recalculées avec tes séances':'note bien tes séances : tes charges se recalculent avec'):'cycle '+(Math.floor((N-1)/4)+1)}`:''}.</p>`:''}
  ${formeHTML()}
  ${adaptHTML(false)}
  <h3 style="margin-top:14px">Choisis ta séance</h3>
@@ -4563,7 +4774,80 @@ const renderBilan=box=>{const months=[...new Set([...seances().map(x=>x.d.slice(
  <p class="src">Charge max : la plus lourde de tes séries validées. Les séances notées dans l'onglet Séance du jour alimentent ce bilan.</p>`;
  $('bm').addEventListener('change',e=>{bMonth=e.target.value;renderBilan(box)})};
 /* ---------- Compte ---------- */
+/* ---------- P1 : Mes règles ---------- */
+const renderRegles=box=>{const R=all('regles'),PG=window.PERIOD_LOG,CI=window.CYCLE_INFO,td=today();
+ if(!CI&&!R.length){box.innerHTML=`<div class="card"><h3>Journal des règles</h3><p>Ce journal sert quand tu as un cycle menstruel. Dans le questionnaire (partie 1), choisis « Femme » puis indique que tu as tes règles : tu pourras noter ici le premier jour de chacune, et ton cycle, tes menus et ton calendrier se caleront dessus.</p><div class="sdo"><a class="chipb" href="#top">Modifier mes réponses</a></div></div>`;return}
+ const st=[];
+ if(CI&&CI.log)st.push(CI.phase==='late'?`<li><b>Retard :</b> ${CI.late} jour${CI.late>1?'s':''} (dernières règles le ${dFR(CI.last)}).</li>`:`<li><b>Cycle en cours :</b> jour ${CI.day}, depuis le ${dFR(CI.last)}.</li>`);
+ st.push(PG&&PG.cl?`<li><b>Durée moyenne :</b> ${f1(PG.cl)} jours, sur ${PG.n} cycle${PG.n>1?'s':''}${PG.n<6?' (elle se précise à chaque nouvelle date)':' (les 6 derniers)'}.</li>`:`<li><b>Durée moyenne :</b> note au moins 2 débuts de règles pour la calculer. En attendant, on prend ${CI?CI.cl:28} jours.</li>`);
+ if(PG&&PG.n>=2)st.push(PG.irregular?`<li><b>Cycles irréguliers :</b> ${esc(PG.why.join(' ; '))}.</li>`:`<li><b>Cycles réguliers :</b> de ${Math.min(...PG.cy)} à ${Math.max(...PG.cy)} jours.</li>`);
+ if(CI&&CI.next&&CI.phase!=='late'){const nd=Math.round((dms(CI.next)-dms(td))/DAY);st.push(`<li><b>Prochaines règles :</b> vers le ${dFR(CI.next)}${nd>0?' (dans '+nd+' jour'+(nd>1?'s':'')+')':''}.</li>`)}
+ const L=[...new Set(R.map(x=>x.d))].sort(),cyOf=d=>{const i=L.indexOf(d);return i>=0&&i<L.length-1?Math.round((dms(L[i+1])-dms(d))/DAY):null};
+ box.innerHTML=`<div class="two"><div class="card"><h3>Noter le début de tes règles</h3><form id="fr" class="sform"><label>Premier jour des règles<input type="date" id="rd" value="${td}" max="${td}" required></label><button class="go" type="submit">Enregistrer</button><p id="rmsg" class="okline" hidden></p></form>
+ <p class="mini">Note seulement le 1<sup>er</sup> jour de chaque règles. Une date à moins de 10 jours d'une autre la remplace : c'est une correction.</p>${syncNote()}</div>
+ <div class="card"><h3>Ton cycle</h3><ul>${st.join('')}</ul>
+ ${PG&&PG.irregular?'<p class="al j">Des cycles irréguliers ne sont pas forcément graves (stress, voyage, entraînement). Si ça dure, et surtout si tu t\'entraînes beaucoup ou si tu perds du poids, parles-en à un médecin ou une sage-femme : ça peut venir d\'un manque d\'énergie.</p>':''}
+ ${CI&&CI.phase==='late'&&CI.late>7?'<p class="al j">Plus d\'une semaine de retard. S\'il est possible que tu sois enceinte, fais un test. Si tes règles ne reviennent pas, parles-en à un médecin.</p>':''}
+ <p class="mini">Ton cycle recale tes jours de règles dans tes menus (fer, poisson gras, gingembre) et dans ton rappel de calendrier. Ce calcul au calendrier n'est pas une méthode de contraception.</p>
+ <p class="src">Repères : <a href="https://pubmed.ncbi.nlm.nih.gov/30198563/">FIGO 2018, Munro et coll.</a> (cycle de 24 à 38 jours, écart de 7 à 9 jours au plus selon l'âge) <span class="ev s">Solide</span></p></div></div>
+ ${L.length?`<h3 style="margin-top:22px">Historique</h3><div class="tw"><table class="stack"><thead><tr><th>Début des règles</th><th>Durée du cycle</th><th></th></tr></thead><tbody>${L.slice().reverse().map(d=>{const x=R.find(y=>y.d===d),c=cyOf(d);return`<tr><td>${dFR(d)}</td><td class="num">${c==null?'en cours':c+' jours'+(c<15||c>60?' (non compté)':'')}</td><td><button type="button" class="del" data-k="regles" data-id="${x.id}">Supprimer</button></td></tr>`}).join('')}</tbody></table></div>`:''}`;
+ $('fr').addEventListener('submit',e=>{e.preventDefault();const d=$('rd').value;if(!addReg(d))return;renderRegles(box);const m=$('rmsg');if(m){m.hidden=false;m.textContent='C\'est noté : ton cycle, tes menus et ton calendrier sont recalés.'}});
+ bindDel(box,()=>{syncHooks();renderRegles(box)})};
+
+/* ---------- P17 : Aujourd'hui ---------- */
+const profOK=()=>{try{const o=JSON.parse(localStorage.getItem('nutri2')||'{}');return !!(o.wt&&o.ht)}catch(e){return false}};
+const DNL=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
+const PHASE={regles:['règles',"Si tu as mal, une séance plus douce suffit. Tes menus de ces jours-là misent sur le fer et le poisson gras."],
+ foll:['phase folliculaire',"Rien à changer dans ton plan. Beaucoup se sentent en forme à ce moment, mais les études ne trouvent qu'un effet minime de la phase sur la performance : suis tes sensations."],
+ ovu:["autour de l'ovulation","Rien à changer dans ton plan : entraîne-toi comme prévu."],
+ lut:['phase lutéale',"En fin de cycle, la faim, la température et la sensation d'effort peuvent monter un peu. Ton plan reste le même : bois bien et garde tes collations."]};
+let jMsg='';
+const renderJour=()=>{const box=$('jour-in');if(!box||cur!=='jour')return;
+ const now=new Date(),wd=(now.getDay()+6)%7,td=today(),dl=now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+ $('j-h').textContent=dl.charAt(0).toUpperCase()+dl.slice(1);
+ if(!profOK()){box.innerHTML=`<div class="card jcta"><h3>Commence par le questionnaire</h3><p>Réponds aux questions, ça prend 5 minutes : ta séance, tes menus, ton eau et ton cycle du jour s'afficheront ici chaque matin.</p><div class="jact"><a class="go" href="#top">Remplir le questionnaire</a></div></div>`;return}
+ const A=window.HEALTH_ALERT,CI=window.CYCLE_INFO,P=window.PROG,MD=window.MENU_DAY&&window.SWAP?window.MENU_DAY(window.SWAP.tIdx):null;
+ const al=A?`<div class="card ${A.lv==='danger'?'danger':'wb'} jal" role="alert"><h3>${esc(A.t)}</h3><p>${A.p}</p><p class="mini"><a href="#dnotes">Voir le détail et les sources dans ta diète</a></p></div>`:'';
+ /* séance */
+ let ses='';const hasS=P&&(P.week[wd]||[]).length>0;
+ if(P){const items=P.week[wd]||[],stS=items.filter(x=>x.s&&x.k),ca=items.filter(x=>!x.s),done=seances().filter(x=>x.d===td),dr=getDraft(),live=dr&&dr.date===td;
+  const names=[...stS.map(x=>(P.sess[x.k]&&P.sess[x.k].n)||x.t),...ca.map(x=>x.t)];
+  let nxt='';if(!names.length)for(let k=1;k<=7;k++){const w2=(wd+k)%7,it=P.week[w2]||[];if(it.length){nxt=`Prochaine séance ${k===1?'demain':DNL[w2]} : ${it.map(x=>x.s&&x.k&&P.sess[x.k]?P.sess[x.k].n:x.t).join(' + ')}.`;break}}
+  ses=`<div class="card jt"><p class="jk">Ta séance</p><h3>${names.length?esc(names.join(' + ')):'Repos'}</h3>
+  ${done.length?`<p class="okline">Séance notée aujourd'hui. Bravo.</p>`:names.length?`<p class="mini">${live?'Ta séance est en cours : reprends où tu en étais.':'Échauffement, séries et charges sont prêts.'}</p>`:`<p class="mini">Marche, étirements, récupération.${nxt?' '+esc(nxt):''}</p>`}
+  <div class="jact">${names.length&&!done.length?`<a class="go" href="#/suivi/seance">${live?'Reprendre ma séance':'Commencer ma séance'}</a>`:'<a class="chipb" href="#/suivi/seance">Voir les séances</a>'}<a class="chipb" href="#/programme">Mon programme</a></div></div>`}
+ /* cycle */
+ let cy='';
+ if(CI){const ph=PHASE[CI.phase],nd=CI.next?Math.round((dms(CI.next)-dms(td))/DAY):null,fresh=CI.log&&CI.since!=null&&CI.since<=10;
+  cy=`<div class="card jt jcy"><p class="jk">Ton cycle${CI.log?'':' · estimation'}</p>
+  <h3>${CI.phase==='late'?`Règles en retard de ${CI.late} jour${CI.late>1?'s':''}`:`Jour ${CI.day} · ${ph?ph[0]:''}`}</h3>
+  ${CI.phase==='late'?`<p class="mini">${CI.late>7?'Plus d\'une semaine de retard, ça arrive (stress, voyage, entraînement, manque d\'énergie). S\'il est possible que tu sois enceinte, fais un test. Si elles ne reviennent pas, parles-en à un médecin.':'Un petit retard est fréquent. Appuie sur le bouton dès qu\'elles arrivent : tout se recale.'}</p>`:`<p>${esc(ph?ph[1]:'')}</p>${nd!=null?`<p class="mini">Prochaines règles vers le ${dFR(CI.next)}${nd>0?' (dans '+nd+' jour'+(nd>1?'s':'')+')':''}, d'après ${CI.log?'ton journal':'ton questionnaire'}.</p>`:''}`}
+  <div class="jact">${fresh?`<span class="okline">Règles notées le ${dFR(CI.last)}</span>`:'<button type="button" class="go" id="j-per">Mes règles ont commencé aujourd\'hui</button>'}</div>
+  <details class="jother"><summary>${fresh?'Corriger la date':'Elles ont commencé un autre jour'}</summary><div class="jrow"><label>Premier jour<input type="date" id="j-pd" max="${td}" value="${td}"></label><button type="button" class="chipb" id="j-pd-ok">Enregistrer</button></div></details>
+  ${jMsg?`<p class="okline" role="status">${esc(jMsg)}</p>`:''}
+  <p class="mini"><a href="#/suivi/regles">Mon journal des règles</a> · Estimation au calendrier, pas une méthode de contraception. <span class="ev f">Faible</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7497427/">McNulty 2020</a></p></div>`}
+ jMsg='';
+ /* eau et pesée */
+ const ow=$('ow'),wtxt=ow?ow.textContent.replace(/^Eau\s*:\s*/,'').replace('/jour',' par jour'):'';
+ const eau=`<div class="card jt"><p class="jk">Ton eau</p><h3>${esc(wtxt.replace(/\s*\+ la sueur$/,''))}</h3><p class="mini">Boissons et aliments compris. ${hasS?'Jour de séance : ajoute ce que tu transpires, bois pendant et après selon ta soif.':'Bois selon ta soif, un grand verre à chaque repas.'}</p></div>`;
+ const W=all('weight'),lw=W[W.length-1],dd=lw?Math.round((dms(td)-dms(lw.d))/DAY):null,late=!lw||dd>=4;
+ const pes=`<div class="card jt"><p class="jk">Ta pesée</p>${lw&&dd===0?`<h3>${f1(lw.kg)} kg aujourd'hui</h3><p class="okline">Pesée notée.</p>`:!lw?'<h3>Pas encore de pesée</h3><p class="mini">Le matin, à jeun, 2 à 3 fois par semaine : ta diète s\'ajuste avec ton poids et ton ressenti.</p>':dd>=4?`<h3>Pense à te peser</h3><p class="mini">Dernière pesée il y a ${dd} jours (${f1(lw.kg)} kg). Le matin, à jeun, avant de manger.</p>`:`<h3>${f1(lw.kg)} kg</h3><p class="mini">Dernière pesée ${dd===1?'hier':'il y a '+dd+' jours'}. Repère : 2 à 3 matins par semaine.</p>`}
+  <div class="jact"><a class="${late?'go':'chipb'}" href="#/suivi/poids">${lw&&dd===0?'Voir ma courbe':'Noter mon poids'}</a></div></div>`;
+ /* menus */
+ const mn=MD?`<div class="card jmenu"><div class="jmh"><div><p class="jk">Tes menus du jour</p><h3>≈ ${fmt(MD.kc)} kcal</h3><p class="mini"><span style="color:var(--p)">P ${fmt(MD.p)} g</span> · <span style="color:var(--g)">G ${fmt(MD.c)} g</span> · <span style="color:var(--l)">L ${fmt(MD.f)} g</span>${MD.plK?` · dont ${fmt(MD.plK)} kcal de repas plaisir`:''}</p></div><div class="jtags">${MD.tags}</div></div>
+  ${MD.html}<p class="mini">Un plat ne te dit rien ? « Remplacer » te propose 3 plats équivalents en calories et en protéines.</p><div class="jact"><a class="chipb" href="#month">Tout le mois</a><a class="chipb" href="#courses-h">Liste de courses</a><a class="chipb" href="#top">Modifier mes réponses</a></div></div>`:'';
+ box.innerHTML=`${al}<div class="jgrid">${ses}${cy}${eau}${pes}</div>${mn}<p class="mini jdis">Ces repères ne remplacent pas l'avis d'un médecin ou d'un diététicien.</p>`;
+ const ok=m=>{jMsg=m;renderJour()};
+ const b=$('j-per');if(b)b.addEventListener('click',()=>{if(addReg(td))ok('C\'est noté : ton cycle, tes menus et ton calendrier sont recalés.')});
+ const b2=$('j-pd-ok');if(b2)b2.addEventListener('click',()=>{if(addReg($('j-pd').value))ok('C\'est noté : ton cycle est recalé sur le '+dFR($('j-pd').value)+'.')})};
+
+window.renderJour=renderJour;
 const CHANGES=[
+ ['14/12/2026',"Nouvel écran « Aujourd'hui » : ta séance, ton cycle, tes menus, ton eau et ta pesée du jour sur une seule page. C'est la page d'accueil."],
+ ['14/12/2026',"Journal des règles (Suivi, « Mes règles ») : un bouton « Mes règles ont commencé aujourd'hui ». Ton cycle, tes menus et ton rappel de calendrier se recalent sur les vraies dates, avec ta durée moyenne et un repère de régularité."],
+ ['14/12/2026',"Alerte santé : si tes règles disparaissent (sans contraception, grossesse ni ménopause), ou se dérèglent avec une perte de poids ou beaucoup d'entraînement, un message te le signale. En perte de gras, ton énergie disponible ne descend plus sous 30 kcal par kg de masse maigre (25 pour les hommes)."],
+ ['14/12/2026',"Remplacer un plat : un bouton sous chaque repas te propose 3 plats équivalents en calories et en protéines, toujours sans tes allergies, tes aliments évités et halal si tu l'as choisi. Tes menus montrent aussi les vraies dates."],
+ ['14/12/2026',"Questionnaire plus aéré de « Ton sport » à « Voir ma diète » : questions regroupées par thème et plus d'espace, surtout sur téléphone."],
  ['14/12/2026',"Questionnaire plus court : plus de tests de départ (pompes, tractions, squat, développé couché, soulevé de terre, gainage, crunchs). Tes charges se calculent toutes seules avec tes séances notées."],
  ['14/12/2026',"Toutes les diètes baissent de 10 % : la dépense estimée est corrigée de −10 % (réglage conseillé par des coachs). Les protéines ne bougent pas, la baisse porte sur les glucides et les lipides, avec un plancher : jamais sous ton métabolisme de repos."],
  ['14/12/2026',"Repas plaisir du week-end : environ 1 000 kcal le samedi soir (ou le dimanche midi), rattrapé du lundi au vendredi. Tu peux le désactiver dans « Ton alimentation »."],
