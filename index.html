@@ -514,6 +514,7 @@ dl.blk dd{margin:0;font-size:15px}
 <label>Taille (cm)<input id="ht" type="number" inputmode="numeric" min="120" max="230" placeholder="ex. 178"></label>
 <label>Poids (kg)<input id="wt" type="number" inputmode="decimal" min="30" max="250" placeholder="ex. 75"></label>
 <label>Objectif<select id="goal"><option value="m">Maintenir mon poids</option><option value="p">Perdre du gras</option><option value="g">Prendre du muscle</option><option value="x">Je ne sais pas</option></select></label>
+<label class="full">Objectif musculaire <span class="hint">Le type de muscle que tu veux construire : ton programme change (charges, répétitions, repos, exercices).</span><select id="mgoal"><option value="x">Je ne sais pas (selon mon sport)</option><option value="eq">Équilibré : un peu de tout</option><option value="exp">Explosif : vitesse, détente</option><option value="f">Force : soulever lourd</option><option value="end">Endurance : tenir longtemps</option></select></label>
 </div>
 </fieldset>
 <fieldset><legend>2 · Ta journée</legend>
@@ -525,6 +526,7 @@ dl.blk dd{margin:0;font-size:15px}
 <fieldset><legend>3 · Ton alimentation</legend>
 <div class="form">
 <div class="lab full">Régime<div class="seg" id="diet"><button type="button" data-v="o" aria-pressed="true">Je mange de tout</button><button type="button" data-v="v" aria-pressed="false">Végétarien</button><button type="button" data-v="vg" aria-pressed="false">Végan</button></div></div>
+<div class="lab full"><div class="chk" id="rel"><label><input type="checkbox" value="halal">Halal : sans porc ni alcool</label></div></div>
 <div class="lab full"><div class="chk" id="noag"><label><input type="checkbox" value="none">Aucune allergie ni intolérance</label></div></div>
 <div class="lab full">Allergies <span class="hint">Les 14 allergènes à déclarer en Europe. Ne coche rien si tu n'en as pas ou si tu ne sais pas.</span>
 <div class="chk" id="alg">
@@ -943,6 +945,7 @@ dl.blk dd{margin:0;font-size:15px}
 <p class="src">Max estimé (la charge que tu pourrais soulever 1 fois) avec la formule d'Epley : charge × (1 + reps ÷ 30). Les formules d'Epley et de Brzycki donnent le même résultat à 10 reps ; l'écart avec ton vrai max peut dépasser 10 %, surtout au-delà de 10 reps. Source : <a href="https://en.wikipedia.org/wiki/One-repetition_maximum">One-repetition maximum, formules d'estimation</a> <span class="ev m">Modéré</span></p>
 </div>
 </div>
+<div class="card" id="pmg" style="margin-top:18px"></div>
 <div class="two">
 <div class="card" id="pmorph"></div>
 <div class="card" id="p4w"></div>
@@ -2465,6 +2468,27 @@ const PAT={
 })();
 const L=(a,b,c='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"${c}/>`;
 const figFrV=p=>{const ms=[(p.s1[0]+p.s2[0])/2,(p.s1[1]+p.s2[1])/2],mp=[(p.p1[0]+p.p2[0])/2,(p.p1[1]+p.p2[1])/2];return{n0:[p.h[0],p.h[1]+6],n1:[ms[0],ms[1]+2],ms,mp}};
+/* v15 : mouvements explosifs et d'endurance */
+(function(){
+ const sh=(o,dx,dy)=>{const r={};for(const k in o)r[k]=[+(o[k][0]+dx).toFixed(1),+(o[k][1]+dy).toFixed(1)];return r};
+ const CR={a:[50,90],t:[57,91],k:[60,74],p:[42,66],s:[54,42],h:[58,33],e:[48,54],w:[42,62]};
+ PAT.boxjump={a:sh(CR,-22,0),b:{a:[74,64],t:[81,65],k:[82,51],p:[66,46],s:[73,25],h:[76,16],e:[81,37],w:[88,31]},hand:0,box:[60,66,94,92]};
+ PAT.broad={a:sh(CR,-24,0),b:{a:[76,90],t:[83,91],k:[85,75],p:[67,68],s:[75,45],h:[79,36],e:[85,56],w:[92,52]},hand:0};
+ PAT.depth={a:{h:[22,-4],s:[22,6],e:[23,19],w:[24,32],p:[22,34],k:[23,53],a:[22,72],t:[29,73]},b:sh(CR,14,0),hand:0,box:[6,74,38,92]};
+ PAT.slam={a:{h:[45.5,11],s:[50,20],e:[53,6.3],w:[54,-6.7],p:[50,48],k:[51,69],a:[50,88],t:[57,91]},b:{a:[50,90],t:[57,91],k:[58,74],p:[40,66],s:[62,52],h:[69,47],e:[66,65],w:[70,78]},hand:'w'};
+ PAT.plyopush={a:{h:[85.2,78.5],s:[75.3,80],e:[61.3,80.7],w:[70.4,90],p:[47.6,84.1],k:[27.8,87.1],a:[8,90],t:[7,91.5]},b:{h:[78,48],s:[69,53],e:[72,65],w:[73,77],p:[43,70],k:[25,81],a:[8,90],t:[7,91.5]},hand:0};
+ PAT.hpull={a:{a:[50,90],t:[57,91],k:[55,72],p:[42,52],s:[56,27],h:[61,19],e:[56,40],w:[56,54]},b:{a:[51,86],t:[58,91],k:[51,68],p:[50,48],s:[50,20],h:[52,10],e:[40,21],w:[55,28]},hand:'w'};
+ PAT.clean={a:PAT.hpull.a,b:{a:[50,90],t:[57,91],k:[59,74],p:[44,62],s:[50,36],h:[53,27],e:[61,42],w:[55,35]},hand:'w'};
+ PAT.ppress={a:{a:[50,90],t:[57,91],k:[57,72],p:[46,55],s:[49,27],h:[53,18],e:[58,34],w:[55,25]},b:{h:[45.5,13],s:[50,22],e:[53,8.3],w:[54,-4.7],p:[50,50],k:[51,70],a:[50,88],t:[57,91]},hand:'w'};
+ PAT.splitjump={a:{h:[48,26],s:[48,36],e:[56,48],w:[62,40],p:[48,62],k:[65,64],a:[65,90],t:[72,91],k2:[40,82],a2:[26,88],t2:[22,91],e2:[40,46],w2:[34,56]},
+  b:{h:[50,26],s:[50,36],e:[42,48],w:[36,40],p:[50,62],k:[34,82],a:[20,88],t:[16,91],k2:[66,64],a2:[66,90],t2:[73,91],e2:[58,46],w2:[64,56]},hand:0};
+ const SKA={h:[67,24],s1:[60,33],s2:[74,33],e1:[55,43],w1:[52,53],e2:[80,42],w2:[84,51],p1:[63,57],p2:[70,57],k1:[60,73],a1:[50,85],k2:[74,73],a2:[72,90]};
+ const mir=o=>{const r={},sw={s1:'s2',s2:'s1',e1:'e2',e2:'e1',w1:'w2',w2:'w1',p1:'p2',p2:'p1',k1:'k2',k2:'k1',a1:'a2',a2:'a1',h:'h'};for(const k in o)r[sw[k]]=[100-o[k][0],o[k][1]];return r};
+ PAT.skater={fr:1,a:SKA,b:mir(SKA),hand:0};
+ PAT.climb.a={h:[71,61],s:[63,66],e:[63,78],w:[63,90],p:[42,74],k:[54,80],a:[44,88],t:[42,90],k2:[30,82],a2:[18,88]};
+ PAT.climb.b=Object.assign({},PAT.climb.b,{t:[16,91]});
+ PAT.wallsit={a:null,b:{h:[24,30],s:[24,40],e:[34,50],w:[44,50],p:[24,64],k:[46,64],a:[46,90],t:[53,91]},hand:0,wall:[18,-6,18,92]};
+})();
 function figBody(p,fr){
  if(fr){let s=`<circle cx="${p.h[0]}" cy="${p.h[1]}" r="6.5"/>`;
   const V=figFrV(p);s+=L(V.n0,V.n1)+L(p.s1,p.s2)+L(V.ms,V.mp)+L(p.p1,p.p2);
@@ -2824,7 +2848,7 @@ const sum=a=>a.reduce((x,y)=>x+y,0);
 const FD={
  poulet:{n:'poulet cuit',p:33.3,c:0,f:2.7,t:['meat'],k:['poulet','volaille','viande','viande blanche'],max:300},
  dinde:{n:'dinde cuite',p:28,c:0,f:2.7,t:['meat'],k:['dinde','volaille','viande','viande blanche'],max:300},
- porc:{n:'filet de porc rôti',p:28,c:0,f:2.7,t:['meat'],k:['porc','viande'],max:300},
+ porc:{n:'filet de porc rôti',p:28,c:0,f:2.7,t:['meat','pork'],k:['porc','viande'],max:300},
  steak:{n:'steak de bœuf grillé',p:28,c:0,f:8,t:['meat'],k:['boeuf','steak','viande','viande rouge'],max:250},
  boeufh:{n:'bœuf haché extra-maigre cuit',p:30.7,c:0,f:10.7,t:['meat'],k:['boeuf','steak hache','viande hachee','viande','viande rouge'],max:250},
  thon:{n:'thon au naturel égoutté',p:25.9,c:0,f:1.2,t:['fish'],k:['thon','poisson'],max:250},
@@ -2985,16 +3009,38 @@ const EX={
  abs:{g:'ABS',h:'ABS'}
 };
 const LV={1:{n:'Débutant',ms:3,mr:10,pct:.65,mrest:'2 min',as:2,ar:12,arest:'1 min',cap:3},2:{n:'Intermédiaire',ms:4,mr:8,pct:.725,mrest:'2 à 3 min',as:3,ar:10,arest:'1 à 2 min',cap:4},3:{n:'Avancé',ms:4,mr:6,pct:.8,mrest:'3 min',as:3,ar:10,arest:'1 à 2 min',cap:6}};
+/* Objectif musculaire : séries, reps, charge (% du max) et repos par niveau. ACSM 2009 : force 1 à 6 reps à 80-100 % et 3 à 5 min de repos ; puissance 0 à 60 % (bas) ou 30 à 60 % (haut), vite, 3 à 5 séries ; endurance 40 à 60 %, plus de 15 reps, moins de 90 s de repos */
+const MGN={eq:'équilibré',exp:'explosif',f:'force',end:'endurance musculaire'};
+const MGP={
+ exp:{1:{ms:4,mr:5,pct:.65,mrest:'2 min',as:3,ar:8,arT:'6 à 8',arest:'1 min 30'},2:{ms:4,mr:4,pct:.75,mrest:'2 à 3 min',as:3,ar:8,arT:'6 à 8',arest:'1 min 30'},3:{ms:5,mr:3,pct:.8,mrest:'3 min',as:3,ar:6,arT:'6 à 8',arest:'2 min'}},
+ f:{1:{ms:4,mr:6,pct:.75,mrest:'2 à 3 min',as:3,ar:8,arT:'8 à 10',arest:'1 min 30'},2:{ms:5,mr:5,pct:.8,mrest:'3 min',as:3,ar:8,arT:'6 à 8',arest:'2 min'},3:{ms:5,mr:3,pct:.85,mrest:'3 à 5 min',as:3,ar:6,arT:'6 à 8',arest:'2 min'}},
+ end:{1:{ms:3,mr:15,pct:.55,mrest:'1 min',as:2,ar:15,arT:'15 à 20',arest:'45 s'},2:{ms:3,mr:15,pct:.55,mrest:'1 min',as:3,ar:15,arT:'15 à 20',arest:'45 s'},3:{ms:3,mr:20,pct:.5,mrest:'1 min',as:3,ar:20,arT:'20 à 25',arest:'45 s'}}
+};
+const MGF={strike:'exp',mma:'exp',grap:'exp',field:'exp',rugby:'exp',court:'exp',run:'end',trail:'end',bike:'end',swim:'end',tri:'end',hike:'end',climb:'f',flex:'eq',gen:'eq'};
 const OL={mus:'Cardio facile ou mobilité, 20 à 40 min',musI:'Cardio facile ou mobilité, 20 à 40 min',mix:'Cardio : course, vélo ou rameur',cir:'Circuit training',run:'Course à pied',bike:'Vélo',swim:'Natation',team:'Ton sport collectif',fight:'Ton sport de combat',x:'Cardio ou ton sport'};
 const OLS={mus:'Cardio',musI:'Cardio',mix:'Cardio',cir:'Circuit',run:'Course',bike:'Vélo',swim:'Natation',team:'Sport co',fight:'Combat',x:'Cardio'};
 const INJ=[['sh',/epaule|coiffe|clavicule/],['kn',/genou|menisque|croise|lca|rotule/],['bk',/dos|lombaire|lombalgie|hernie|sciatique|vertebr|disque|rachis|cervical/],['wr',/poignet/],['el',/coude|epicondyl/],['an',/cheville|entorse|achille/],['hi',/hanche/]];
 
 /* Sports : listes déroulantes et exercices en plus */
 Object.assign(SPEX,{
+ cmj:{g:'Saut vertical sur place, bras qui lancent',h:'Saut vertical sur place, bras qui lancent',p:l=>[`${l<2?3:4} × 5`,'le plus haut possible, réception souple, 2 s entre les sauts','1 min 30'],fig:['jump','pdc',['quad','fes'],['mol']],pw:1},
+ boxj:{g:'Saut sur box (40 à 60 cm)',h:'Saut sur une marche ou un banc bas et stable',p:l=>[`${l<2?3:4} × ${l<3?4:5}`,'explosif, réception silencieuse, redescends en marchant','1 min 30'],fig:['boxjump','pdc',['quad','fes'],['mol']],pw:1},
+ broad:{g:'Saut en longueur sans élan',h:'Saut en longueur sans élan',p:l=>[`${l<2?3:4} × 4`,'le plus loin possible, tiens 2 s la réception','1 min 30'],fig:['broad','pdc',['fes','quad'],['isch','mol']],pw:1},
+ depth:{g:'Drop jump : descends d\'une box de 30 cm et rebondis aussitôt',h:'Drop jump depuis une marche basse',p:l=>['4 × 4','contact au sol le plus court possible, puis saute haut','2 min'],fig:['depth','pdc',['quad','fes','mol'],[]],pw:1},
+ wjump:{g:'Squat sauté avec haltères légers (10 à 20 % de ton poids)',h:'Squat sauté avec un sac à dos léger',p:l=>[`${l<3?3:4} × 5`,'charge légère, saute le plus haut possible','2 min'],fig:['jump','db',['quad','fes'],['mol']],pw:1},
+ splitj:{g:'Fentes sautées alternées',h:'Fentes sautées alternées',p:l=>[`3 × ${l<2?6:8}`,'au total, réception douce, genou dans l\'axe du pied','1 min 30'],fig:['splitjump','pdc',['quad','fes'],['mol']],pw:1},
+ slam:{g:'Slam au médecine-ball (lancer au sol)',h:'Slam avec un sac de sable ou un ballon lesté',p:l=>[`3 × ${l<2?6:8}`,'bras tendus au-dessus de la tête, frappe le sol de toutes tes forces','1 min'],fig:['slam','ball',['abs','dors'],['del','tri']],pw:1},
+ plyopu:{g:'Pompes explosives (les mains décollent)',h:'Pompes explosives (les mains décollent)',p:l=>[`3 × ${l<2?4:6}`,'sur les genoux si besoin, arrête dès que ça ralentit','1 min 30'],fig:['plyopush','pdc',['pec','tri'],['del']],pw:1},
+ hpull:{g:'Tirage haut explosif à la barre (high pull, barre aux cuisses)',h:'Kettlebell swing',p:l=>[`${l<3?3:4} × ${l<2?5:3}`,'40 à 60 % de ton max au soulevé de terre : hanches explosives, coudes hauts','2 min'],fig:['hpull','bar',['trap','fes'],['isch','del']],pw:1},
+ ppress:{g:'Push press à la barre (les jambes lancent la barre)',h:'Push press avec 2 sacs ou bouteilles lestées',p:l=>[`${l<3?3:4} × ${l<2?5:3}`,'petite flexion des genoux puis pousse fort, bras tendus en haut','2 min'],fig:['ppress','bar',['del','tri'],['quad','fes']],pw:1},
+ circ:{g:'Circuit final : burpees, mountain climbers, kettlebell swing, gainage',h:'Circuit final : burpees, mountain climbers, squats, gainage',p:l=>[`${l<2?2:3} × 40 s`,'40 s par exercice, 20 s de pause entre eux, 1 min entre les tours','1 min'],fig:['burpee','pdc',['quad','pec'],['abs','del']],en:1},
+ wallsit:{g:'Chaise contre le mur',h:'Chaise contre le mur',p:l=>[`3 × ${l<2?30:l<3?45:60} s`,'cuisses parallèles au sol, dos collé au mur','45 s'],fig:['wallsit','pdc',['quad'],['fes']]},
  fly:{g:'Écarté couché aux haltères',h:"Écarté au sol avec 2 bouteilles d'eau",p:l=>[`${l<2?2:3} × 10 à 12`,'léger, bras presque tendus','1 min'],fig:['fly','db',['pec'],['del']]},
  trix:{g:'Extension triceps à la poulie',h:'Extension triceps avec un élastique',p:l=>[`${l<2?2:3} × 10 à 12`,'2 reps en réserve','1 min'],fig:['tpush','cable',['tri'],[]]},
  legcurl:{g:'Leg curl (ischios) à la machine',h:'Pont fessier sur une jambe, talon loin',p:l=>[`${l<2?2:3} × 10 à 12`,'2 reps en réserve','1 min'],fig:['legcurl','pdc',['isch'],['mol']]}
 });
+for(const k of ['jumps','pogo','mbthrow','mbpass','bound','swing'])if(SPEX[k])SPEX[k].pw=1;
+if(SPEX.bound)SPEX.bound.fig=['skater','pdc',['fes','quad'],['mol']];
 for(const[k,v]of Object.entries(SPEX))if(window.SLOTFIG)SLOTFIG[k]=v.fig;
 const spOpts=sel=>[...new Set(SPORTS.map(s=>s[2]))].map(g=>`<optgroup label="${g}">`+SPORTS.filter(s=>s[2]===g).map(s=>`<option value="${s[0]}"${s[0]===sel?' selected':''}>${esc(s[1])}</option>`).join('')+'</optgroup>').join('');
 $('type').innerHTML=spOpts('mus');$('t2').innerHTML='<option value="" selected>Aucun</option>'+spOpts('');$('t3').innerHTML='<option value="" selected>Aucun</option>'+spOpts('');
@@ -3004,8 +3050,8 @@ const srcTag=k=>{if(k==='prat'||!SPSRC[k])return'<span class="ev f">Pratique cou
 const S={sex:'h',diet:'o'};
 const segBind=(id,key)=>{const bs=[...document.querySelectorAll('#'+id+' button')];const set=v=>{S[key]=v;for(const b of bs)b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false')};for(const b of bs)b.addEventListener('click',()=>{set(b.dataset.v);run()});return set};
 const setSex=segBind('sex','sex'),setDiet=segBind('diet','diet'),setMens=segBind('mens','mens');
-const IDS=['age','ht','wt','goal','job','steps','avoid','ns','dur','type','mix2','t2','n2','t3','n3','spv','spec','np','spl','wplan','lvl','place','pu','pl','sqw','sqr','bpw','bpr','dlw','dlr','plk','abs','sil','env','legs','mank','msh','hp','hpt','hm','hmt','hb','hbt','nxt','cyl','amr'];
-const checks=()=>[...document.querySelectorAll('#alg input,#intol input,#noag input,#nohl input')];
+const IDS=['age','ht','wt','goal','mgoal','job','steps','avoid','ns','dur','type','mix2','t2','n2','t3','n3','spv','spec','np','spl','wplan','lvl','place','pu','pl','sqw','sqr','bpw','bpr','dlw','dlr','plk','abs','sil','env','legs','mank','msh','hp','hpt','hm','hmt','hb','hbt','nxt','cyl','amr'];
+const checks=()=>[...document.querySelectorAll('#alg input,#intol input,#noag input,#nohl input,#rel input')];
 const ck=c=>c.closest('.chk').id+':'+c.value;
 const save=()=>{const o={sex:S.sex,diet:S.diet,mens:S.mens||'',chk:checks().filter(c=>c.checked).map(ck)};for(const id of IDS)o[id]=$(id).value;try{localStorage.setItem('nutri2',JSON.stringify(o))}catch(e){}if(window.onProfileSave)window.onProfileSave(o)};
 const defaults={};for(const id of IDS)defaults[id]=$(id).value;
@@ -3112,7 +3158,10 @@ const run=()=>{
   lv=sc.length?Math.max(...sc):1;
   why=sc.length?'estimé avec tes perfs, à titre indicatif':'par défaut, faute de données, pour commencer prudemment';
  }else why='choisi par toi';
- const L=LV[lv];
+ const mgv=$('mgoal').value,mainS=SPS.length?SPS[0]:null;
+ const mgAuto=!mainS?'eq':mainS.v==='musI'?'f':mainS.v==='cir'?'end':mainS.f==='str'?'eq':(MGF[mainS.f]||'eq');
+ const mg=['eq','exp','f','end'].includes(mgv)?mgv:mgAuto,mgA=!['eq','exp','f','end'].includes(mgv);
+ const L=Object.assign({},LV[lv],(MGP[mg]||{})[lv]||{});
  /* Semaine : muscu, sports et préparation */
  const T0=T===0&&np===0;
  let Sm=T0?2:Sm0,xC=0;if(Sm>L.cap){xC=Sm-L.cap;Sm=L.cap}
@@ -3239,6 +3288,7 @@ const run=()=>{
  for(const c of document.querySelectorAll('#alg input:checked'))ex.add(c.value);
  const intol=new Set([...document.querySelectorAll('#intol input:checked')].map(c=>c.value));
  if(intol.has('gluten'))ex.add('gluten');
+ const halal=!!document.querySelector('#rel input[value=halal]:checked');if(halal)ex.add('pork');window.HALAL=halal;
  if(S.diet==='v'||S.diet==='vg'){ex.add('meat');ex.add('fish');ex.add('crust');ex.add('moll')}
  if(S.diet==='vg'){ex.add('egg');ex.add('milk')}
  const av=$('avoid').value.split(/[,;\/\n]+|\bet\b/).map(s=>sing(norm(s))).filter(Boolean);
@@ -3362,7 +3412,8 @@ const perTag=dd=>{const q=pdOf(dd.d);if(!(q>=0&&q<5))return '';return `<span cla
   const CAN={thon:[140,'boîte','boîtes',' de 140 g égoutté','Thon au naturel'],sardines:[95,'boîte','boîtes',' de 95 g égoutté',"Sardines à l'huile"],hrouges:[250,'boîte','boîtes',' de 400 g (250 g égoutté)','Haricots rouges']};
   const up=g=>g<100?Math.ceil(g/10)*10:g<1000?Math.ceil(g/50)*50:Math.ceil(g/100)*100;
   const kgT=g=>g>=1000?(g/1000).toLocaleString('fr-FR',{maximumFractionDigits:2})+' kg':fmt(g)+' g';
-  const line=(id,g,vs)=>{const it=FD[id];
+  const line=(id,g,vs)=>{const r=line0(id,g,vs);if(window.HALAL&&FD[id]&&FD[id].t.includes('meat'))r.s=(r.s?r.s+' · ':'')+'halal';return r};
+  const line0=(id,g,vs)=>{const it=FD[id];
    if(id==='leg')return{t:'Légumes : '+kgT(up(g)),s:vs.length?vs.join(', ')+', frais ou surgelés':'au choix, frais ou surgelés'};
    if(RAW[id]){const[f,nmR]=RAW[id];return{t:nmR.charAt(0).toUpperCase()+nmR.slice(1)+' : '+kgT(up(g*f)),s:f!==1?'≈ '+kgT(Math.round(g/10)*10)+' après cuisson'+(['lentilles','pchiches'].includes(id)?' (ou en conserve, égouttés)':''):''}}
    if(CAN[id]){const[u,a,b,c,nmC]=CAN[id];const q=Math.max(1,Math.ceil(g/u-0.15));return{t:nmC+' : '+q+' '+(q>1?b:a)+c,s:'≈ '+kgT(Math.round(g/10)*10)+' égoutté dans tes menus'}}
@@ -3410,6 +3461,7 @@ const perTag=dd=>{const q=pdOf(dd.d);if(!(q>=0&&q<5))return '';return `<span cla
   const hidden=algs.filter(a=>['moll','celery','mustard','lupin'].includes(a)).map(a=>ALGN[a]);
   notes.push(`<div class="card"><h3>Allergies, intolérances, aliments évités</h3>${algs.length?'<p><b>Allergies cochées :</b> '+algs.map(a=>ALGN[a]).join(', ')+'.</p>':''}${gone.length?'<p><b>Retirés de tes menus :</b> '+gone.join(', ')+'.</p>':''}${hidden.length?'<p>'+hidden.join(', ').replace(/^./,c=>c.toUpperCase())+" : aucun aliment de tes menus n'en contient, mais ils peuvent se cacher dans les sauces et les plats préparés.</p>":''}${lacFree?'<p><b>Lactose :</b> prends les versions « sans lactose » des laitages, elles apportent autant de protéines.</p>':''}${algs.includes('gluten')||intol.has('gluten')?"<p><b>Gluten :</b> l'avoine fait partie des céréales à gluten de la liste européenne, comme le blé, le seigle et l'orge.</p>":''}<p>Lis toujours la liste des ingrédients : les 14 allergènes doivent y être mis en évidence (en gras, par exemple). « Peut contenir des traces » signale un risque de contamination. Allergie sévère : suis le plan de ton allergologue.</p><p class="src">Source : <a href="https://www.sante.fr/allergenes-alimentaires">Santé.fr, allergènes alimentaires</a> <span class="ev s">Solide</span></p></div>`);
  }
+ if(halal)notes.push(`<div class="card"><h3>Halal</h3><p>Le porc et ses dérivés sont retirés de tes menus, et aucun de tes menus ne contient d'alcool.</p><ul>${S.diet==='o'?'<li><b>Viande :</b> achète ton poulet, ta dinde et ton bœuf en boucherie halal ou au rayon halal. Ta liste de courses le rappelle.</li>':''}<li><b>Étiquettes :</b> vérifie la gélatine (bonbons, certains desserts et yaourts), la présure animale de certains fromages et les arômes ou sauces à base d'alcool.</li></ul></div>`);
  if(S.diet!=='o')notes.push(`<div class="card"><h3>${S.diet==='vg'?'Végan':'Végétarien'} et sportif</h3><p>Une alimentation ${S.diet==='vg'?'végane':'végétarienne'} bien planifiée convient à tous les âges, sportifs compris.</p><ul>${S.diet==='vg'?"<li><b>Vitamine B12 :</b> obligatoire via des aliments enrichis ou un complément, c'est la seule source fiable. Parles-en à ton médecin.</li><li><b>Protéines +10 %</b> (déjà fait dans ton calcul) : les protéines végétales sont un peu moins bien utilisées. Mélange légumineuses et céréales.</li>":"<li><b>B12 :</b> œufs et laitages en apportent ; fais doser si tu en manges peu.</li>"}<li><b>À surveiller :</b> fer, zinc, iode, calcium, vitamine D, oméga-3. Prends une source de vitamine C (fruit, poivron) au repas pour mieux absorber le fer.</li></ul><p class="src">Sources : <a href="https://digitalcommons.andrews.edu/pubs/648">Academy of Nutrition and Dietetics, position sur les régimes végétariens 2016</a> <span class="ev s">Solide</span> · <a href="https://www.gssiweb.org/en/sports-science-exchange/Article/muscle-protein-metabolism-and-protein-requirements-for-female-athletes--aligning-science-with-sex-specific-needs">GSSI (+10 % pour le végétal)</a> <span class="ev m">Modéré</span></p></div>`);
  notes.push(`<div class="card"><h3>Eau, fibres, sucre</h3><ul><li><b>Eau :</b> ${water} par jour (boissons et aliments), + 1,25 à 1,5 L par kg perdu à l'entraînement. Bois selon ta soif.</li><li><b>Fibres :</b> au moins 25 g par jour : légumes à chaque repas, céréales complètes, légumineuses.</li><li><b>Sucres libres :</b> moins de ${fmt(kc*0.1/4)} g par jour, sauf pendant un effort long.</li></ul><p class="src">Sources : <a href="https://www.efsa.europa.eu/en/press/news/nda100326">EFSA 2010</a> · <a href="https://who.int/news/item/04-03-2015-who-calls-on-countries-to-reduce-sugars-intake-among-adults-and-children">OMS 2015</a> · ${SRC_A}</p></div>`);
  notes.push(`<div class="card"><h3>Ajuster après 2 à 3 semaines</h3><p>Pèse-toi 2 à 3 matins par semaine et fais la moyenne.</p><ul>${goal==='p'?`<li>Cible : −0,5 à −1 % du poids par semaine, soit ${f1(w*0.005)} à ${f1(w*0.01)} kg. Plus vite, tu perds du muscle.</li>`:goal==='g'?`<li>Cible : +0,25 à +0,5 % du poids par semaine, soit ${f1(w*0.0025)} à ${f1(w*0.005)} kg. Plus vite, c'est surtout du gras.</li>`:'<li>Cible : poids stable à ± 1 kg.</li>'}<li>Si ça ne bouge pas dans le bon sens, change les féculents de 100 à 200 kcal par jour (conseil pratique) et réévalue 2 semaines plus tard.</li></ul><p class="src">Sources : <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492">Helms 2014</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6680710">Iraki 2019</a></p></div>`);
@@ -3453,7 +3505,7 @@ const perTag=dd=>{const q=pdOf(dd.d);if(!(q>=0&&q<5))return '';return `<span cla
  $('pwhy').innerHTML=WHY.length?`<p class="al j"><b>À surveiller dans ton calendrier :</b> ${esc(WHY.join(' ; '))}. Déplace une séance si tu peux.</p>`:(others.length&&nP>1?'<p class="mini">Placement automatique : pas de jambes lourdes la veille d\'une séance dure (fractionné, sparring, match), pas deux séances de combat dures d\'affilée, et au moins un jour de repos.</p>':'');
  $('pweekn').textContent=(T0?"Tu n'as pas encore de séances : voici 2 séances full body pour démarrer. ":'')+(nP>=8?"C'est un gros volume : garde au moins 1 jour de repos complet, dors suffisamment et mange assez. ":'')+(xC?`À ton niveau, ${L.cap} séances de muscu par semaine suffisent : les autres deviennent du cardio ou de la mobilité. `:'')+(others.length&&!spec&&gN?`Le renforcement complète ta pratique : il ne la remplace pas. `:'')+splitNote;
  $('pinc').textContent=lv===1?'+2,5 kg sur les mouvements du haut, +5 kg sur ceux du bas':'+1 à 2,5 kg sur les mouvements du haut, +2,5 à 5 kg sur ceux du bas';
- $('plead').innerHTML=`<b>${L.n}</b> (${why}) · ${nP} séance${nP>1?'s':''} par semaine${T0?' (proposées)':''} : ${wkTxt||'2 de renfo'} · ${home?'à la maison':'en salle'}${moKnown?' · adapté à ta morphologie':''}. Ce programme est un point de départ éducatif, pas une prescription médicale.`;
+ $('plead').innerHTML=`<b>${L.n}</b> (${why}) · ${nP} séance${nP>1?'s':''} par semaine${T0?' (proposées)':''} : ${wkTxt||'2 de renfo'} · ${home?'à la maison':'en salle'}${moKnown?' · adapté à ta morphologie':''} · objectif musculaire : <b>${MGN[mg]}</b>${mgA&&mainS?' (choisi selon ton sport)':''}. Ce programme est un point de départ éducatif, pas une prescription médicale.`;
  const SRC_S='<a href="https://uwi.edu/sport/sites/sport/files/ACSM-ReccommendationsforPHEScreening.pdf">ACSM 2015, dépistage avant l\'activité physique</a>';
  const hb2=[];
  if(hm==='o')hb2.push(`<div class="danger" style="margin-bottom:14px"><h3>Suivi médical : feu vert de ton médecin d'abord</h3><p>Avec une maladie connue du cœur, des reins ou du métabolisme (diabète), il faut l'accord de ton médecin avant un entraînement intense. Montre-lui ce programme${$('hmt').value.trim()?' (tu as noté : '+esc($('hmt').value.trim())+')':''}.</p><p class="src">Source : ${SRC_S} <span class="ev s">Solide</span></p></div>`);
@@ -3463,7 +3515,16 @@ const perTag=dd=>{const q=pdOf(dd.d);if(!(q>=0&&q<5))return '';return `<span cla
  const cycBox=mens==='d'?`<div class="wb" style="margin-bottom:14px"><h3>Règles douloureuses : bouger aide, en douceur</h3><p>Dans les études, du sport au moins 3 fois par semaine, 45 à 60 min (étirements, gainage, yoga, cardio), a réduit la douleur des règles d'environ 25 points sur 100.</p><ul><li><b>Jours 1 et 2 de tes règles</b> (marqués « Séance douce si douleur » dans tes menus) : si tu as mal, remplace la séance par 30 à 45 min de cardio facile, de mobilité ou de yoga. Si ça va, fais ta séance en gardant 3 reps en réserve.</li><li><b>Jours de repos pendant les règles :</b> marche, étirements, et une bouillotte sur le ventre.</li><li><b>Le reste du cycle :</b> entraîne-toi normalement. La performance change très peu d'une phase du cycle à l'autre.</li></ul><p class="src">Sources : <a href="https://www.cochrane.org/CD004142/MENSTR_exercise-for-dysmenorrhoea">Cochrane 2019, sport et douleurs de règles</a> <span class="ev f">Faible</span> · <a href="https://www.nhs.uk/symptoms/period-pain/">NHS, douleurs de règles</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7497427/">McNulty 2020, 78 études</a> <span class="ev f">Faible</span>. Séance douce les jours 1 et 2 : mon repère <span class="ev f">Faible</span>.</p></div>`:mens==='n'?`<div class="okb" style="margin-bottom:14px"><h3>Ton cycle et l'entraînement</h3><p>Entraîne-toi normalement tout le mois : d'une phase du cycle à l'autre, la performance change très peu, et ça varie d'une femme à l'autre. Si un jour tu te sens moins bien, baisse un peu la charge : ton ressenti compte plus que le calendrier.</p><p class="src">Source : <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7497427/">McNulty 2020, 78 études</a> <span class="ev f">Faible</span></p></div>`:mens==='a'&&amr==='x'?`<div class="wb" style="margin-bottom:14px"><h3>Pas de règles : garde de la marge</h3><p>Tant qu'un médecin n'a pas écarté un manque d'énergie, n'augmente pas ton volume d'entraînement, garde au moins 1 jour de repos complet et mange à ta faim.</p><p class="src">Sources : <a href="https://pubmed.ncbi.nlm.nih.gov/37752011/">CIO 2023, REDs</a> · <a href="https://www.nhs.uk/conditions/stopped-or-missed-periods/">NHS, règles absentes</a> <span class="ev s">Solide</span></p></div>`:mens==='a'&&amr==='g'?`<div class="danger" style="margin-bottom:14px"><h3>Grossesse ou allaitement</h3><p>Demande à ta sage-femme ou à ton médecin quelles séances tu peux faire avant de suivre ce programme.</p></div>`:'';
  if(cycBox)hb2.push(cycBox);
  $('phealth').innerHTML=hb2.join('');
- $('plvl').innerHTML=`<h3>Ton niveau : ${L.n}</h3><p class="mini">${why.replace(/^./,c=>c.toUpperCase())}.</p><ul><li><b>Gros mouvements :</b> ${L.ms} séries de ${L.mr} reps${lv===1?', à environ 65 % de ton max':lv===2?', à environ 70 à 75 % de ton max':', à environ 80 % de ton max'}, repos ${L.mrest}.</li><li><b>Exercices complémentaires :</b> ${L.as} séries de ${L.ar} reps, repos ${L.arest}, en gardant 2 reps en réserve.</li><li><b>Tempo :</b> descente contrôlée en 2 à 3 secondes, montée dynamique.</li><li><b>Séances de muscu par semaine :</b> ${lv===1?'2 à 3, en full body':lv===2?'3 à 4':'4 à 6'}.</li></ul><p class="src">Débutant = pas de muscu ou arrêt depuis des années ; intermédiaire = environ 6 mois réguliers ; avancé = plusieurs années. Source : <a href="https://sfu.ca/~ryand/kin343/ACSMresistance.pdf">ACSM 2009</a> <span class="ev s">Solide</span>. L'estimation par tes perfs (rapport charge / poids du corps) est mon repère, pas une norme officielle <span class="ev f">Faible</span>.</p>`;
+ $('plvl').innerHTML=`<h3>Ton niveau : ${L.n}</h3><p class="mini">${why.replace(/^./,c=>c.toUpperCase())}.</p><ul><li><b>Gros mouvements :</b> ${L.ms} séries de ${L.mr} reps, à environ ${Math.round(L.pct*100)} % de ton max, repos ${L.mrest}.</li><li><b>Exercices complémentaires :</b> ${L.as} séries de ${L.arT||L.ar} reps, repos ${L.arest}, en gardant 2 reps en réserve.</li><li><b>Tempo :</b> descente contrôlée en 2 à 3 secondes, ${mg==='exp'?'montée la plus rapide possible':'montée dynamique'}.</li><li><b>Séances de muscu par semaine :</b> ${lv===1?'2 à 3, en full body':lv===2?'3 à 4':'4 à 6'}.</li></ul><p class="src">Débutant = pas de muscu ou arrêt depuis des années ; intermédiaire = environ 6 mois réguliers ; avancé = plusieurs années. Source : <a href="https://sfu.ca/~ryand/kin343/ACSMresistance.pdf">ACSM 2009</a> <span class="ev s">Solide</span>. L'estimation par tes perfs (rapport charge / poids du corps) est mon repère, pas une norme officielle <span class="ev f">Faible</span>.</p>`;
+ {const A='https://sfu.ca/~ryand/kin343/ACSMresistance.pdf',src=(t,u,e)=>`<a href="${u}">${t}</a> <span class="ev ${e}">${e==='s'?'Solide':e==='m'?'Modéré':'Faible'}</span>`;
+  const endS=mainS&&['run','trail','bike','swim','tri'].includes(mainS.f);
+  const how={
+   eq:{t:'Un peu de tout : de la force, du muscle et de la tenue. C\'est le meilleur choix pour démarrer ou pour la santé.',li:[`<b>Gros mouvements :</b> ${L.ms} × ${L.mr} à environ ${Math.round(L.pct*100)} % de ton max.`,`<b>Complémentaires :</b> ${L.as} × ${L.arT||L.ar}, repos ${L.arest}.`,'<b>Change d\'objectif</b> tous les 1 à 3 mois si tu veux : explosif avant une saison de combat ou de match, endurance avant une compétition longue.'],s:[src('ACSM 2009 : 8 à 12 reps à 60-80 % pour progresser en force et en muscle',A,'s')]},
+   exp:{t:'Pour être plus vif : sauter plus haut, frapper, sprinter, changer de direction. On cherche la vitesse du mouvement, pas la fatigue.',li:['<b>Sauts et lancers en premier</b>, juste après l\'échauffement, quand tu es frais : 3 à 4 séries de 3 à 6, repos 1 min 30 à 2 min. Arrête la série dès que ça ralentit.',`<b>Gros mouvements :</b> ${L.ms} × ${L.mr} à environ ${Math.round(L.pct*100)} % de ton max, montée la plus rapide possible, repos ${L.mrest}. La force reste la base de l'explosivité.`,'<b>Réceptions :</b> genoux souples et dans l\'axe, silencieuses. Au début, reste sous 80 à 100 réceptions par séance et garde 48 h entre deux séances de sauts intenses.',lv>=3?'<b>Avancé :</b> drop jump et squat sauté lesté. Tu peux aussi enchaîner 3 sauts 1 à 2 min après une série lourde de squat (méthode de contraste).':'<b>Les sauts plus durs</b> (drop jump, squat sauté lesté) viendront au niveau avancé.'],s:[src('ACSM 2009 : puissance = charges légères à modérées (0 à 60 % du max en bas du corps, 30 à 60 % en haut), mouvements rapides, 3 à 5 séries',A,'s'),src('Markovic 2007, méta-analyse : les sauts font gagner 4,7 à 8,7 % de détente verticale','https://pubmed.ncbi.nlm.nih.gov/17347316/','s'),src('Suchomel 2018 : plus tu es fort, plus le travail explosif paie','https://pubmed.ncbi.nlm.nih.gov/29372481/','m'),src('Seitz et Haff 2016 : effet de contraste après une série lourde','https://pubmed.ncbi.nlm.nih.gov/26508319/','m'),'volumes de sauts et 48 h de récupération : pratique courante <span class="ev f">Faible</span>']},
+   f:{t:'Pour soulever plus lourd : peu de répétitions, des charges lourdes, des repos longs. Idéal pour la lutte, l\'escalade, le rugby ou la muscu orientée force.',li:[`<b>Gros mouvements :</b> ${L.ms} × ${L.mr} à environ ${Math.round(L.pct*100)} % de ton max, repos ${L.mrest}. Pas d'échec : garde 1 à 2 reps en réserve.`,`<b>Complémentaires :</b> ${L.as} × ${L.arT||L.ar}, repos ${L.arest}.`,'<b>Gainage par la marche du fermier lourde</b> à la place des abdos au sol : le tronc travaille comme sous une barre lourde.',lv===1?'<b>Débutant :</b> on reste à 6 reps le temps d\'apprendre la technique, puis on descend vers 3 à 5 reps.':'<b>Progression :</b> +2,5 kg dès que toutes tes reps passent proprement.'],s:[src('ACSM 2009 : force = 1 à 6 reps à 80-100 % du max, 3 à 5 min de repos (débutant : 8 à 12 reps)',A,'s'),src('Schoenfeld 2017, méta-analyse : les charges lourdes donnent plus de force max ; le volume musculaire progresse autant avec des charges légères','https://pubmed.ncbi.nlm.nih.gov/28834797/','s')]},
+   end:{t:'Pour tenir plus longtemps : beaucoup de répétitions, des charges légères, des repos courts. Utile pour les rounds, les efforts longs et le gainage.',li:[`<b>Gros mouvements :</b> ${L.ms} × ${L.mr} à environ ${Math.round(L.pct*100)} % de ton max, repos ${L.mrest}.`,`<b>Complémentaires :</b> ${L.as} × ${L.arT||L.ar}, repos ${L.arest} : enchaîne.`,'<b>Circuit final</b> de 6 à 10 min : 40 s d\'effort, 20 s de pause, sur 4 exercices.',endS?'<b>Pour ton sport d\'endurance :</b> garde aussi un peu de lourd et de sauts. Les études sur les coureurs montrent que le renfo lourd et explosif, 2 à 3 fois par semaine, améliore l\'économie de course de 2 à 8 %. Pense à passer en « équilibré » ou « force » pendant 1 à 2 mois dans l\'année.':'<b>Le lourd compte aussi :</b> alterne avec des périodes « force » pour ne pas perdre en puissance.'],s:[src('ACSM 2009 : endurance musculaire = 40 à 60 % du max, plus de 15 reps, moins de 90 s de repos',A,'s'),src('Schoenfeld 2015 : avec des charges légères, endurance au développé couché +16,6 % contre −1,2 % avec des charges lourdes (une étude)','https://pubmed.ncbi.nlm.nih.gov/25853914/','m'),...(endS?[src('Blagrove 2018, revue : renfo et économie de course +2 à 8 %','https://pubmed.ncbi.nlm.nih.gov/29249083/','s')]:[])]}
+  }[mg];
+  $('pmg').innerHTML=`<h3>Ton objectif musculaire : ${MGN[mg]}${mgA&&mainS?` <small style="font-weight:600;color:var(--soft)">(choisi selon ton sport : ${esc(snL(mainS))})</small>`:''}</h3><p>${how.t}</p><ul>${how.li.map(x=>'<li>'+x+'</li>').join('')}</ul><p class="src">Sources : ${how.s.join(' · ')}. Tu peux changer d'objectif en haut, partie 1.</p>`}
  const LN={sq:'Squat',bp:'Développé couché',dl:'Soulevé de terre'};
  const rmRows=Object.keys(RM).filter(k=>RM[k]).map(k=>{const r=RM[k];return `<tr><td><b>${LN[k]}</b></td><td class="num">${f1(r.w)} kg × ${r.r}${rmSrc[k]?`<small style="display:block">séance du ${dfr(rmSrc[k])}</small>`:''}</td><td class="num">${fmt(r.m)} kg</td><td class="num">${f1(r.m/w)} × ton poids</td><td class="num">${f1(r25(r.m*L.pct))} kg</td></tr>`});
  const extra=[];
@@ -3516,24 +3577,27 @@ const perTag=dd=>{const q=pdOf(dd.d);if(!(q>=0&&q<5))return '';return `<span cla
  const lineO=slot=>{
   let s=slot==='hinge'?(lv>=2?'dl':'rdl'):slot;
   if(!EX[s]&&SPEX[s]){const X=SPEX[s];let name=home?X.h:X.g,[sets,load,rest]=X.p(lv),warnA='';
-   for(const k in AD)if(fl[k]&&AD[k][s]){name=AD[k][s];load='léger, sans douleur';warnA='⚠ '}
-   return{s,name,sets,load,rest,warnA,cue:'',mo:false,kg:null,main:false,low:false,bw:home||BWX.includes(s)}}
+   if(mg==='end'&&!X.pw&&!X.en&&s!=='nordic'&&/^\d+ × \d+ à \d+$/.test(sets)){sets=sets.replace(/× .*$/,'× '+(lv>=3?'20 à 25':'15 à 20'));rest='45 s'}
+   let pwx=!!X.pw;
+   for(const k in AD)if(fl[k]&&AD[k][s]){name=AD[k][s];load='léger, sans douleur';warnA='⚠ ';pwx=false}
+   return{s,name,sets,load,rest,warnA,cue:'',mo:false,kg:null,main:false,low:false,pw:pwx,bw:home||BWX.includes(s)||(pwx&&['pdc','ball'].includes(X.fig[1]))}}
   const e=EX[s];let name,sets,load,rest,warnA='',cue='',mo=false,kg=null;
   const main=!!e.rm;
-  if(e.g==='PULL'){[name,sets,load]=bwPL();rest=L.mrest}
+  if(e.g==='PULL'){[name,sets,load]=bwPL();rest=L.mrest;
+   if(/^3 × (10|8 à 12)$/.test(sets)){if(mg==='end'){sets=`${L.as} × 15 à 20`;rest='45 s'}else if(mg==='f'){sets=`${L.as} × 6 à 8`;rest=L.arest;load='lourd, 1 à 2 reps en réserve'}}}
   else if(e.g==='PLANK'){[name,sets,load]=bwPK();rest='1 min'}
   else if(e.g==='ABS'){[name,sets,load]=bwAB();rest='1 min'}
   else if(s==='dc'&&home){[name,sets,load]=bwPU();rest='1 à 2 min'}
   else{name=home?e.h:e.g;
-   if(main&&!home){sets=`${L.ms} × ${L.mr}`;rest=L.mrest;const r=RM[e.rm];if(r)kg=r25(r.m*L.pct);load=r?`${f1(r25(r.m*L.pct))} kg <small>(${Math.round(L.pct*100)} % du max)</small>`:'2 à 3 reps en réserve'}
-   else{sets=`${L.as} × ${L.ar}`;rest=L.arest;load='2 reps en réserve'}}
+   if(main&&!home){sets=`${L.ms} × ${L.mr}`;rest=L.mrest;const r=RM[e.rm];if(r)kg=r25(r.m*L.pct);load=(r?`${f1(r25(r.m*L.pct))} kg <small>(${Math.round(L.pct*100)} % du max)</small>`:mg==='end'?'charge légère, 5 reps en réserve':'2 à 3 reps en réserve')+(mg==='exp'?' · monte le plus vite possible':mg==='f'?' · pas d\'échec, 1 à 2 reps en réserve':'')}
+   else{const iso=['face','curl'].includes(s)&&mg!=='end';sets=iso?`${L.as} × ${LV[lv].ar}`:`${L.as} × ${L.arT||L.ar}`;rest=iso?LV[lv].arest:L.arest;load=mg==='end'?'2 à 3 reps en réserve, enchaîne':'2 reps en réserve'}}
   [name,cue,mo]=morph(s,name);
   for(const k in AD)if(fl[k]){const rep=AD[k][s];if(rep){name=rep;load='léger, sans douleur';warnA='⚠ ';cue='';mo=false;kg=null}
    else if(k==='sh'&&s==='dc'){warnA='⚠ ';load+=' · coudes à 45°, amplitude sans douleur'}
    else if(k==='wr'&&s==='dc'){warnA='⚠ ';name+=' (sur poignées ou haltères, poignet droit)'}
    else if(k==='el'&&e.g==='PULL'){warnA='⚠ ';name+=' (prise neutre)'}
    else if(k==='hi'&&s==='squat'){warnA='⚠ ';load+=' · profondeur sans douleur'}}
-  return{s,name,sets,load,rest,warnA,cue,mo,kg,main:main&&!home,low:!!e.low,bw:home||['PULL','PLANK','ABS'].includes(e.g)}};
+  return{s,name,sets,load,rest,warnA,cue,mo,kg,main:main&&!home,low:!!e.low,pw:false,bw:home||['PULL','PLANK','ABS'].includes(e.g)}};
  const line=slot=>{const o=lineO(slot),{name,sets,load,rest,warnA,cue,mo}=o;
   return `<tr><td><div class="exr">${typeof figOf==='function'?figOf(o,home,56):''}<div>${warnA?'<span class="adapt">'+warnA+'</span>':''}<b>${name}</b>${mo?'<span class="mtag">morpho</span>':''}${cue?'<span class="cue">'+cue+'</span>':''}</div></div></td><td class="num">${sets}</td><td>${load}</td><td class="num">${rest}</td></tr>`};
  const warm=k=>{const s0=SX[k].map(x=>x==='hinge'?(lv>=2?'dl':'rdl'):x).find(x=>EX[x]&&EX[x].rm&&RM[EX[x].rm]&&!home);
@@ -3542,8 +3606,22 @@ const perTag=dd=>{const q=pdOf(dd.d);if(!(q>=0&&q<5))return '';return `<span cla
   return `<p class="mini">Échauffement : 5 à 10 min de cardio léger, puis ${wl>=40?'barre à vide × 10 · ':''}${f1(r25(wl*.5))} kg × 6 · ${f1(r25(wl*.75))} kg × 3, et tu attaques tes séries.</p>`};
  const uniq=[...new Set([...spl,...scK])];
  $('psessn').textContent=spl.length===3&&spl[0]==='FA'&&spl[2]==='FA'?'Alterne A / B / A une semaine, puis B / A / B la suivante.':spl.length===6&&spl[0]==='PU'?'Le cycle poussée / tirage / jambes revient 2 fois par semaine.':'';
- const exOf=k=>SX[k].concat(spl.includes(k)?addSp:[]);
- window.PROG={lv,lvl:L.n,home,goal,week:week.map(d=>d.map(x=>({s:x.s,k:x.k||null,t:x.t,c:x.c==null?-1:x.c,id:x.id,v:x.v||null}))),sports:others.map(x=>x.v),sess:Object.fromEntries(uniq.map(k=>[k,{n:SN[k],warm:warm(k),ex:exOf(k).map(lineO)}])),cond:COND.map(c=>({t:c.t,sp:c.sp,v:c.v||null,k:c.k||'gen',fig:c.fig,club:!!c.club,opt:!!c.opt,b:c.b.map(([a,v])=>[a,LV3(v,lv)])}))};
+ const LOWJ=['jumps','cmj','boxj','depth','broad','wjump','splitj','pogo','bound'],UPJ=['mbpass','plyopu','ppress','mbthrow','slam','hpull','swing','sprawl'];
+ const PWK={FA:'fa',FB:'fb',FC:'fc',HA:'up',HB:'up',PU:'up',PT:'up',PE:'up',EB:'up',PL:'pl',DB:'pl',BA:'lo',BB:'lo2',LE:'lo',JA:'lo',JB:'lo2',SA:'sa',SB:'sb'};
+ const mgEx=(k,arr)=>{let a=arr.slice();const i=Math.min(3,Math.max(1,lv))-1;
+  if(mg==='exp'){
+   const lowA=['cmj','boxj','depth'][i],lowB=['broad','broad','wjump'][i],up=['mbpass','plyopu','ppress'][i],pul=['slam','slam','hpull'][i];
+   const want={fa:[[lowA],[up]],fb:[[lowB],[pul]],fc:[['splitj'],[up]],up:[[],[up]],pl:[[],[pul]],lo:[lv>=2?[lowA,lowB]:[lowA],[]],lo2:[lv>=2?[lowB,'splitj']:[lowB],[]],sa:[[lowA],[up]],sb:[[lowB],[pul]]}[PWK[k]||'fa'];
+   const addG=(list,grp)=>{const have=a.filter(x=>grp.includes(x)).length;for(const x of list.slice(0,Math.max(0,list.length-have)).reverse())if(!a.includes(x))a.unshift(x)};
+   addG(want[0],LOWJ);addG(want[1],UPJ);
+   a=a.filter(x=>SPEX[x]&&SPEX[x].pw).concat(a.filter(x=>!(SPEX[x]&&SPEX[x].pw)));
+   const DROP=['curl','lat','calf','face','fly','trix','abs','splank'];
+   while(a.length>7){let j=-1;for(let q=a.length-1;q>=0;q--)if(DROP.includes(a[q])){j=q;break}if(j<0)break;a.splice(j,1)}}
+  if(mg==='f')a=[...new Set(a.map(x=>x==='abs'?'carry':x))];
+  if(mg==='end'&&!a.includes('circ'))a.push('circ');
+  return a};
+ const exOf=k=>mgEx(k,SX[k].concat(spl.includes(k)?addSp:[]));
+ window.PROG={lv,lvl:L.n,home,goal,mg,week:week.map(d=>d.map(x=>({s:x.s,k:x.k||null,t:x.t,c:x.c==null?-1:x.c,id:x.id,v:x.v||null}))),sports:others.map(x=>x.v),sess:Object.fromEntries(uniq.map(k=>[k,{n:SN[k],warm:warm(k),ex:exOf(k).map(lineO)}])),cond:COND.map(c=>({t:c.t,sp:c.sp,v:c.v||null,k:c.k||'gen',fig:c.fig,club:!!c.club,opt:!!c.opt,b:c.b.map(([a,v])=>[a,LV3(v,lv)])}))};
  {let h='';const fams=[...new Set(others.map(x=>x.f))];
   if(others.length&&spec){
    h+=`<h3 style="margin-top:30px;font-size:26px">Ton programme ${esc(others.map(snL).join(' + '))}</h3><p class="mini">Les séances de ton sport, réglées sur ton niveau (${L.n.toLowerCase()}). Elles sont placées dans ton calendrier ; si tu t'entraînes en club, suis ton coach et garde celles-ci pour tes séances seul.</p>`;
@@ -3563,11 +3641,12 @@ const perTag=dd=>{const q=pdOf(dd.d);if(!(q>=0&&q<5))return '';return `<span cla
  const used=new Set(uniq.flatMap(k=>SX[k]).map(x=>x==='hinge'?(lv>=2?'dl':'rdl'):x));
  const rows4=[];
  for(const s of ['squat','dc','dl']){if(!used.has(s)||home)continue;const e=EX[s];const r=RM[e.rm];const inc=e.low?(lv===1?5:2.5):2.5;const nm4=morph(s,e.g)[0];
-  if(r){const b=r25(r.m*L.pct);rows4.push([nm4,`${f1(b)} kg × ${L.mr}`,`${f1(b)} kg × ${L.mr+1}`,`${f1(b+inc)} kg × ${L.mr}`,`${f1(b+inc)} kg × ${L.mr+1}`])}
-  else rows4.push([nm4,`charge à 2–3 reps en réserve × ${L.mr}`,`même charge × ${L.mr+1}`,`+${f1(inc)} kg × ${L.mr}`,`même charge × ${L.mr+1}`])}
+  const st=mg==='end'?2:1;
+  if(r){const b=r25(r.m*L.pct);rows4.push([nm4,`${f1(b)} kg × ${L.mr}`,`${f1(b)} kg × ${L.mr+st}`,`${f1(b+inc)} kg × ${L.mr}`,`${f1(b+inc)} kg × ${L.mr+st}`])}
+  else rows4.push([nm4,`charge à 2–3 reps en réserve × ${L.mr}`,`même charge × ${L.mr+st}`,`+${f1(inc)} kg × ${L.mr}`,`même charge × ${L.mr+st}`])}
  if(home){const[a,b]=bwPU();rows4.push([a,b,'+1 rep par série','+1 rep par série','variante plus dure si tout est facile'])}
  if(used.has('pull')){const[a,b]=bwPL();rows4.push([a,b,'+1 rep sur la 1re série','+1 rep par série','+1 rep par série'])}
- $('p4w').innerHTML=`<h3>Tes 4 semaines</h3><p class="mini">Le même mois que tes menus. Tu n'augmentes que si tu as réussi toutes tes reps proprement la semaine d'avant.</p><div class="tw" style="margin-top:6px"><table class="stack"><thead><tr><th>Exercice</th><th>Semaine 1</th><th>Semaine 2</th><th>Semaine 3</th><th>Semaine 4</th></tr></thead><tbody>${rows4.map(r=>'<tr>'+r.map((c,i)=>i?'<td>'+c+'</td>':'<td><b>'+c+'</b></td>').join('')+'</tr>').join('')}</tbody></table></div><ul style="margin-top:10px">${goal==='p'?'<li><b>Sèche :</b> garde des charges lourdes, c\'est le signal qui protège ton muscle quand tu manges moins.</li>':goal==='g'?'<li><b>Prise de muscle :</b> en semaines 3 et 4, ajoute 1 série aux exercices complémentaires.</li>':''}<li><b>Semaine 5 :</b> refais un test (charge × reps) et entre-le en haut : tout se recalcule.</li></ul><p class="src">Sources : <a href="https://sfu.ca/~ryand/kin343/ACSMresistance.pdf">ACSM 2009 (augmenter de 2 à 10 % quand tu dépasses tes reps)</a> <span class="ev s">Solide</span>${goal==='p'?' · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492">Helms 2014 (garder la muscu lourde en sèche)</a>':''}${goal==='g'?' · Schoenfeld 2017 via <a href="https://core.ac.uk/download/200371264.pdf">Heaselgrave</a> (plus de séries, un peu plus de muscle)':''} · progression semaine par semaine : pratique courante <span class="ev f">Faible</span></p>`;
+ $('p4w').innerHTML=`<h3>Tes 4 semaines</h3><p class="mini">Le même mois que tes menus. Tu n'augmentes que si tu as réussi toutes tes reps proprement la semaine d'avant.</p><div class="tw" style="margin-top:6px"><table class="stack"><thead><tr><th>Exercice</th><th>Semaine 1</th><th>Semaine 2</th><th>Semaine 3</th><th>Semaine 4</th></tr></thead><tbody>${rows4.map(r=>'<tr>'+r.map((c,i)=>i?'<td>'+c+'</td>':'<td><b>'+c+'</b></td>').join('')+'</tr>').join('')}</tbody></table></div><ul style="margin-top:10px">${goal==='p'?'<li><b>Sèche :</b> garde des charges lourdes, c\'est le signal qui protège ton muscle quand tu manges moins.</li>':goal==='g'?'<li><b>Prise de muscle :</b> en semaines 3 et 4, ajoute 1 série aux exercices complémentaires.</li>':''}${mg==='exp'?'<li><b>Explosif :</b> sur les sauts et les lancers, n\'ajoute pas de reps : cherche plus de hauteur, de distance ou de vitesse. Arrête la série dès que ça ralentit.</li>':mg==='f'?'<li><b>Force :</b> dès que toutes tes reps passent proprement, +2,5 kg. Une semaine plus légère (−10 %) toutes les 4 à 6 semaines t\'aide à récupérer.</li>':mg==='end'?'<li><b>Endurance :</b> +2 reps par semaine jusqu\'au haut de la fourchette, puis un peu plus lourd. Garde des repos courts (45 s à 1 min).</li>':''}<li><b>Semaine 5 :</b> refais un test (charge × reps) et entre-le en haut : tout se recalcule.</li></ul><p class="src">Sources : <a href="https://sfu.ca/~ryand/kin343/ACSMresistance.pdf">ACSM 2009 (augmenter de 2 à 10 % quand tu dépasses tes reps)</a> <span class="ev s">Solide</span>${goal==='p'?' · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492">Helms 2014 (garder la muscu lourde en sèche)</a>':''}${goal==='g'?' · Schoenfeld 2017 via <a href="https://core.ac.uk/download/200371264.pdf">Heaselgrave</a> (plus de séries, un peu plus de muscle)':''} · progression semaine par semaine : pratique courante <span class="ev f">Faible</span></p>`;
 };
 $('q').addEventListener('submit',e=>e.preventDefault());
 $('pweek').addEventListener('change',e=>{const t=e.target;if(!t.matches('select.mv'))return;let W={};try{W=JSON.parse($('wplan').value||'{}')||{}}catch(_){}W[t.dataset.id]=+t.value;$('wplan').value=JSON.stringify(W);run()});
@@ -3676,7 +3755,7 @@ const EX=[
 ['Développé Arnold','seatp','db',['del'],['tri']],
 ['Développé épaules à la machine','seatp','machine',['del'],['tri']],
 ['Développé à la landmine','ohp','bar',['del'],['pec','tri']],
-['Push press','ohp','bar',['del'],['tri','quad']],
+['Push press','ppress','bar',['del'],['tri','quad']],
 ['Élévations latérales aux haltères','lat','db',['del'],['trap']],
 ['Élévations latérales à la poulie','lat','cable',['del'],['trap']],
 ['Élévations latérales à la machine','lat','machine',['del'],[]],
@@ -3795,7 +3874,7 @@ const EX=[
 ['Mollets sur une marche, une jambe','calf','pdc',['mol'],[]],
 ['Releveurs de pied (tibial)','calf','pdc',['tib'],[]],
 /* Corps entier et haltérophilie */
-['Épaulé (power clean)','jump','bar',['fes','trap','quad'],['isch','del','lomb'],'Corps entier'],
+['Épaulé (power clean)','clean','bar',['fes','trap','quad'],['isch','del','lomb'],'Corps entier'],
 ['Arraché (power snatch)','jump','bar',['fes','del','trap'],['quad','isch'],'Corps entier'],
 ['Thruster','ohp','bar',['quad','del'],['fes','tri'],'Corps entier'],
 ['Burpees','burpee','pdc',['quad','pec'],['del','abs'],'cardio'],
@@ -3817,7 +3896,17 @@ const EX=[
 ['Montées de genoux','run','pdc',['quad'],['abs','mol'],'cardio'],
 ['Escaliers (stepper)','step','machine',['quad','fes'],['mol'],'cardio'],
 ['Natation (crawl)','pull','pdc',['dors','del'],['tri','abs'],'cardio'],
-['Box jump','jump','pdc',['quad','fes'],['mol'],'cardio'],
+['Box jump','boxjump','pdc',['quad','fes'],['mol'],'cardio'],
+['Saut vertical sur place','jump','pdc',['quad','fes'],['mol'],'Corps entier'],
+['Saut en longueur sans élan','broad','pdc',['fes','quad'],['isch','mol'],'Corps entier'],
+['Drop jump','depth','pdc',['quad','fes','mol'],[],'Corps entier'],
+['Fentes sautées alternées','splitjump','pdc',['quad','fes'],['mol'],'Corps entier'],
+['Sauts latéraux (patineur)','skater','pdc',['fes','quad'],['mol','abd'],'Corps entier'],
+['Squat sauté lesté','jump','db',['quad','fes'],['mol'],'Corps entier'],
+['Slam au médecine-ball','slam','ball',['abs','dors'],['del','tri'],'Corps entier'],
+['Pompes explosives','plyopush','pdc',['pec','tri'],['del']],
+['Tirage haut explosif (high pull)','hpull','bar',['trap','fes'],['isch','del'],'Corps entier'],
+['Chaise contre le mur','wallsit','pdc',['quad'],['fes']],
 ['Sprint','run','pdc',['quad','isch'],['fes','mol'],'cardio'],
 /* Mobilité et étirements */
 ['Étirement des ischio-jambiers (penché en avant)','fold','pdc',['isch'],['lomb'],'mob'],
@@ -4102,7 +4191,7 @@ const FEELH=['','4 reps ou plus en réserve','2 à 3 reps en réserve','1 rep en
 const WISH={'-':'Plus léger','=':'Garder le rythme','+':'Plus intense'};
 const strip=h=>String(h||'').replace(/<[^>]*>/g,'');
 const parseSets=str=>{const m=/^(\d+)\s*×\s*(\d+)(?:\s*à\s*(\d+))?\s*(min\b|s\b)?/.exec(strip(str));if(!m)return{n:3,lo:null,hi:null,fixed:true,sec:false};const k=m[4]==='min'?60:1;return{n:+m[1],lo:+m[2]*k,hi:(m[3]?+m[3]:+m[2])*k,fixed:!m[3],sec:!!m[4]}};
-const restSec=str=>{const m=/(\d+)(?:\s*à\s*\d+)?\s*min/.exec(strip(str));return m?+m[1]*60:90};
+const restSec=str=>{const t=strip(str);let m=/(\d+)\s*min\s*(\d+)/.exec(t);if(m)return +m[1]*60+ +m[2];m=/(\d+)(?:\s*à\s*\d+)?\s*min/.exec(t);if(m)return +m[1]*60;m=/(\d+)(?:\s*à\s*\d+)?\s*s\b/.exec(t);return m?+m[1]:90};
 const exKey=o=>o.s+'|'+strip(o.name);
 const seances=()=>all('seance');
 const strengthS=()=>seances().filter(x=>x.k!=='cardio');
@@ -4136,7 +4225,7 @@ const nextTarget=o=>{const P=window.PROG||{lv:1};const ps=parseSets(o.sets);cons
  let n=ps.n;if(!o.main&&wish==='+')n=Math.min(5,n+1);if(!o.main&&wish==='-')n=Math.max(2,n-1);if(fat)n=Math.max(2,n-1);
  const H=exHist(exKey(o)),last=H[H.length-1];const T={n,lo,hi,sec:ps.sec,kg:o.kg,reps:lo,why:'',last};
  if(!last&&fat){T.kg=o.kg?rnd(o.kg*0.9):o.kg;T.why=FW||'Semaine allégée : −10 % et une série en moins pour récupérer.';return T}
- if(!last){T.why=o.kg?'Charge de départ calculée avec ton test du questionnaire.':o.bw?'':'Choisis une charge où il te reste 2 à 3 reps en réserve.';return T}
+ if(!last){T.why=o.pw?'Explosif : chaque rep le plus vite possible, arrête la série dès que ça ralentit.':o.kg?'Charge de départ calculée avec ton test du questionnaire.':o.bw?'':'Choisis une charge où il te reste 2 à 3 reps en réserve.';return T}
  const done=last.sets.filter(x=>x.ok&&(+x.r>0));if(!done.length){T.why='Rien de validé la dernière fois : on reprend la même cible.';return T}
  const kg=Math.max(...done.map(x=>+x.kg||0));const W=kg>0;const minR=Math.min(...done.map(x=>+x.r));
  const full=done.length>=ps.n,allHi=full&&done.every(x=>+x.r>=hi),allLo=full&&done.every(x=>+x.r>=lo);
@@ -4144,6 +4233,7 @@ const nextTarget=o=>{const P=window.PROG||{lv:1};const ps=parseSets(o.sets);cons
  T.kg=W?kg:(o.kg??null);
  if(last.pain){T.kg=W?rnd(kg*0.9):T.kg;T.reps=lo;T.why='Douleur signalée la dernière fois : charge allégée de 10 %. Reste sans douleur ; si elle revient, fais-la examiner.';return T}
  if(fat){T.kg=W?rnd(kg*0.9):T.kg;T.reps=lo;T.why=FW||'Semaine allégée : tes dernières séances étaient trop dures. −10 % et une série en moins pour récupérer.';return T}
+ if(o.pw){T.kg=W?kg:T.kg;T.reps=lo;T.why='Explosif : même nombre de reps, cherche plus de hauteur, de distance ou de vitesse. Arrête la série dès que ça ralentit.';return T}
  if(feel===4||miss>=2){T.kg=W?rnd(kg*(wish==='+'?0.95:0.9)):T.kg;T.reps=lo;T.why='Séance trop dure ou reps manquées : on baisse un peu pour repartir proprement.';return T}
  if(wish==='-'){T.kg=W?(feel>=3?rnd(kg*0.95):kg):T.kg;T.reps=W?lo:Math.max(lo||1,minR);T.why='Tu as demandé plus léger : pas d\'augmentation cette fois.';return T}
  if(!W){if(ps.sec){T.reps=allHi?minR+5:Math.max(lo,minR);T.why=allHi?'Tout tenu : +5 secondes.':'Même durée : tiens-la sur toutes les séries.';return T}
@@ -4357,7 +4447,9 @@ const renderBilan=box=>{const months=[...new Set([...seances().map(x=>x.d.slice(
  $('bm').addEventListener('change',e=>{bMonth=e.target.value;renderBilan(box)})};
 /* ---------- Compte ---------- */
 const CHANGES=[
-['14/12/2026','Nouveau look « noir et volt » : fond noir, boutons jaune fluo, titres façon sport, calendrier plus lisible, guide des hormones assorti et nouvelle icône d\'appli.'],
+['14/12/2026','Objectif musculaire (partie 1) : explosif, force, endurance ou équilibré. Les séances de muscu et de renfo de ton sport changent (sauts et lancers, charges lourdes ou circuits), avec 10 nouveaux exercices animés.'],
+ ['14/12/2026','Option halal dans ton alimentation : sans porc ni alcool, viande halal rappelée dans la liste de courses.'],
+ ['14/12/2026','Nouveau look « noir et volt » : fond noir, boutons jaune fluo, titres façon sport, calendrier plus lisible, guide des hormones assorti et nouvelle icône d\'appli.'],
  ['14/12/2026','Questionnaire : tu choisis jusqu\'à 3 sports (sport 1, sport 2, sport 3), chacun avec son nombre de séances par semaine.'],
 ['14/12/2026','Liste de courses de la semaine, rangée par rayon, à cocher au magasin, à copier ou partager.'],
 ['14/12/2026','Séance du jour propre à chaque sport (rounds, allure, randori, voies…), effort ressenti et charge de la semaine tous sports confondus, score de forme du matin qui allège la séance si besoin.'],
