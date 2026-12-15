@@ -2371,6 +2371,159 @@ span.hint.fx-cl.fx-op{display:block}
 .go.pdf-go,.crs-act .go.pdf-go{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:var(--on-acc,#0c0d0f);border:0;font-weight:800;font-size:16px;padding:13px 20px;border-radius:14px;min-height:50px;text-align:left;box-shadow:0 6px 18px rgba(200,240,60,.18)}
 .go.pdf-go .fxi{width:22px;height:22px;flex:none}
 .go.pdf-go:hover{filter:brightness(1.06)}
+/* ===== Explications animées (anim.js) : flèches, couleurs, code couleur ===== */
+.ax{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border:1px solid var(--line,#2c2d2f);border-radius:20px;padding:18px 16px 16px;margin:10px 0 8px}
+.ax .ax-k{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.ax .ax-k .fxi{width:18px;height:18px;flex:none}
+.ax-lines{display:grid;gap:8px;margin-top:16px}
+.ax-lines p{position:relative;margin:0;padding-left:20px;font-size:16px;line-height:1.42}
+.ax-lines p>i{position:absolute;left:0;top:.45em;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.ax-lines b{color:#fff}
+.ax i.red{background:#e5484d}.ax i.or,.ax i.pl,.ax i.kg{background:var(--lh,#ff9f1c)}.ax i.ok{background:var(--ok)}.ax i.k,.ax i.s{background:var(--acc)}.ax i.r{background:#6b7079}.ax i.per{background:var(--e2,#ff4f8b)}
+.ax-ar{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ax [pathLength]{stroke-dasharray:1;stroke-dashoffset:0}
+.ax-leg{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;margin:12px 0 0;padding:0;font-size:12.5px;color:var(--mut,#9a9ea6)}
+.ax-leg li{display:flex;align-items:center;gap:6px}.ax-leg li b{color:#dedfe0}
+.ax-leg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.ax-leg i.cutd{background:repeating-linear-gradient(135deg,#555 0 2px,#bbb 2px 4px)}
+@keyframes axGrow{from{transform:scaleX(0)}to{transform:none}}
+@keyframes axGrowY{from{transform:scaleY(0)}to{transform:none}}
+@keyframes axPop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes axDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes axFade{from{opacity:0}to{opacity:1}}
+@keyframes axFill{from{background:transparent;transform:scale(.6)}to{background:var(--acc);transform:none}}
+@keyframes axLight{from{opacity:.15;box-shadow:none}to{opacity:1}}
+@keyframes axPulse{0%,100%{box-shadow:0 0 10px 1px rgba(229,72,77,.4)}50%{box-shadow:0 0 24px 7px rgba(229,72,77,.75)}}
+@keyframes axBob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@keyframes axDot{0%{left:0}45%,55%{left:calc(50% - 6px)}100%{left:calc(100% - 12px)}}
+/* calories */
+.ax-rows{display:grid;gap:6px}
+.ax-row{display:grid;grid-template-columns:84px 1fr 58px;align-items:center;gap:10px}
+.ax-lab{font-size:13px;color:var(--mut,#9a9ea6);font-weight:700}
+.ax-val{font-size:18px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}.ax-val.acc{color:var(--acc)}
+.ax-bar{position:relative;height:28px;border-radius:8px;background:rgba(255,255,255,.05);overflow:hidden}
+.ax-seg{position:absolute;top:0;bottom:0;transform-origin:left;box-shadow:inset -2px 0 0 rgba(15,16,19,.9)}
+.ax-cut{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(15,16,19,.9) 0 4px,rgba(255,255,255,.28) 4px 7px)}
+.ax-gap{position:absolute;top:0;bottom:0;border-left:2px solid #e5484d;background:repeating-linear-gradient(135deg,rgba(229,72,77,.85) 0 5px,rgba(229,72,77,.3) 5px 10px)}
+.ax-gap.or{border-color:#ff9f1c;background:repeating-linear-gradient(135deg,rgba(255,159,28,.85) 0 5px,rgba(255,159,28,.3) 5px 10px)}
+.ax-mid{display:flex;align-items:center;gap:8px;padding-left:94px;font-size:14.5px;color:#ff7b7f}.ax-mid.or{color:#ffb35c}.ax-mid.ok{color:var(--acc)}
+.ax-mid b{color:inherit}
+.ax.in .ax-seg{animation:axGrow .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*.2s)}
+.ax.in .ax-cut,.ax.in .ax-gap{animation:axFade .5s ease both;animation-delay:1.3s}
+.ax.in .ax-mid .ax-ar{animation:axBob 1.6s ease-in-out 2s infinite}
+.ax.in .ax-mid .ax-ar path{animation:axDraw .6s ease both;animation-delay:1s}
+/* macros */
+.ax-stack{display:flex;height:32px;border-radius:10px;overflow:hidden;gap:2px;background:rgba(255,255,255,.05)}
+.ax-sg{display:flex;align-items:center;justify-content:center;transform-origin:left;font-style:normal}
+.ax-sg b{width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.3);color:#fff;font-size:12px;display:grid;place-items:center}
+.ax.in .ax-sg{animation:axGrow .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.55s)}
+.ax-steps{display:grid;gap:2px;margin-top:14px}
+.ax-st{display:grid;grid-template-columns:auto auto 1fr;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.035);border-left:4px solid var(--c)}
+.ax-n{width:24px;height:24px;border-radius:50%;background:var(--c);color:#0c0d0f;font-weight:800;display:grid;place-items:center;font-size:13px}
+.ax-st .ax-ic .fxi{width:24px;height:24px;color:var(--c)}
+.ax-st b{display:block;font-size:15px}.ax-st .ax-big{font-size:21px;font-weight:800;color:var(--c)}.ax-st small{display:block;font-size:12.5px;color:var(--mut,#9a9ea6)}
+.ax-dn{justify-self:center;color:#8b8f96;width:18px;height:18px}
+.ax.in .ax-st{animation:axPop .5s ease both;animation-delay:calc(var(--i)*.55s + .2s)}
+.ax-tot{margin:12px 0 0;font-size:14px;color:var(--mut,#9a9ea6)}.ax-tot b{color:#fff}
+/* semaine */
+.ax-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:160px;align-items:end}
+.ax-wd{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.ax-wv{font-size:10px;color:var(--mut,#9a9ea6);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ax-wb{display:block;width:100%;max-width:36px;border-radius:8px 8px 4px 4px;transform-origin:bottom}
+.ax-wd.today .ax-wb{outline:2px solid #fff;outline-offset:2px}
+.ax-wl{font-weight:800;font-size:13px;position:relative}
+.ax-wl .per{position:absolute;top:-2px;right:-9px;width:7px;height:7px;border-radius:50%;background:var(--e2,#ff4f8b)}
+.ax.in .ax-wb{animation:axGrowY .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.09s)}
+.ax.in .ax-wv{animation:axFade .4s ease both;animation-delay:calc(var(--i)*.09s + .5s)}
+/* cru -> cuit */
+.ax-raw{display:grid;gap:10px}
+.ax-rw{display:grid;grid-template-columns:1fr 62px 1fr;align-items:center;gap:6px}
+.ax-rc{position:relative;display:flex;flex-direction:column;justify-content:center;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.05);overflow:hidden;min-height:52px}
+.ax-rc b{position:relative;font-size:17px}.ax-rc small{position:relative;font-size:12px;color:var(--mut,#9a9ea6)}
+.ax-rc .ax-ic{position:absolute;right:8px;top:8px;color:var(--c);opacity:.6}.ax-rc .ax-ic .fxi{width:18px;height:18px}
+.ax-rc.out{background:transparent;border:1px solid var(--c)}
+.ax-rb{position:absolute;left:0;top:0;bottom:0;background:var(--c);opacity:.25;transform-origin:left}
+.ax-rarr{display:flex;flex-direction:column;align-items:center;color:var(--c);font-weight:800;font-size:12.5px}
+.ax-rarr svg{width:56px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ax-rarr em{font-style:normal}
+.ax.in .ax-rw{animation:axPop .5s ease both;animation-delay:calc(var(--i)*.35s)}
+.ax.in .ax-rarr path{animation:axDraw .6s ease both;animation-delay:calc(var(--i)*.35s + .3s)}
+.ax.in .ax-rb{animation:axGrow .8s ease both;animation-delay:calc(var(--i)*.35s + .6s)}
+/* niveau */
+.ax-tl{list-style:none;margin:0;padding:0;display:grid;gap:12px;position:relative}
+.ax-tl::before{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:linear-gradient(var(--lh,#ff9f1c),var(--acc),var(--w,#7aa7ff),var(--pg,#b07cf0));transform-origin:top}
+.ax-tl li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;position:relative}
+.ax-tl .ax-ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#15171a;border:2px solid var(--c);color:var(--c)}
+.ax-tl .ax-ic .fxi{width:20px;height:20px}
+.ax-tl b{display:block;font-size:15.5px}.ax-tl small{display:block;color:var(--mut,#9a9ea6);font-size:13px}
+.ax.in .ax-tl::before{animation:axGrowY 1.3s ease both}
+.ax.in .ax-tl li{animation:axPop .45s ease both;animation-delay:calc(var(--i)*.3s)}
+.ax-rir{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line,#2c2d2f)}
+.ax-rt{margin:0 0 8px;font-size:13px;color:var(--mut,#9a9ea6);font-weight:700}
+.ax-dots{display:flex;gap:6px;flex-wrap:wrap}
+.ax-dots i{width:20px;height:20px;border-radius:50%;border:2px solid var(--acc)}
+.ax-dots i.on{background:var(--acc)}
+.ax-dots i.res{border-style:dashed;border-color:#8b8f96}
+.ax.in .ax-dots i.on{animation:axFill .3s ease both;animation-delay:calc(var(--i)*.12s + .5s)}
+.ax.in .ax-dots i.res{animation:axPop .4s ease both;animation-delay:calc(var(--i)*.12s + .7s)}
+.ax-rl{display:flex;justify-content:space-between;margin:8px 0 0;font-size:13px;font-weight:700}.ax-rl .on{color:var(--acc)}.ax-rl .res{color:#b9bcc2}
+/* charges */
+.ax-fm{display:flex;align-items:center;gap:6px}
+.ax-fb{flex:1 1 0;padding:10px 8px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line,#2c2d2f);text-align:center}
+.ax-fb small{display:block;font-size:11.5px;color:var(--mut,#9a9ea6);margin-bottom:2px}.ax-fb b{font-size:17px}
+.ax-fb.acc{border-color:var(--acc)}.ax-fb.acc b{color:var(--acc)}
+.ax-fm .ax-ar{flex:none;color:var(--acc);width:20px;height:20px}
+.ax.in .ax-fb{animation:axPop .45s ease both;animation-delay:calc(var(--i)*.45s)}
+.ax.in .ax-fm .ax-ar path{animation:axDraw .45s ease both;animation-delay:.4s}
+@media (max-width:560px){.ax-fm{flex-direction:column;align-items:stretch}.ax-fm .ax-ar{transform:rotate(90deg);align-self:center}}
+/* progresser */
+.ax-stairs{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;height:180px;align-items:end}
+.ax-sc{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ax-sl{font-size:12px;font-weight:800;margin-bottom:4px;line-height:1.2;text-align:center;white-space:nowrap}.ax-sl.rp{color:var(--acc)}.ax-sl.kgp{color:var(--lh,#ff9f1c)}
+.ax-sb{display:block;border-radius:8px 8px 3px 3px;transform-origin:bottom}.ax-sb.rp{background:var(--acc)}.ax-sb.kgp{background:var(--lh,#ff9f1c)}
+.ax-sc small{font-size:11px;color:var(--mut,#9a9ea6);margin-top:5px}
+.ax-up{position:absolute;left:0;top:0;width:100%;height:calc(100% - 26px);fill:none;stroke:#fff;stroke-width:2;opacity:.55;pointer-events:none;vector-effect:non-scaling-stroke}
+.ax-up path{vector-effect:non-scaling-stroke}
+.ax.in .ax-sb{animation:axGrowY .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.4s)}
+.ax.in .ax-sl{animation:axPop .4s ease both;animation-delay:calc(var(--i)*.4s + .35s)}
+.ax.in .ax-up path{animation:axDraw 1.4s ease both;animation-delay:.3s}
+/* sécurité */
+.ax-feu{display:grid;gap:10px}
+.ax-fl{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.035)}
+.ax-fl>i{width:34px;height:34px;border-radius:50%;justify-self:center;background:var(--c);box-shadow:0 0 14px 2px var(--c)}
+.ax-fl.g{--c:hsl(142 62% 48%)}.ax-fl.o{--c:hsl(35 100% 56%)}.ax-fl.r{--c:hsl(358 75% 59%)}
+.ax-fl b{display:block;font-size:15.5px;color:var(--c)}.ax-fl small{display:block;font-size:13.5px;color:#c4c7cc;margin-top:2px;line-height:1.35}
+.ax.in .ax-fl{animation:axPop .45s ease both;animation-delay:calc(var(--i)*.4s)}
+.ax.in .ax-fl>i{animation:axLight .6s ease both;animation-delay:calc(var(--i)*.4s + .15s)}
+.ax.in .ax-fl.r>i{animation:axLight .6s ease .95s both,axPulse 2.4s ease-in-out 1.8s infinite}
+/* hormones : à retenir */
+.ax.ax-foot{background:transparent;border:0;padding:0;margin:6px 0 4px}
+.ax-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ax-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-weight:700;font-size:14.5px}
+.ax-chip .fxi{width:18px;height:18px;flex:none;color:var(--acc)}
+.ax.in .ax-chip{animation:axPop .4s ease both;animation-delay:calc(var(--i)*.12s)}
+.ax-alarm{display:flex;gap:8px;align-items:center;margin:12px 0 0;color:#ff8a8d;font-size:14.5px}.ax-alarm .fxi{width:18px;height:18px;flex:none}.ax-alarm b{color:inherit}
+/* guide : avant, pendant, après */
+.ax-time{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
+.ax-tline{position:absolute;left:16%;right:16%;top:22px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--g),var(--w,#7aa7ff),var(--p))}
+.ax-tdot{position:absolute;top:-5px;left:0;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff}
+.ax-tst{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px}
+.ax-tst .ax-ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#15171a;border:2px solid var(--c);color:var(--c)}
+.ax-tst .ax-ic .fxi{width:22px;height:22px}
+.ax-tst b{font-size:15px;color:var(--c)}.ax-tst small{font-size:12.5px;color:var(--mut,#9a9ea6);line-height:1.3}.ax-tst small.w{color:#fff;font-weight:700}
+.in .ax-tst{animation:axPop .45s ease both;animation-delay:calc(var(--i)*.35s)}
+.in .ax-tdot{animation:axDot 3.4s ease-in-out 1.2s infinite}
+/* « Plus de détails » : rien n'est effacé, c'est replié */
+.ax-all:not(.ax-open)>:not(.ax):not(.ax-btn):not(.hb-h):not(.ax-t):not(.pdf-box){display:none!important}
+.ax-card:not(.ax-open)>:not(h3):not(.ax-keep):not(.ax-btn){display:none!important}
+.ax-card:not(.ax-open)>p.ax-keep,.ax-lp:not(.ax-open){display:-webkit-box;-webkit-line-clamp:4;line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ax-card:not(.ax-open)>ul.ax-keep>li:nth-child(n+3),.ax-card:not(.ax-open)>ol.ax-keep>li:nth-child(n+3){display:none}
+.ax-list:not(.ax-open)>li:nth-child(n+4){display:none}
+.ax-btn{display:inline-flex;align-items:center;gap:6px;margin:4px 0 6px;padding:8px 2px;background:none;border:0;color:var(--acc);font:inherit;font-weight:800;font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.ax-btn .fxi{width:18px;height:18px;transition:transform .25s}
+.ax-btn[aria-expanded="true"] .fxi{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.ax,.ax *,.ax-time *{animation:none!important;transition:none!important}}
+@media print{.ax-all>*,.ax-card>*,.ax-lp,.ax-list>li{display:revert!important;-webkit-line-clamp:unset!important}.ax-btn{display:none!important}}
 
 </style>
 <header class="band hero">
@@ -4376,7 +4529,7 @@ const perTag=dd=>{const q=pdOf(dd.d);if(!(q>=0&&q<5))return '';return `<span cla
   if(mg==='end'&&!a.includes('circ'))a.push('circ');
   return a};
  const exOf=k=>mgEx(k,SX[k].concat(spl.includes(k)?addSp:[]));
- window.PROG={lv,lvl:L.n,home,goal,mg,week:week.map(d=>d.map(x=>({s:x.s,k:x.k||null,t:x.t,c:x.c==null?-1:x.c,id:x.id,v:x.v||null}))),sports:others.map(x=>x.v),sess:Object.fromEntries(uniq.map(k=>[k,{n:SN[k],warm:warm(k),ex:exOf(k).map(lineO)}])),cond:COND.map(c=>({t:c.t,sp:c.sp,v:c.v||null,k:c.k||'gen',fig:c.fig,club:!!c.club,opt:!!c.opt,b:c.b.map(([a,v])=>[a,LV3(v,lv)])}))};
+ window.PROG={lv,lvl:L.n,home,goal,mg,L:{ms:L.ms,mr:L.mr,pct:L.pct,mrest:L.mrest,as:L.as,ar:L.arT||L.ar,arest:L.arest},week:week.map(d=>d.map(x=>({s:x.s,k:x.k||null,t:x.t,c:x.c==null?-1:x.c,id:x.id,v:x.v||null}))),sports:others.map(x=>x.v),sess:Object.fromEntries(uniq.map(k=>[k,{n:SN[k],warm:warm(k),ex:exOf(k).map(lineO)}])),cond:COND.map(c=>({t:c.t,sp:c.sp,v:c.v||null,k:c.k||'gen',fig:c.fig,club:!!c.club,opt:!!c.opt,b:c.b.map(([a,v])=>[a,LV3(v,lv)])}))};
  {let h='';const fams=[...new Set(others.map(x=>x.f))];
   if(others.length&&spec){
    h+=`<h3 style="margin-top:30px;font-size:26px">Ton programme ${esc(others.map(snL).join(' + '))}</h3><p class="mini">Les séances de ton sport, réglées sur ton niveau (${L.n.toLowerCase()}). Elles sont placées dans ton calendrier ; si tu t'entraînes en club, suis ton coach et garde celles-ci pour tes séances seul.</p>`;
@@ -5473,6 +5626,7 @@ const openReset=from=>{window.openSheetHTML(`<p class="kick">Réinitialiser</p><
  go.addEventListener('click',async()=>{go.disabled=true;go.textContent='Effacement…';await resetAll(all_.checked);window.closeSheetX(true);if(location.hash==='#top')route();else location.hash='#top';window.scrollTo({top:0,behavior:'instant'})})};
 $('mreset').addEventListener('click',e=>{closeMenu(false);openReset(burger)});
 const CHANGES=[
+ ['15/12/2026',"Moins de texte, plus d'animations : calories, cibles du jour, semaine de menus, courses, charges, progression, sécurité et hormones s'expliquent en schémas colorés avec 3 lignes courtes. Le texte complet reste là, derrière « Plus de détails »."],
  ['15/12/2026',"Ton dossier en PDF : télécharge ton programme (toutes tes séances, ta semaine, tes 4 semaines de progression) et, à part, ta diète avec tes 4 semaines de menus et tes listes de courses. Boutons dans Mon programme, Ma diète et le menu ☰."],
  ['15/12/2026',"Questionnaire : coche tout ton matériel (salle, haltères ou kettlebell à la maison, élastiques avec leur résistance, parc de street workout, chaussures de running). Tes exercices s'adaptent : goblet squat, tractions au parc, élastique conseillé pour chaque exercice, footing pour le cardio."],
  ['15/12/2026',"Nouveau menu ☰ rangé par catégories (Aujourd'hui, Mes réponses, Alimentation, Sport, Suivi, Guide, Hormones, Compte) : touche une catégorie pour voir ses choix. La page d'accueil s'arrête aux questions ; Ma diète, le Guide, les Hormones et le Programme s'ouvrent avec des boutons d'accès."],
@@ -5620,7 +5774,7 @@ const G={
  lire:{t:"Mode d'emploi",ic:'book-open',keep:['.keys'],short:60,pts:[['layers',"3 [macros] donnent l'énergie : protéines, glucides, lipides."],['badge-check',"Chaque conseil a sa [source] et un badge de fiabilité."],['shield-check',"Un guide éducatif, [pas un avis médical]."]]},
  macros:{t:'Les 3 macros',ic:'layers',vis:'macros'},
  besoins:{t:'Tes besoins chiffrés',ic:'gauge',keep:['.bars'],pts:[['wheat',"Les [glucides] suivent ton volume d'entraînement."],['egg',"Les [protéines] restent assez stables : 1,4 à 2,2 g/kg."],['droplet',"Les [lipides] comblent le reste, sans descendre trop bas."]]},
- timing:{t:'Avant, pendant, après',ic:'clock',pts:[['sunrise',"[Avant] : des glucides 1 à 4 h avant, peu de gras et de fibres."],['timer',"[Pendant] : sous 1 h 15 d'effort, de l'eau suffit."],['utensils',"[Après] : protéines et glucides, sans alcool."],['target',"Le plus important : ton [total de protéines] sur la journée."]]},
+ timing:{t:'Avant, pendant, après',ic:'clock',vis:'timing',pts:[['target',"Le plus important : ton [total de protéines] sur la journée."]]},
  eau:{t:'Eau et caféine',ic:'droplets',keep:['.bars'],pts:[['droplet',"Environ [2 à 2,5 L] d'eau par jour, plus ta sueur."],['trending-down',"Dès [−2 %] de ton poids en eau, la perf baisse."],['coffee',"[Caféine] : effet prouvé, mais 400 mg par jour au maximum."]]},
  corps:{t:'Trop peu, trop : ce qui se passe',ic:'activity',pts:[['battery-low',"Pas assez de [glucides] : fatigue, l'intensité chute."],['biceps-flexed',"Pas assez de [protéines] : moins de muscle réparé."],['triangle-alert',"Pas assez d'[énergie] au total : hormones, os et règles en souffrent."],['scale',"Trop de calories : le surplus est [stocké en gras]."]]},
  frequence:{t:'Quoi manger, et à quel rythme',ic:'calendar-days',pts:[['salad',"Des [légumes] à chaque repas, des légumineuses plusieurs fois par semaine."],['fish',"Du [poisson] 2 fois par semaine, dont 1 gras."],['egg',"Des [protéines] toutes les 3 à 4 h."],['candy',"Sucres ajoutés, sodas, charcuterie : [à limiter]."]]},
@@ -5651,6 +5805,7 @@ const G={
 const ptsHTML=c=>c.pts?`<div class="fx-pts${c.rank?' rank':''}">${c.pts.map(([i,t],k)=>`<div class="fx-pt" style="--i:${k}">${c.rank?`<span class="fx-n">${k+1}</span>`:''}<span class="fx-ic">${ico(i)}</span><p>${K(t)}</p></div>`).join('')}</div>`:'';
 const VIS={
  macros:()=>`<div class="fx-tiles">${[['p','egg','Protéines',4,"[Construisent] le muscle",'fxP'],['g','wheat','Glucides',4,"Le [carburant] de l'effort",'fxC'],['l','droplet','Lipides',9,"Pour tes [hormones] et tes vitamines",'fxL']].map(([k,i,n,kc,t,id],j)=>`<div class="fx-tile" style="--c:var(--${k});--i:${j}"><span class="fx-ic">${ico(i)}</span><b class="fx-tn">${n}</b><span class="fx-big"><span class="fx-cnt">${kc}</span> <small>kcal/g</small></span><p>${K(t)}</p><p class="fx-me" id="${id}"></p></div>`).join('')}</div>`,
+ timing:()=>`<div class="ax-time" role="img" aria-label="Avant, pendant et après la séance"><div class="ax-tline"><i class="ax-tdot"></i></div>${[['sunrise','Avant','1 à 4 h avant','des glucides, peu de gras et de fibres','var(--g)'],['timer','Pendant','moins de 1 h 15','de l\'eau suffit','var(--w,#7aa7ff)'],['utensils','Après','dans les heures qui suivent','protéines + glucides, sans alcool','var(--p)']].map(([i,t,w,s,c],k)=>`<div class="ax-tst" style="--i:${k};--c:${c}"><span class="ax-ic">${ico(i)}</span><b>${t}</b><small class="w">${w}</small><small>${s}</small></div>`).join('')}</div>`,
  day:c=>`<div class="fx-day"><div class="fx-dl">${c.day.map(([h,i,t],k)=>`<div class="fx-dk" style="--i:${k}"><span class="fx-ic">${ico(i)}</span><b>${h}</b><span>${t}</span></div>`).join('')}</div></div>`,
  cycle:()=>{const cl=28,ph=[['Règles','j 1 à 5',1,5,'#e5484d',58],['Folliculaire','j 1 à 13',1,13,'var(--e2)',80],['Ovulation','vers j 14',14,14,'var(--lh)',80],['Lutéale','j 15 à 28',15,28,'var(--pg)',80]];
   const arc=([n,,a,b,col,r],k)=>{const st=(a-1)/cl*100,len=Math.max(1.2,(b-a+1)/cl*100-.8);return `<circle class="arc" cx="100" cy="100" r="${r}" pathLength="100" stroke="${col}" stroke-width="${r===58?12:18}" style="--len:${len.toFixed(2)};--d:${(k*.18).toFixed(2)}s" stroke-dashoffset="${(-st).toFixed(2)}" transform="rotate(-90 100 100)"/>`};
@@ -5670,7 +5825,7 @@ const buildSec=(id,c)=>{const s=$i(id);if(!s)return;const w=s.querySelector(':sc
  [...w.children].filter(x=>x!==h2&&!x.classList.contains('fx-hic')).forEach(x=>{if(keep(x)){x.classList.add('fx-keep','rv');(c.pull||[]).forEach(sel=>x.querySelectorAll(sel).forEach(y=>b.appendChild(y)))}else b.appendChild(x)});
  h2.textContent=c.t;
  const ess=el('div','fx-ess rv',ptsHTML(c)+(c.vis?VIS[c.vis](c):''));h2.after(ess);
- w.append(moreBtn(d,'Lire le détail',rt(b),'rv'),d)};
+ w.append(moreBtn(d,'Plus de détails',rt(b),'rv'),d)};
 
 /* ---------- en haut de la diète : 3 étapes animées + texte court ---------- */
 const trim=(node,shortHTML,label,title,cls='',extra=[])=>{if(!node||node.dataset.fx)return;node.dataset.fx='1';const d=mkDlg(title),b=d.querySelector('.det-b');
@@ -5680,18 +5835,18 @@ const statics=()=>{
  const top=$i('top'),w=top&&top.querySelector(':scope>.wrap');
  if(w&&!w.dataset.fx){w.dataset.fx='1';const h1=w.querySelector('h1');const lead=w.querySelector(':scope>p.lead');
   if(h1)h1.after(el('div','fx-steps rv',[['clipboard-list','Réponds','2 min'],['utensils','Mange','ta diète'],['dumbbell','Bouge','ton programme'],['trending-up','Progresse','ton suivi']].map(([i,t,s],k)=>`<div class="fx-st" style="--i:${k}"><span class="fx-ic">${ico(i)}</span><b>${t}</b><small>${s}</small></div>`).join('<i class="fx-sep" aria-hidden="true"></i>')));
-  trim(lead,"Réponds aux questions : ta [diète], tes [menus] et ton [programme] se calculent tout seuls.",'Comment ça marche ?','Comment ça marche','lead')}
+  trim(lead,"Réponds aux questions : ta [diète], tes [menus] et ton [programme] se calculent tout seuls.",'Plus de détails','Comment ça marche','lead')}
  const mh=[...D.querySelectorAll('#diete h3')].find(h=>/Ton mois de menus/.test(h.textContent));
- if(mh){const p=mh.nextElementSibling;if(p&&p.tagName==='P'&&!p.id)trim(p,"[4 semaines] de menus qui changent chaque jour, calés sur tes séances.",'Comment ils sont calculés','Ton mois de menus','',[$i('mnote')])}
+ if(mh){const p=mh.nextElementSibling;if(p&&p.tagName==='P'&&!p.id)trim(p,"[4 semaines] de menus qui changent chaque jour, calés sur tes séances.",'Plus de détails','Ton mois de menus','',[$i('mnote')])}
  // en-têtes des guides hormones
- [['hz-h',"Ce que font tes hormones, à quelle heure, et comment les aider [sans compléments]."],['hz-f',"Ce que font tes hormones sur 24 h et sur ton [cycle], et comment les aider [sans compléments]."]].forEach(([id,t])=>{const l=D.querySelector('#'+id+' header.hero .lead');if(l)trim(l,t,'En savoir plus','Le guide de tes hormones','lead')});
+ [['hz-h',"Ce que font tes hormones, à quelle heure, et comment les aider [sans compléments]."],['hz-f',"Ce que font tes hormones sur 24 h et sur ton [cycle], et comment les aider [sans compléments]."]].forEach(([id,t])=>{const l=D.querySelector('#'+id+' header.hero .lead');if(l)trim(l,t,'Plus de détails','Le guide de tes hormones','lead')});
  // « À retenir » en bas de page
- const fw=D.querySelector('footer.foot>.wrap');if(fw&&!fw.dataset.fx){fw.dataset.fx='1';const ps=[...fw.children].filter(x=>x.tagName==='P');if(ps.length){const d=mkDlg('À retenir'),b=d.querySelector('.det-b');ps[0].before(el('p','fx-short rv',K("Mange assez, vise tes [protéines], bouge souvent : la [régularité] compte plus que la perfection.")));ps.forEach(x=>b.appendChild(x));fw.append(moreBtn(d,'Lire la suite','','sm'),d)}}
+ const fw=D.querySelector('footer.foot>.wrap');if(fw&&!fw.dataset.fx){fw.dataset.fx='1';const ps=[...fw.children].filter(x=>x.tagName==='P');if(ps.length){const d=mkDlg('À retenir'),b=d.querySelector('.det-b');ps[0].before(el('p','fx-short rv',K("Mange assez, vise tes [protéines], bouge souvent : la [régularité] compte plus que la perfection.")));ps.forEach(x=>b.appendChild(x));fw.append(moreBtn(d,'Plus de détails','','sm'),d)}}
  // Aujourd'hui : une icône par carte
  const ji=$i('jour-in');if(ji&&!ji.dataset.fxo2){ji.dataset.fxo2='1';const JI=[[/séance/i,'dumbbell'],[/cycle/i,'repeat'],[/eau/i,'droplet'],[/pesée/i,'scale'],[/menus/i,'utensils'],[/semaine/i,'chart-column-increasing']];
   const deco=()=>ji.querySelectorAll('.card .jk').forEach(k=>{if(k.querySelector('.fxi'))return;const m=JI.find(([r])=>r.test(k.textContent));if(m){k.insertAdjacentHTML('afterbegin',ico(m[1],'jki'));k.classList.add('fx-jk')}});
   deco();new MutationObserver(deco).observe(ji,{childList:true})}
- const ch=$i('courses-h');if(ch){const p=ch.nextElementSibling;if(p&&p.tagName==='P'&&!p.id)trim(p,"Tout pour [une semaine], rangé par rayon. Coche au magasin.",'Détails','Ta liste de courses')}
+ const ch=$i('courses-h');if(ch){const p=ch.nextElementSibling;if(p&&p.tagName==='P'&&!p.id)trim(p,"Tout pour [une semaine], rangé par rayon. Coche au magasin.",'Plus de détails','Ta liste de courses')}
 };
 
 /* ---------- parties qui se recalculent : cartes résumées, sources repliées ---------- */
@@ -5704,7 +5859,7 @@ const compact=(card,o={})=>{if(!card||!card.isConnected)return;let d=card.queryS
  if(!d){const txt=[...card.children].filter(x=>x!==h3&&!x.matches('.src')).reduce((a,x)=>a+x.textContent.trim().length,0);if(txt<(o.min||240))return;
   const kp=x=>(o.keep||[]).some(sel=>x.matches(sel));
   d=mkDlg(h3?h3.textContent.trim():'En savoir plus');const b=d.querySelector('.det-b');[...card.children].filter(x=>x!==h3&&!kp(x)).forEach(x=>b.appendChild(x));
-  const tz=el('div','fx-tz');if(h3)h3.after(tz);else card.prepend(tz);card.append(moreBtn(d,o.label||'Lire la suite','','sm'),d);card.classList.add('fx-cmp')}
+  const tz=el('div','fx-tz');if(h3)h3.after(tz);else card.prepend(tz);card.append(moreBtn(d,o.label||'Plus de détails','','sm'),d);card.classList.add('fx-cmp')}
  const tz=card.querySelector(':scope>.fx-tz');if(tz)tz.innerHTML=o.tz||teaser(d.querySelector('.det-b'))};
 const clampAll=root=>{root.querySelectorAll('p.src,.hint').forEach(p=>{if(p.dataset.fxc||p.closest('dialog.det'))return;p.dataset.fxc='1';if(p.textContent.trim().length<(p.classList.contains('hint')?95:120))return;
  p.classList.add('fx-cl');p.tabIndex=0;p.setAttribute('role','button');p.setAttribute('aria-expanded','false');p.title='Afficher tout';
@@ -6072,8 +6227,8 @@ D.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[hre
 
 /* ---------- Boutons dans Mon programme et Ma diète ---------- */
 const LAB={prog:'Télécharge ton programme ici',diete:'Télécharge ton menu et tes courses ici'};
-const btn=k=>{const ico=window.FX&&window.FX.ico?window.FX.ico:()=>'';return`<div class="pdf-box"><button type="button" class="go pdf-go" data-pdf="${k}">${ico('file-down')}<span>${LAB[k]}</span></button><small>Le PDF arrive directement sur ton téléphone ou ton ordinateur.</small></div>`};
-const put=(sel,k,where)=>{const t=D.querySelector(sel);if(!t)return;const prev=where==='in'?t.firstElementChild:where==='before'?t.previousElementSibling:t.nextElementSibling;if(prev&&prev.classList&&prev.classList.contains('pdf-box'))return;t.insertAdjacentHTML(where==='in'?'afterbegin':where==='before'?'beforebegin':'afterend',btn(k))};
+const btn=(k,ht)=>{const ico=window.FX&&window.FX.ico?window.FX.ico:()=>'';return`<div class="pdf-box${ht?' ht':''}"><button type="button" class="go pdf-go" data-pdf="${k}">${ico('file-down')}<span>${LAB[k]}</span></button><small>Le PDF arrive directement sur ton téléphone ou ton ordinateur.</small></div>`};
+const put=(sel,k,where)=>{const t=D.querySelector(sel);if(!t)return;const prev=where==='in'?t.firstElementChild:where==='before'?t.previousElementSibling:t.nextElementSibling;if(prev&&prev.classList&&prev.classList.contains('pdf-box'))return;t.insertAdjacentHTML(where==='in'?'afterbegin':where==='before'?'beforebegin':'afterend',btn(k,where==='before'))};
 const inject=()=>{
  put('#programme .hub-tiles','prog','before');
  put('#diete .hub-tiles','diete','before');
@@ -6082,6 +6237,180 @@ const inject=()=>{
 const prev=window.FX_AFTER;window.FX_AFTER=function(){if(prev)prev.apply(this,arguments);try{inject()}catch(e){console.error(e)}};
 inject();
 window.PDFX={progPDF,dietPDF,make,enc,wrap};
+})();
+</script>
+<script>
+/* Explications animées : flèches, couleurs et code couleur, avec 3 ou 4 lignes courtes.
+   Le texte d'origine n'est jamais supprimé : il reste dans la page, replié sous « Plus de détails ». */
+(()=>{'use strict';
+const D=document,$i=id=>D.getElementById(id);
+const FX=window.FX||{};const ico=FX.ico||(()=>''),esc=FX.esc||(s=>String(s)),K=FX.K||(s=>s);
+const fmt=n=>Math.round(n).toLocaleString('fr-FR');
+const f1=n=>(Math.round(n*10)/10).toLocaleString('fr-FR');
+const r25=x=>Math.round(x/2.5)*2.5;
+const num=s=>{const m=String(s==null?'':s).replace(/[  \s]/g,'').replace('−','-').replace(',','.').match(/-?\d+(\.\d+)?/);return m?+m[0]:null};
+const txt=e=>e?e.textContent.replace(/\s+/g,' ').trim():'';
+const words=e=>txt(e).split(' ').filter(Boolean).length;
+const OPEN=new Set();
+
+/* ---------- « Plus de détails » : replie sans rien effacer ---------- */
+const foldBtn=(host,key,ins,label)=>{let b=host.__axb;if(b&&b.isConnected)return b;b=D.createElement('button');b.type='button';b.className='ax-btn';host.__axb=b;
+ const set=on=>{host.classList.toggle('ax-open',on);b.setAttribute('aria-expanded',String(on));b.innerHTML=`<span>${on?'Moins de détails':(label||'Plus de détails')}</span>${ico('chevron-down')}`};
+ b.addEventListener('click',()=>{const on=!host.classList.contains('ax-open');if(on)OPEN.add(key);else OPEN.delete(key);set(on);if(on&&FX.scan)FX.scan()});
+ set(OPEN.has(key));ins(b);return b};
+
+/* ---------- 1. Calories : ce que tu dépenses, ce que tu manges, l'écart ---------- */
+const calHTML=()=>{const B=window.BAL;const lis=[...D.querySelectorAll('#eleg>li')];if(!B||lis.length<3)return null;
+ const parts=lis.map(li=>{const dot=li.querySelector('.dot'),b=li.querySelector('b');const lab=[...li.childNodes].filter(n=>n.nodeType===3).map(n=>n.data).join('').trim();return{lab,v:b?num(b.textContent):null,c:dot?dot.style.background:''}}).filter(x=>x.lab&&x.v!=null);
+ const pos=parts.filter(x=>x.v>0),neg=parts.filter(x=>x.v<0);if(!pos.length)return null;
+ const gross=pos.reduce((a,x)=>a+x.v,0),tdee=B.tdee,kc=B.kc,gap=kc-tdee,max=Math.max(gross,tdee,kc);const W=v=>(Math.max(0,v)/max*100).toFixed(2)+'%';
+ let x0=0;const segs=pos.map((p,i)=>{const s=`<i class="ax-seg" style="left:${W(x0)};width:${W(p.v)};background:${p.c||'var(--acc)'};--i:${i}"></i>`;x0+=p.v;return s}).join('');
+ const cut=gross>tdee?`<i class="ax-cut" style="left:${W(tdee)};width:${W(gross-tdee)}"></i>`:'';
+ const def=gap<=-5,sur=gap>=5,gcls=def?'red':sur?'or':'ok';
+ const gapBar=Math.abs(gap)>=5?`<i class="ax-gap ${gcls}" style="left:${W(Math.min(kc,tdee))};width:${W(Math.abs(gap))}"></i>`:'';
+ const rest=pos[0],move=gross-rest.v+(neg.reduce((a,x)=>a+x.v,0));
+ const h=`<p class="ax-k">${ico('flame')}Ta journée en calories</p>
+ <div class="ax-rows">
+  <div class="ax-row"><span class="ax-lab">Tu dépenses</span><div class="ax-bar">${segs}${cut}</div><b class="ax-val">${fmt(tdee)}</b></div>
+  <div class="ax-mid ${gcls}"><svg viewBox="0 0 24 24" class="ax-ar" aria-hidden="true"><path pathLength="1" d="M12 3v16M6 13l6 6 6-6"/></svg><span>${def?`<b>−${fmt(-gap)} kcal</b> : ton déficit`:sur?`<b>+${fmt(gap)} kcal</b> : ton surplus`:'<b>Même total</b> : poids stable'}</span></div>
+  <div class="ax-row"><span class="ax-lab">Tu manges</span><div class="ax-bar"><i class="ax-seg" style="left:0;width:${W(kc)};background:var(--acc);--i:${pos.length+1}"></i>${gapBar}</div><b class="ax-val acc">${fmt(kc)}</b></div>
+ </div>
+ <ul class="ax-leg">${pos.map(p=>`<li><i style="background:${p.c||'var(--acc)'}"></i>${esc(p.lab.replace(/\s*\(.*\)$/,''))} <b>${fmt(p.v)}</b></li>`).join('')}${neg.map(p=>`<li><i class="cutd"></i>${esc(p.lab.replace(/\s*\(.*\)$/,''))} <b>${fmt(p.v)}</b></li>`).join('')}</ul>
+ <div class="ax-lines">
+  <p><i style="background:${rest.c||'var(--acc)'}"></i>Au repos, ton corps brûle déjà <b>${fmt(rest.v)} kcal</b>.</p>
+  <p><i style="background:var(--w,#7aa7ff)"></i>Bouger en ajoute environ <b>${fmt(Math.max(0,move))} kcal</b>.</p>
+  <p><i class="${gcls}"></i>${def?`Tu manges <b>${fmt(-gap)} kcal de moins</b> : ton corps puise dans son gras.`:sur?`Tu manges <b>${fmt(gap)} kcal de plus</b> : de quoi construire du muscle.`:'Tu manges <b>autant que tu dépenses</b>.'}</p>
+ </div>`;
+ return{h,sig:[tdee,kc,gross].map(Math.round).join('|'),cls:'ax-cal'}};
+
+/* ---------- 2. Cibles : protéines d'abord, lipides ensuite, glucides = le reste ---------- */
+const macHTML=()=>{const t=$i('tgt');if(!t)return null;const R={};
+ t.querySelectorAll('tr').forEach(tr=>{const c=[...tr.children].map(txt);if(!c.length)return;const k=/^Prot/i.test(c[0])?'p':/^Gluc/i.test(c[0])?'g':/^Lipi/i.test(c[0])?'l':/^Éner|^Ener/i.test(c[0])?'e':null;if(k)R[k]={g:num(c[1]),kg:c[2]||''}});
+ if(!R.p||!R.g||!R.l)return null;const kp=R.p.g*4,kl=R.l.g*9,kg=R.g.g*4,tot=kp+kl+kg;const W=v=>(v/tot*100).toFixed(2)+'%';
+ const st=[['p','egg',"Protéines d'abord",R.p,'pour garder et construire le muscle'],['l','droplet','Lipides ensuite',R.l,'jamais trop bas, pour tes hormones'],['g','wheat','Glucides : le reste',R.g,"le carburant de tes séances"]];
+ const h=`<p class="ax-k">${ico('target')}Comment on remplit ta journée</p>
+ <div class="ax-stack" role="img" aria-label="Protéines ${fmt(R.p.g)} g, lipides ${fmt(R.l.g)} g, glucides ${fmt(R.g.g)} g">
+  <i class="ax-sg" style="width:${W(kp)};background:var(--p);--i:0"><b>1</b></i><i class="ax-sg" style="width:${W(kl)};background:var(--l);--i:1"><b>2</b></i><i class="ax-sg" style="width:${W(kg)};background:var(--g);--i:2"><b>3</b></i>
+ </div>
+ <div class="ax-steps">${st.map(([k,ic,n,v,s],i)=>`<div class="ax-st" style="--c:var(--${k});--i:${i}"><span class="ax-n">${i+1}</span><span class="ax-ic">${ico(ic)}</span><div><b>${n}</b><span class="ax-big"><span class="fx-cnt">${fmt(v.g)}</span> g</span><small>${esc(v.kg)}${v.kg?' · ':''}${s}</small></div></div>`).join(`<svg viewBox="0 0 24 24" class="ax-ar ax-dn" aria-hidden="true"><path pathLength="1" d="M12 4v14M7 13l5 5 5-5"/></svg>`)}</div>
+ ${R.e?`<p class="ax-tot">Total : <b>${fmt(R.e.g)} kcal</b> par jour</p>`:''}`;
+ return{h,sig:[R.p.g,R.l.g,R.g.g].join('|'),cls:'ax-mac'}};
+
+/* ---------- 3. Menus : les jours de séance ont plus de féculents ---------- */
+const weekHTML=()=>{if(!window.MENU_WEEK||!window.MENU_DAY)return null;const W=MENU_WEEK();if(!W||!W.length)return null;
+ const L=W.map(x=>{const m=MENU_DAY(x.d)||{};return{...x,k:m.target||m.kc||0}});const ks=L.map(x=>x.k),mx=Math.max(...ks),mn=Math.min(...ks);
+ const hh=k=>mx-mn<20?70:35+(k-mn)/(mx-mn)*60;const DL=['L','M','M','J','V','S','D'];
+ const anyS=L.some(x=>x.ses),anyP=L.some(x=>x.pl);
+ const sK=L.filter(x=>x.ses&&!x.pl).map(x=>x.k),rK=L.filter(x=>!x.ses&&!x.pl).map(x=>x.k);const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
+ const h=`<p class="ax-k">${ico('calendar-days')}Ta semaine en un coup d'œil</p>
+ <div class="ax-wk">${L.map((x,i)=>`<div class="ax-wd${x.today?' today':''}" style="--i:${i}"><span class="ax-wv">${fmt(x.k)}</span><i class="ax-wb ${x.pl?'pl':x.ses?'s':'r'}" style="height:${hh(x.k).toFixed(0)}%"></i><span class="ax-wl">${DL[x.wd]||''}${x.per?'<em class="per" title="Règles"></em>':''}</span></div>`).join('')}</div>
+ <ul class="ax-leg"><li><i class="s"></i>Séance</li><li><i class="r"></i>Repos</li>${anyP?'<li><i class="pl"></i>Repas plaisir</li>':''}${L.some(x=>x.per)?'<li><i class="per"></i>Règles</li>':''}</ul>
+ <div class="ax-lines">${anyS?`<p><i class="s"></i>Jour de <b>séance</b> : plus de féculents${sK.length?` (≈ ${fmt(avg(sK))} kcal)`:''}.</p><p><i class="r"></i>Jour de <b>repos</b> : un peu moins${rK.length?` (≈ ${fmt(avg(rK))} kcal)`:''}.</p>`:'<p><i class="r"></i>Pas de séance : le même apport chaque jour.</p>'}<p><i class="k"></i>Le reste de l'assiette <b>ne change pas</b>.</p></div>`;
+ return{h,sig:L.map(x=>Math.round(x.k)+(x.ses?'s':'')+(x.pl?'p':'')).join(','),cls:'ax-week'}};
+
+/* ---------- 4. Courses : poids à acheter, poids cuits ---------- */
+const rawHTML=()=>{const R=[['wheat','Riz sec',100,'Riz cuit',280,'×2,8','var(--g)'],['wheat','Pâtes sèches',100,'Pâtes cuites',250,'×2,5','var(--g)'],['beef','Poulet cru',130,'Poulet cuit',100,'−25 %','var(--p)']];
+ const h=`<p class="ax-k">${ico('shopping-cart')}Pourquoi les poids changent</p>
+ <div class="ax-raw">${R.map(([ic,a,ga,b,gb,f,c],i)=>`<div class="ax-rw" style="--i:${i};--c:${c}"><div class="ax-rc"><span class="ax-ic">${ico(ic)}</span><b>${ga} g</b><small>${a}</small></div><div class="ax-rarr"><svg viewBox="0 0 60 16" aria-hidden="true"><path pathLength="1" d="M2 8h52M48 3l6 5-6 5"/></svg><em>${f}</em></div><div class="ax-rc out"><i class="ax-rb" style="width:${(gb/280*100).toFixed(0)}%"></i><b>${gb} g</b><small>${b}</small></div></div>`).join('')}</div>
+ <div class="ax-lines"><p><i class="k"></i>Ta liste donne les poids <b>à acheter</b> (sec ou cru).</p><p><i style="background:var(--g)"></i>Tes menus donnent les poids <b>cuits</b>.</p></div>`;
+ return{h,sig:'raw1',cls:'ax-rawc'}};
+
+/* ---------- 5. Mon niveau : la séance type et les reps en réserve ---------- */
+const lvlHTML=()=>{const P=window.PROG;if(!P||!P.L)return null;const L=P.L;
+ const per=(([...D.querySelectorAll('#plvl li')].map(txt).find(t=>/Séances de muscu/i.test(t))||'').split(':')[1]||'').replace(/\.$/,'').trim();
+ const T=[['flame','Échauffement','5 à 10 min de cardio léger','var(--lh)'],['dumbbell','Gros mouvements',`${L.ms} × ${L.mr} · ≈ ${Math.round(L.pct*100)} % du max · repos ${L.mrest}`,'var(--acc)'],['biceps-flexed','Complémentaires',`${L.as} × ${L.ar} · repos ${L.arest}`,'var(--w,#7aa7ff)'],['timer','Chaque rep','descente lente 2 à 3 s, montée dynamique','var(--pg)']];
+ const n=Math.min(14,(+L.mr||8)+2),dots=Array.from({length:n},(_,i)=>`<i class="${i>=n-2?'res':'on'}" style="--i:${i}"></i>`).join('');
+ const h=`<p class="ax-k">${ico('gauge')}Ta séance type · ${esc(P.lvl||'')}</p>
+ <ol class="ax-tl">${T.map(([ic,t,s,c],i)=>`<li style="--i:${i};--c:${c}"><span class="ax-ic">${ico(ic)}</span><div><b>${t}</b><small>${esc(s)}</small></div></li>`).join('')}</ol>
+ <div class="ax-rir"><p class="ax-rt">Une série de ${L.mr} reps</p><div class="ax-dots">${dots}</div><p class="ax-rl"><span class="on">${L.mr} faites</span><span class="res">2 en réserve</span></p></div>
+ <div class="ax-lines"><p><i class="k"></i>Arrête chaque série <b>2 reps avant l'échec</b>.</p>${per?`<p><i style="background:var(--acc)"></i><b>${esc(per)} séances</b> de muscu par semaine.</p>`:''}</div>`;
+ return{h,sig:[L.ms,L.mr,L.pct,L.as,L.ar,P.lvl,per].join('|'),cls:'ax-lvl'}};
+
+/* ---------- 6. Mes charges : une série notée devient ta charge de travail ---------- */
+const chgHTML=()=>{const P=window.PROG;const pct=P&&P.L?P.L.pct:.725;const RM=window.SESS_RM||{};const NM={sq:'Squat',bp:'Développé couché',dl:'Soulevé de terre'};
+ const k=['sq','bp','dl'].find(x=>RM[x]&&RM[x].w>0&&RM[x].r>0);const ex=!k;const w=k?RM[k].w:60,r=k?RM[k].r:8,m=k&&RM[k].m?RM[k].m:w*(1+r/30),wk=r25(m*pct);
+ const h=`<p class="ax-k">${ico('chart-column-increasing')}${ex?'Comment se calculent tes charges (exemple)':'Ta charge de travail · '+NM[k]}</p>
+ <div class="ax-fm">
+  <div class="ax-fb" style="--i:0"><small>Tu notes une série</small><b>${f1(w)} kg × ${r}</b></div>
+  <svg viewBox="0 0 24 24" class="ax-ar" aria-hidden="true"><path pathLength="1" d="M4 12h15M13 6l6 6-6 6"/></svg>
+  <div class="ax-fb" style="--i:1"><small>Ton max estimé</small><b>≈ ${f1(r25(m))} kg</b></div>
+  <svg viewBox="0 0 24 24" class="ax-ar" aria-hidden="true"><path pathLength="1" d="M4 12h15M13 6l6 6-6 6"/></svg>
+  <div class="ax-fb acc" style="--i:2"><small>Tes séries à ${Math.round(pct*100)} %</small><b>≈ ${f1(wk)} kg</b></div>
+ </div>
+ <div class="ax-lines"><p><i class="k"></i>${ex?"Pas encore de série notée : tes séances disent <b>« à l'effort »</b>.":'Calculé avec ta dernière série notée.'}</p><p><i style="background:var(--acc)"></i>Note tes séances : <b>tout se calcule seul</b>.</p></div>`;
+ return{h,sig:[w,r,pct,ex].join('|'),cls:'ax-chg'}};
+
+/* ---------- 7. Progresser : des reps d'abord, puis la charge ---------- */
+const progHTML=()=>{const P=window.PROG;const mr=P&&P.L?+P.L.mr||8:8;
+ const S=[[`${mr} reps`,38,'rp'],[`${mr+1} reps`,52,'rp'],[`${mr+2} reps`,66,'rp'],[`+2,5 kg<br>${mr} reps`,88,'kgp']];
+ const h=`<p class="ax-k">${ico('trending-up')}La règle pour progresser</p>
+ <div class="ax-stairs">${S.map(([t,hh,c],i)=>`<div class="ax-sc" style="--i:${i}"><span class="ax-sl ${c}">${t}</span><i class="ax-sb ${c}" style="height:${hh}%"></i><small>Séance ${i+1}</small></div>`).join('')}</div>
+ <div class="ax-lines"><p><i class="k"></i>Ajoute <b>1 rep</b> d'une séance à l'autre.</p><p><i class="kg"></i>1 à 2 reps de trop, 2 fois de suite : <b>+ charge</b> (haut +1 à 2,5 kg, bas +2,5 à 5 kg).</p><p><i class="r"></i>Tu repars en bas, et <b>ça recommence</b>.</p></div>`;
+ return{h,sig:'p'+mr,cls:'ax-prog'}};
+
+/* ---------- 8. Sécurité : le feu tricolore ---------- */
+const safeHTML=()=>{const h=`<p class="ax-k">${ico('shield-check')}Ton feu tricolore</p>
+ <div class="ax-feu">
+  <div class="ax-fl g" style="--i:0"><i></i><div><b>Vert : vas-y</b><small>Échauffé 5 à 10 min, technique propre, 2 reps en réserve.</small></div></div>
+  <div class="ax-fl o" style="--i:1"><i></i><div><b>Orange : allège</b><small>La technique se dégrade : baisse la charge.</small></div></div>
+  <div class="ax-fl r" style="--i:2"><i></i><div><b>Rouge : stop et consulte</b><small>Douleur dans la poitrine, malaise, essoufflement anormal, palpitations, douleur articulaire vive.</small></div></div>
+ </div>`;return{h,sig:'feu1',cls:'ax-safe'}};
+
+/* ---------- 9. Hormones : « À retenir » en pastilles ---------- */
+const footHTML=sx=>{const C=sx==='f'?[['utensils','Mange assez'],['bed','Dors 7 h et plus'],['dumbbell','Muscu qui progresse'],['egg','1,4 à 1,6 g/kg de protéines'],['beef','Surveille ton fer'],['repeat','Écoute ton cycle']]:[['bed','Dors 7 h et plus'],['dumbbell','Force, charges qui progressent'],['egg','≈ 1,6 g/kg de protéines'],['droplet','Bon gras et glucides autour des séances'],['scale','Perds ton excès de gras, sans régime extrême']];
+ const h=`<div class="ax-chips">${C.map(([ic,t],i)=>`<span class="ax-chip" style="--i:${i}">${ico(ic)}${esc(t)}</span>`).join('')}</div>${sx==='f'?`<p class="ax-alarm">${ico('triangle-alert')}<span>Des règles qui s'arrêtent : <b>un signal d'alarme</b>, pas une réussite.</span></p>`:''}`;
+ return{h,sig:'f'+sx,cls:'ax-foot'}};
+
+const SPEC=[
+ {id:'calories',host:()=>D.querySelector('.hb[data-hb="calories"]'),all:1,html:calHTML},
+ {id:'cibles',host:()=>D.querySelector('.hb[data-hb="cibles"]'),all:1,html:macHTML},
+ {id:'menus',host:()=>D.querySelector('.hb[data-hb="menus"]'),after:'p.fx-short',html:weekHTML},
+ {id:'courses',host:()=>D.querySelector('.hb[data-hb="courses"]'),after:'p.fx-short',html:rawHTML},
+ {id:'niveau',host:()=>D.querySelector('.hb[data-hb="niveau"]'),all:1,html:lvlHTML},
+ {id:'charges',host:()=>D.querySelector('.hb[data-hb="charges"]'),all:1,html:chgHTML},
+ {id:'progresser',host:()=>D.querySelector('.hb[data-hb="progresser"]'),all:1,html:progHTML},
+ {id:'securite',host:()=>D.querySelector('.hb[data-hb="securite"]'),all:1,html:safeHTML},
+ {id:'hz-h',host:()=>D.querySelector('#hz-h footer.band>.wrap'),all:1,html:()=>footHTML('h')},
+ {id:'hz-f',host:()=>D.querySelector('#hz-f footer.band>.wrap'),all:1,html:()=>footHTML('f')}];
+
+const place=(S,h,n)=>{const ref=S.after&&h.querySelector(':scope>'+S.after);if(ref){ref.after(n);return}
+ const t=h.querySelector(':scope>.pdf-box')||h.querySelector(':scope>.hb-h')||h.querySelector(':scope>h3.ax-t');if(t)t.after(n);else h.prepend(n)};
+
+/* ---------- cartes : titre + début du texte, le reste replié ---------- */
+const cardFold=(card,key,min)=>{if(!card||!card.isConnected)return;if(card.__axb&&card.__axb.isConnected&&card.querySelector(':scope>.ax-keep'))return;
+ card.classList.remove('ax-fold','ax-card');card.querySelectorAll(':scope>.ax-keep').forEach(x=>x.classList.remove('ax-keep'));
+ const kids=[...card.children].filter(x=>x.tagName!=='H3'&&!x.matches('dialog,.ax-btn,.ax'));if(!kids.length)return;
+ const w=kids.reduce((a,x)=>a+words(x),0);if(w<(min||60))return;
+ const first=kids.find(x=>/^(P|UL|OL)$/.test(x.tagName)&&!x.matches('.src'))||kids[0];if(first===kids[kids.length-1]&&words(first)<45)return;
+ first.classList.add('ax-keep');card.classList.add('ax-fold','ax-card');foldBtn(card,key,b=>card.appendChild(b))};
+const cards=()=>{
+ D.querySelectorAll('#dnotes>.card:not(.danger)').forEach(c=>cardFold(c,'dn:'+txt(c.querySelector('h3')).slice(0,40)));
+ ['pmg','pmorph'].forEach(id=>cardFold($i(id),id,80));
+ // Programme : la carte « Ton cycle et l'entraînement »
+ D.querySelectorAll('#programme .wrap>div').forEach(c=>{const h3=c.querySelector(':scope>h3');if(h3&&/cycle|règles/i.test(h3.textContent)&&!c.closest('.hb'))cardFold(c,'pc:'+txt(h3).slice(0,40),40)})};
+
+/* ---------- longs paragraphes isolés : 4 lignes, puis « Plus de détails » ---------- */
+const longP=()=>{D.querySelectorAll('#v-jour p,#v-programme p,#v-madiete p,#v-suivi p,#v-hormones p,#v-compte p').forEach(p=>{
+ if(p.classList.contains('ax-lp')||p.matches('.src,.hint,.fx-cl,.lead')||p.closest('dialog,.ax,.ax-fold,form,table,#month,#courses,.ax-more'))return;
+ if(words(p)<46)return;p.classList.add('ax-lp');const key='lp:'+txt(p).slice(0,50);foldBtn(p,key,b=>{b.classList.add('ax-inl');p.after(b)})})};
+
+/* ---------- Compte : les 3 dernières nouveautés, le reste replié ---------- */
+const chg=()=>{const ul=D.querySelector('#compte-in ul.chg');if(!ul||ul.children.length<5)return;if(ul.__axb&&ul.__axb.isConnected)return;ul.classList.add('ax-list');foldBtn(ul,'chg',b=>ul.after(b),'Voir toutes les nouveautés')};
+
+const apply=()=>{for(const S of SPEC){const h=S.host();if(!h)continue;let out=null;try{out=S.html()}catch(e){console.error(e)}if(!out)continue;
+  let a=h.querySelector(`:scope>.ax[data-ax="${S.id}"]`);if(a&&a.dataset.sig===out.sig)continue;
+  if(S.all&&h.matches('.wrap')){const h3=h.querySelector(':scope>h3');if(h3)h3.classList.add('ax-t')}
+  const n=D.createElement('div');n.className='ax rv '+(out.cls||'');n.dataset.ax=S.id;n.dataset.sig=out.sig;n.innerHTML=out.h;
+  if(a)a.replaceWith(n);else place(S,h,n);
+  if(S.all){h.classList.add('ax-fold','ax-all');foldBtn(h,S.id,b=>n.after(b))}}
+ try{cards()}catch(e){console.error(e)}try{longP()}catch(e){console.error(e)}try{chg()}catch(e){console.error(e)}
+ if(FX.scan)FX.scan()};
+
+const prev=window.FX_AFTER;window.FX_AFTER=function(){if(prev)prev.apply(this,arguments);try{apply()}catch(e){console.error(e)}};
+addEventListener('hashchange',()=>setTimeout(()=>{try{apply()}catch(e){console.error(e)}},80));
+const ci=$i('compte-in');if(ci)new MutationObserver(()=>{try{chg();longP()}catch(e){}}).observe(ci,{childList:true});
+apply();
+window.AXN={apply,OPEN};
 })();
 </script>
 </body>
