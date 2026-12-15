@@ -2365,6 +2365,13 @@ span.hint.fx-cl.fx-op{display:block}
 .pdf-msg[hidden]{display:none}
 @media (min-width:900px){.pdf-msg{bottom:24px}}
 
+/* Bouton « Télécharge ... ici » : un vrai bouton, bien visible */
+.pdf-box{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:16px 0 18px}
+.pdf-box small{color:var(--mut,#9a9ea6);font-size:13px}
+.go.pdf-go,.crs-act .go.pdf-go{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:var(--on-acc,#0c0d0f);border:0;font-weight:800;font-size:16px;padding:13px 20px;border-radius:14px;min-height:50px;text-align:left;box-shadow:0 6px 18px rgba(200,240,60,.18)}
+.go.pdf-go .fxi{width:22px;height:22px;flex:none}
+.go.pdf-go:hover{filter:brightness(1.06)}
+
 </style>
 <header class="band hero">
 <div class="wrap">
@@ -4168,7 +4175,7 @@ const perTag=dd=>{const q=pdOf(dd.d);if(!(q>=0&&q<5))return '';return `<span cla
    const nT=L.reduce((a,r)=>a+r.L.length,0),nD=L.reduce((a,r)=>a+r.L.filter(x=>ck[x.id]).length,0);
    box.innerHTML=`<div class="crs-top"><div class="chips" role="group" aria-label="Semaine">${[0,1,2,3].map(i=>`<button type="button" class="chipb${i===wk?' on':''}" data-cw="${i}" aria-pressed="${i===wk}">Semaine ${i+1}</button>`).join('')}</div><span class="mini">${nD} / ${nT} coché${nD>1?'s':''}</span></div>
    <div class="crs">${L.map(r=>`<div class="card crsr"><h3>${esc(r.rn)}</h3><ul>${r.L.map(x=>`<li><label${ck[x.id]?' class="done"':''}><input type="checkbox" data-ci="${x.id}"${ck[x.id]?' checked':''}><span>${esc(x.t)}${x.s?`<small>${esc(x.s)}</small>`:''}</span></label></li>`).join('')}</ul></div>`).join('')}</div>
-   <div class="crs-act"><button type="button" class="go alt2" id="crs-copy">Copier la liste</button>${navigator.share?'<button type="button" class="go alt2" id="crs-share">Partager</button>':''}<button type="button" class="chipb" id="crs-print">Imprimer</button><button type="button" class="chipb" id="crs-clear">Tout décocher</button><span class="mini" id="crs-msg" role="status"></span></div>
+   <div class="crs-act"><button type="button" class="go alt2" id="crs-copy">Copier la liste</button>${navigator.share?'<button type="button" class="go alt2" id="crs-share">Partager</button>':''}<button type="button" class="go pdf-go" data-pdf="diete">Télécharge ton menu et tes courses ici</button><button type="button" class="chipb" id="crs-clear">Tout décocher</button><span class="mini" id="crs-msg" role="status"></span></div>
    <p class="src">Poids à acheter : féculents et légumes secs en poids sec, viandes et poissons en poids cru (environ 25 % de perte à la cuisson), à partir des poids cuits de tes menus. Ce sont des rendements moyens : ajuste à tes habitudes <span class="ev f">Faible</span>. Achète la viande et le poisson frais pour 2 à 3 jours, ou congèle le reste.</p>`;
    const txt=()=>'Liste de courses, semaine '+(wk+1)+'\n'+L.map(r=>'\n'+r.rn+'\n'+r.L.map(x=>(ck[x.id]?'[x] ':'[ ] ')+x.t).join('\n')).join('\n');
    box.querySelectorAll('[data-cw]').forEach(b=>b.addEventListener('click',()=>window.renderCourses(+b.dataset.cw)));
@@ -4176,7 +4183,6 @@ const perTag=dd=>{const q=pdOf(dd.d);if(!(q>=0&&q<5))return '';return `<span cla
    const msg=t=>{const m=$('crs-msg');if(m)m.textContent=t};
    $('crs-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(txt());msg('Liste copiée.')}catch(e){const ta=document.createElement('textarea');ta.value=txt();document.body.appendChild(ta);ta.select();try{document.execCommand('copy');msg('Liste copiée.')}catch(_){msg('Copie impossible ici : sélectionne la liste à la main.')}ta.remove()}});
    const sh=$('crs-share');if(sh)sh.addEventListener('click',()=>{navigator.share({title:'Liste de courses',text:txt()}).catch(()=>{})});
-   $('crs-print').addEventListener('click',()=>{document.body.classList.add('print-crs');window.print();setTimeout(()=>document.body.classList.remove('print-crs'),500)});
    $('crs-clear').addEventListener('click',()=>{const C2=getC();C2['w'+wk]={};putC(C2);window.renderCourses(wk)})};
   window.COURSES=build;window.renderCourses()}
  window.PLAN={cols,goal,kc,days:days.map(dd=>({d:dd.d,wd:dd.wd,meals:dd.meals.map(m=>m&&!m.pl?m.tp.t:null)}))};
@@ -5860,13 +5866,13 @@ const cyc=()=>!!window.CYCLE_INFO;
 const CATS=[
  {k:'jour',t:"Aujourd'hui",s:'Ta journée en un coup d\'œil',ic:'house',v:['jour'],items:()=>[['#/jour','Ma journée'],['#/suivi/seance','Ma séance du jour'],['#/madiete/menus','Mes menus'],['#/suivi/poids','Noter mon poids'],...(cyc()?[['#/suivi/regles','Mes règles']]:[])]},
  {k:'profil',t:'Mes réponses',s:'Le questionnaire',ic:'clipboard-list',v:['diete'],items:()=>[['#top','Tout le questionnaire'],...[...D.querySelectorAll('#q fieldset')].map((f,i)=>['#q-'+(i+1),(f.querySelector('legend')||{}).textContent||'Partie '+(i+1)])]},
- {k:'alim',t:'Alimentation',s:'Diète, menus, courses',ic:'utensils',v:['madiete','aliments'],items:()=>[['#/madiete','Ma diète : total et déficit'],...(HUBS.madiete?HUBS.madiete.blocks.map(b=>['#/madiete/'+b.id,b.t]):[]),['#/aliments','Chercher un aliment'],['#pdf:diete','Télécharger ma diète et mes courses (PDF)']]},
- {k:'sport',t:'Sport',s:'Ton programme et tes séances',ic:'dumbbell',v:['programme'],items:()=>[['#/programme','Mon calendrier de la semaine'],...[...D.querySelectorAll('#psess>.card.sess')].map((c,i)=>['#/programme/s'+i,(c.querySelector('h3')||{}).textContent]),...(HUBS.programme?HUBS.programme.blocks.filter(b=>b.id!=='seances'&&!b.el.classList.contains('hb-empty')).map(b=>['#/programme/'+b.id,b.t]):[]),['#pdf:prog','Télécharger mon programme (PDF)']]},
+ {k:'alim',t:'Alimentation',s:'Diète, menus, courses',ic:'utensils',v:['madiete','aliments'],items:()=>[['#/madiete','Ma diète : total et déficit'],...(HUBS.madiete?HUBS.madiete.blocks.map(b=>['#/madiete/'+b.id,b.t]):[]),['#/aliments','Chercher un aliment'],['#pdf:diete','Télécharge ton menu et tes courses ici (PDF)']]},
+ {k:'sport',t:'Sport',s:'Ton programme et tes séances',ic:'dumbbell',v:['programme'],items:()=>[['#/programme','Mon calendrier de la semaine'],...[...D.querySelectorAll('#psess>.card.sess')].map((c,i)=>['#/programme/s'+i,(c.querySelector('h3')||{}).textContent]),...(HUBS.programme?HUBS.programme.blocks.filter(b=>b.id!=='seances'&&!b.el.classList.contains('hb-empty')).map(b=>['#/programme/'+b.id,b.t]):[]),['#pdf:prog','Télécharge ton programme ici (PDF)']]},
  {k:'suivi',t:'Suivi',s:'Poids, bilans, exercices',ic:'trending-up',v:['suivi'],items:()=>[['#/suivi/seance','Séance du jour'],['#/suivi/semaine','Bilan de la semaine'],['#/suivi/poids','Poids et mesures'],...(cyc()?[['#/suivi/regles','Mes règles']]:[]),['#/suivi/bilan','Bilan du mois'],['#/suivi/sat','Satiété des repas'],['#/suivi/exos','Exercices (plus de 200)']]},
  {k:'guide',t:'Guide nutrition',s:'10 fiches courtes',ic:'book-open',v:['guide'],items:()=>[['#/guide','Toutes les fiches'],...(HUBS.guide?HUBS.guide.blocks.map(b=>['#/guide/'+b.id,b.t]):[])]},
  {k:'horm',t:'Hormones',s:'Le guide adapté à toi',ic:'flask-conical',v:['hormones'],items:()=>{const H=HUBS.hormones;if(!H)return[['#/hormones','Toutes les fiches']];const vis=z=>{const e=$i(z);return e&&!e.hidden},both=vis('hz-h')&&vis('hz-f');
   return[['#/hormones','Toutes les fiches'],...H.blocks.filter(b=>vis(b.z)).map(b=>['#/hormones/'+b.id,(both?(b.z==='hz-h'?'Homme · ':'Femme · '):'')+b.t])]}},
- {k:'compte',t:'Compte',s:'App, rappels, nouveautés',ic:'user',v:['compte'],items:()=>[['#/compte','Mon compte et mes rappels'],['#pdf:prog','Mon programme en PDF'],['#pdf:diete','Ma diète et mes courses en PDF']],reset:1}];
+ {k:'compte',t:'Compte',s:'App, rappels, nouveautés',ic:'user',v:['compte'],items:()=>[['#/compte','Mon compte et mes rappels'],['#pdf:prog','Télécharge ton programme ici (PDF)'],['#pdf:diete','Télécharge ton menu et tes courses ici (PDF)']],reset:1}];
 const reset=$i('mreset');
 const buildDrawer=()=>{if(!drawer)return;[...drawer.children].forEach(c=>{if(!c.classList.contains('dh'))c.remove()});
  CATS.forEach(c=>{const d=el('div','dcat',`<button type="button" class="dcb" aria-expanded="false">${ico(c.ic)}<span>${esc(c.t)}<small>${esc(c.s)}</small></span>${ico('chevron-down','dch')}</button><div class="dsub"><div class="dsin" inert></div></div>`);d.dataset.cat=c.k;drawer.appendChild(d);
@@ -6053,20 +6059,26 @@ const dietPDF=()=>{const B=window.BAL,M=window.MENU_DAY,CO=window.COURSES;if(!B|
 
 /* ---------- Enregistrer le fichier ---------- */
 let msgT=0;const say=t=>{let m=$i('pdf-msg');if(!m){m=D.createElement('div');m.id='pdf-msg';m.className='pdf-msg';m.setAttribute('role','status');D.body.appendChild(m)}m.textContent=t;m.hidden=false;clearTimeout(msgT);msgT=setTimeout(()=>{m.hidden=true},5000)};
-const saveFile=async(name,bytes)=>{const SA=!(window.claude&&window.claude.use);const ok='PDF créé : '+name;
+const saveFile=async(name,bytes)=>{const SA=!(window.claude&&window.claude.use);const ok='Téléchargé : '+name;
  if(!SA){const dl=await window.claude.use('downloads');if(!dl){say('Ici, le PDF ne peut pas être téléchargé : ouvre la version publique du site.');return}
   try{await dl.save({filename:name,data:new Blob([bytes],{type:'application/pdf'})});say(ok)}
   catch(err){const c=err&&err.code;say(c==='declined'?'Téléchargement annulé.':c==='rate_limited'?'Une demande est déjà ouverte : réessaie dans un instant.':c==='host_unavailable'?'Cette app ne peut pas enregistrer de fichier : ouvre le site dans un navigateur ou sur un ordinateur.':'Téléchargement impossible ici : ouvre la version publique du site.')}return}
+ const iosApp=navigator.standalone===true;
+ if(iosApp&&navigator.canShare){const f=new File([bytes],name,{type:'application/pdf'});if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:name});say(ok)}catch(e){if(e&&e.name!=='AbortError')say('Téléchargement impossible ici : ouvre le site dans Safari.')}return}}
  const a=D.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));a.download=name;D.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);say(ok)};
 const make=async k=>{try{const u=k==='prog'?progPDF():dietPDF();if(!u){say('Réponds d\'abord au questionnaire : ton dossier se crée avec tes réponses.');return}
   await saveFile(k==='prog'?'mon-programme-sportif.pdf':'ma-diete-et-mes-courses.pdf',u)}catch(e){console.error(e);say('Le PDF n\'a pas pu être créé. Recharge la page et réessaie.')}};
 D.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#pdf:"],button[data-pdf]');if(!a)return;e.preventDefault();make(a.dataset.pdf||a.getAttribute('href').slice(5))},true);
 
 /* ---------- Boutons dans Mon programme et Ma diète ---------- */
-const tile=(k,t,s)=>{const ico=window.FX&&window.FX.ico?window.FX.ico:()=>'';return`<a class="hub-t pdf-t" href="#pdf:${k}"><span class="fx-ic">${ico('file-down')}</span><span class="hub-tx"><b>${t}</b><small>${s}</small></span>${ico('chevron-right','chev')}</a>`};
+const LAB={prog:'Télécharge ton programme ici',diete:'Télécharge ton menu et tes courses ici'};
+const btn=k=>{const ico=window.FX&&window.FX.ico?window.FX.ico:()=>'';return`<div class="pdf-box"><button type="button" class="go pdf-go" data-pdf="${k}">${ico('file-down')}<span>${LAB[k]}</span></button><small>Le PDF arrive directement sur ton téléphone ou ton ordinateur.</small></div>`};
+const put=(sel,k,where)=>{const t=D.querySelector(sel);if(!t)return;const prev=where==='in'?t.firstElementChild:where==='before'?t.previousElementSibling:t.nextElementSibling;if(prev&&prev.classList&&prev.classList.contains('pdf-box'))return;t.insertAdjacentHTML(where==='in'?'afterbegin':where==='before'?'beforebegin':'afterend',btn(k))};
 const inject=()=>{
- const tp=D.querySelector('#programme .hub-tiles');if(tp&&!tp.querySelector('.pdf-row'))tp.insertAdjacentHTML('beforeend',`<div class="pdf-row"><p class="hub-lab">Mon dossier</p><div class="hub-grid">${tile('prog','Télécharger mon programme','PDF : toutes tes séances, à garder ou imprimer')}</div></div>`);
- const td=D.querySelector('#diete .hub-tiles');if(td&&!td.querySelector('.pdf-row'))td.insertAdjacentHTML('beforeend',`<div class="pdf-row"><p class="hub-lab">Mon dossier</p><div class="hub-grid">${tile('diete','Télécharger ma diète et mes courses','PDF : 4 semaines de menus et tes listes de courses')}</div></div>`)};
+ put('#programme .hub-tiles','prog','before');
+ put('#diete .hub-tiles','diete','before');
+ put('.hb[data-hb="menus"]','diete','in');
+ put('.hb[data-hb="seances"]','prog','in')};
 const prev=window.FX_AFTER;window.FX_AFTER=function(){if(prev)prev.apply(this,arguments);try{inject()}catch(e){console.error(e)}};
 inject();
 window.PDFX={progPDF,dietPDF,make,enc,wrap};
