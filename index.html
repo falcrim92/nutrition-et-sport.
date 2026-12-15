@@ -2357,6 +2357,13 @@ span.hint.fx-cl.fx-op{display:block}
 .hub-panel .pbn{display:none!important}
 /* Cases à cocher : la case garde sa taille quand le texte passe sur 2 lignes */
 .chk input{flex:none}
+/* Dossier PDF : case de téléchargement et message */
+.pdf-row{margin-top:22px}
+.hub-t.pdf-t{border-style:dashed;border-color:rgba(200,240,60,.55)}
+.hub-t.pdf-t .fx-ic{color:var(--acc)}
+.pdf-msg{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:1200;max-width:min(92vw,520px);background:#1b1d21;color:#f2f3f4;border:1px solid var(--acc);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.pdf-msg[hidden]{display:none}
+@media (min-width:900px){.pdf-msg{bottom:24px}}
 
 </style>
 <header class="band hero">
@@ -5460,6 +5467,7 @@ const openReset=from=>{window.openSheetHTML(`<p class="kick">Réinitialiser</p><
  go.addEventListener('click',async()=>{go.disabled=true;go.textContent='Effacement…';await resetAll(all_.checked);window.closeSheetX(true);if(location.hash==='#top')route();else location.hash='#top';window.scrollTo({top:0,behavior:'instant'})})};
 $('mreset').addEventListener('click',e=>{closeMenu(false);openReset(burger)});
 const CHANGES=[
+ ['15/12/2026',"Ton dossier en PDF : télécharge ton programme (toutes tes séances, ta semaine, tes 4 semaines de progression) et, à part, ta diète avec tes 4 semaines de menus et tes listes de courses. Boutons dans Mon programme, Ma diète et le menu ☰."],
  ['15/12/2026',"Questionnaire : coche tout ton matériel (salle, haltères ou kettlebell à la maison, élastiques avec leur résistance, parc de street workout, chaussures de running). Tes exercices s'adaptent : goblet squat, tractions au parc, élastique conseillé pour chaque exercice, footing pour le cardio."],
  ['15/12/2026',"Nouveau menu ☰ rangé par catégories (Aujourd'hui, Mes réponses, Alimentation, Sport, Suivi, Guide, Hormones, Compte) : touche une catégorie pour voir ses choix. La page d'accueil s'arrête aux questions ; Ma diète, le Guide, les Hormones et le Programme s'ouvrent avec des boutons d'accès."],
  ['15/12/2026',"Ma diète : ton total de calories en grand, avec ton déficit (ou surplus) juste à côté. Les graphiques restent disponibles dans « Mes calories en détail »."],
@@ -5569,6 +5577,7 @@ setTimeout(initCloud,0);
 <script>
 /* Icônes : Lucide (lucide.dev), licence ISC, Copyright (c) 2026 Lucide Icons and Contributors */
 const ICO={"dumbbell":"<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\"/><path d=\"m2.5 21.5 1.4-1.4\"/><path d=\"m20.1 3.9 1.4-1.4\"/><path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\"/><path d=\"m9.6 14.4 4.8-4.8\"/>","flame":"<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\"/>","droplet":"<path d=\"M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7\"/>","droplets":"<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05\"/><path d=\"M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>","coffee":"<path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","utensils":"<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"/><path d=\"M7 2v20\"/><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7\"/>","wheat":"<path d=\"M2 22 16 8\"/><path d=\"M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94\"/><path d=\"M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94\"/><path d=\"M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94\"/><path d=\"M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4\"/><path d=\"M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0\"/><path d=\"M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0\"/><path d=\"M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0\"/>","egg":"<path d=\"M12 2C8 2 4 8 4 14a8 8 0 0 0 16 0c0-6-4-12-8-12\"/>","beef":"<path d=\"M16.4 13.7A6.5 6.5 0 1 0 6.28 6.6c-1.1 3.13-.78 3.9-3.18 6.08A3 3 0 0 0 5 18c4 0 8.4-1.8 11.4-4.3\"/><path d=\"m18.5 6 1.754 3.5a6.48 6.48 0 0 1-1.854 8.2C15.4 20.2 11 22 7 22a3 3 0 0 1-2.68-1.66L2.4 16.5\"/><circle cx=\"12.5\" cy=\"8.5\" r=\"2.5\"/>","fish":"<path d=\"M6.5 12c.94-3.46 4.94-6 8.5-6s6.06 2.54 7 6c-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6\"/><path d=\"M18 12v.5\"/><path d=\"M16 17.93a9.77 9.77 0 0 1 0-11.86\"/><path d=\"M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33\"/><path d=\"M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4\"/><path d=\"m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98\"/>","leaf":"<path d=\"M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20\"/><path d=\"M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13\"/>","pill":"<path d=\"m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7\"/><path d=\"m8.5 8.5 7 7\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","x":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","brain":"<path d=\"M12 18V5\"/><path d=\"M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4\"/><path d=\"M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294\"/><path d=\"M17.996 5.125a4 4 0 0 1 2.526 5.77\"/><path d=\"M18 18a4 4 0 0 0 2-7.465\"/><path d=\"M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517\"/><path d=\"M6 18a4 4 0 0 1-2-7.465\"/><path d=\"M6.004 5.125a4 4 0 0 0-2.526 5.77\"/>","heart":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/>","heart-pulse":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/><path d=\"M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\"/>","calendar-days":"<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M8 13h.01\"/><path d=\"M12 13h.01\"/><path d=\"M16 13h.01\"/><path d=\"M8 17h.01\"/><path d=\"M12 17h.01\"/><path d=\"M16 17h.01\"/>","trending-up":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","trending-down":"<path d=\"M16 17h6v-6\"/><path d=\"m22 17-8.5-8.5-5 5L2 7\"/>","scale":"<path d=\"M12 3v18\"/><path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\"/><path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M7 21h10\"/>","bed":"<path d=\"M2 4v16\"/><path d=\"M2 8h18a2 2 0 0 1 2 2v10\"/><path d=\"M2 17h20\"/><path d=\"M6 8v9\"/>","book-open":"<path d=\"M12 5v16\"/><path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"/>","shield-check":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>","salad":"<path d=\"M19.496 12a2.5 2.5 0 0 0 .399-2.214A2 2 0 0 0 20.32 6.5 2 2 0 0 0 19 3a2 2 0 0 0-1.5.68 2 2 0 0 0-3.287.424 2.5 2.5 0 0 0-3.189 2.06A3 3 0 0 0 12 12l4-4\"/><path d=\"M4 12a1 1 0 0 0-.99 1.133A9 9 0 0 0 12 21a9 9 0 0 0 8.99-7.867A1 1 0 0 0 20 12z\"/><path d=\"M7 21h10\"/><path d=\"M9.85 6.907A3.5 3.5 0 0 0 5.05 12\"/>","apple":"<path d=\"M12 6.528V3a1 1 0 0 1 1-1\"/><path d=\"M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21\"/>","milk":"<path d=\"M8 2h8\"/><path d=\"M9 2v2.789a4 4 0 0 1-.672 2.219l-.656.984A4 4 0 0 0 7 10.212V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9.789a4 4 0 0 0-.672-2.219l-.656-.984A4 4 0 0 1 15 4.788V2\"/><path d=\"M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0\"/>","hourglass":"<path d=\"M5 22h14\"/><path d=\"M5 2h14\"/><path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\"/><path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\"/>","timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\"/><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>","activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>","zap":"<path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\"/>","battery-low":"<path d=\"M22 14v-4\"/><path d=\"M6 14v-4\"/><rect x=\"2\" y=\"6\" width=\"16\" height=\"12\" rx=\"2\"/>","sunrise":"<path d=\"M12 3v6\"/><path d=\"M16 17a4 4 0 0 0-8 0\"/><path d=\"m19.07 9.93-1.41 1.41\"/><path d=\"M2 17h2\"/><path d=\"M20 17h2\"/><path d=\"M22 21H2\"/><path d=\"m4.93 9.93 1.41 1.41\"/><path d=\"m9 6 3-3 3 3\"/>","sunset":"<path d=\"M12 9V3\"/><path d=\"m15 6-3 3-3-3\"/><path d=\"M16 17a4 4 0 0 0-8 0\"/><path d=\"m19.07 9.93-1.41 1.41\"/><path d=\"M2 17h2\"/><path d=\"M20 17h2\"/><path d=\"M22 21H2\"/><path d=\"m4.93 9.93 1.41 1.41\"/>","footprints":"<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0\"/><path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0\"/><path d=\"M16 17h4\"/><path d=\"M4 13h4\"/>","biceps-flexed":"<path d=\"M12.409 13.017A5 5 0 0 1 22 15c0 3.866-4 7-9 7-4.077 0-8.153-.82-10.371-2.462-.426-.316-.631-.832-.62-1.362C2.118 12.723 2.627 2 10 2a3 3 0 0 1 3 3 2 2 0 0 1-2 2c-1.105 0-1.64-.444-2-1\"/><path d=\"M15 14a5 5 0 0 0-7.584 2\"/><path d=\"M9.964 6.825C8.019 7.977 9.5 13 8 15\"/>","target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","gauge":"<path d=\"m12 14 4-4\"/><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"/>","repeat":"<path d=\"m17 2 4 4-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/><path d=\"m7 22-4-4 4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/>","sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","ban":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M4.929 4.929 19.07 19.071\"/>","candy":"<path d=\"M10 7v10.9\"/><path d=\"M14 6.1V17\"/><path d=\"M16 7V3a1 1 0 0 1 1.707-.707 2.5 2.5 0 0 0 2.152.717 1 1 0 0 1 1.131 1.131 2.5 2.5 0 0 0 .717 2.152A1 1 0 0 1 21 8h-4\"/><path d=\"M16.536 7.465a5 5 0 0 0-7.072 0l-2 2a5 5 0 0 0 0 7.07 5 5 0 0 0 7.072 0l2-2a5 5 0 0 0 0-7.07\"/><path d=\"M8 17v4a1 1 0 0 1-1.707.707 2.5 2.5 0 0 0-2.152-.717 1 1 0 0 1-1.131-1.131 2.5 2.5 0 0 0-.717-2.152A1 1 0 0 1 3 16h4\"/>","cup-soda":"<path d=\"m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8\"/><path d=\"M5 8h14\"/><path d=\"M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0\"/><path d=\"m12 8 1-6h2\"/>","wine":"<path d=\"M8 22h8\"/><path d=\"M7 10h10\"/><path d=\"M12 15v7\"/><path d=\"M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5\"/>","thermometer":"<path d=\"M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0\"/>","sprout":"<path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\"/><path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\"/><path d=\"M5 21h14\"/>","venus":"<path d=\"M12 15v7\"/><path d=\"M9 19h6\"/><circle cx=\"12\" cy=\"9\" r=\"6\"/>","mars":"<path d=\"M16 3h5v5\"/><path d=\"m21 3-6.75 6.75\"/><circle cx=\"10\" cy=\"14\" r=\"6\"/>","badge-check":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76\"/><path d=\"m16 9-5.5 5.5L8 12\"/>","library":"<path d=\"m16 6 4 14\"/><path d=\"M12 6v14\"/><path d=\"M8 8v12\"/><path d=\"M4 4v16\"/>","flask-conical":"<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"/><path d=\"M6.453 15h11.094\"/><path d=\"M8.5 2h7\"/>","chart-column-increasing":"<path d=\"M13 17V9\"/><path d=\"M18 17V5\"/><path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M8 17v-3\"/>","layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","chevron-right":"<path d=\"m9 18 6-6-6-6\"/>","rotate-ccw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","clipboard-list":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>","list-checks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","shopping-cart":"<path d=\"m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18\"/><path d=\"M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25\"/><circle cx=\"18\" cy=\"20\" r=\"2\"/><circle cx=\"8\" cy=\"20\" r=\"2\"/>","chef-hat":"<path d=\"M10 11v5\"/><path d=\"M14 11v5\"/><path d=\"M6 12.65c0-.457-.316-.844-.727-1.041A4 4 0 0 1 7.52 4.034a1.53 1.53 0 0 0 1.367-.547 4 4 0 0 1 6.225 0 1.53 1.53 0 0 0 1.367.547 4 4 0 0 1 2.248 7.575c-.411.197-.727.584-.727 1.04V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z\"/><path d=\"M6 16h12\"/>","circle-help":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\"/><path d=\"M12 17h.01\"/>","eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","smartphone":"<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" ry=\"2\"/><path d=\"M12 18h.01\"/>","lamp-desk":"<path d=\"M10.293 2.293a1 1 0 0 1 1.414 0l2.5 2.5 5.994 1.227a1 1 0 0 1 .506 1.687l-7 7a1 1 0 0 1-1.687-.506l-1.227-5.994-2.5-2.5a1 1 0 0 1 0-1.414z\"/><path d=\"m14.207 4.793-3.414 3.414\"/><path d=\"M3 20a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z\"/><path d=\"m9.086 6.5-4.793 4.793a1 1 0 0 0-.18 1.17L7 18\"/>","user":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>","arrow-left":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","arrow-right":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","chevron-down":"<path d=\"m6 9 6 6 6-6\"/>","house":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>","search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","ruler":"<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\"/><path d=\"m14.5 12.5 2-2\"/><path d=\"m11.5 9.5 2-2\"/><path d=\"m8.5 6.5 2-2\"/><path d=\"m17.5 15.5 2-2\"/>","chart-pie":"<path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\"/><path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\"/>","smile":"<path d=\"M15 10V9\"/><path d=\"M16.472 15a6 6 0 0 1-8.943 0\"/><path d=\"M9 10V9\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>"};
+ICO["file-down"]="<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M12 18v-6\"/><path d=\"m9 15 3 3 3-3\"/>";
 </script>
 <script>
 /* ---- Lecture rapide : l'essentiel en premier, le détail dans des fenêtres « En savoir plus » ----
@@ -5851,13 +5860,13 @@ const cyc=()=>!!window.CYCLE_INFO;
 const CATS=[
  {k:'jour',t:"Aujourd'hui",s:'Ta journée en un coup d\'œil',ic:'house',v:['jour'],items:()=>[['#/jour','Ma journée'],['#/suivi/seance','Ma séance du jour'],['#/madiete/menus','Mes menus'],['#/suivi/poids','Noter mon poids'],...(cyc()?[['#/suivi/regles','Mes règles']]:[])]},
  {k:'profil',t:'Mes réponses',s:'Le questionnaire',ic:'clipboard-list',v:['diete'],items:()=>[['#top','Tout le questionnaire'],...[...D.querySelectorAll('#q fieldset')].map((f,i)=>['#q-'+(i+1),(f.querySelector('legend')||{}).textContent||'Partie '+(i+1)])]},
- {k:'alim',t:'Alimentation',s:'Diète, menus, courses',ic:'utensils',v:['madiete','aliments'],items:()=>[['#/madiete','Ma diète : total et déficit'],...(HUBS.madiete?HUBS.madiete.blocks.map(b=>['#/madiete/'+b.id,b.t]):[]),['#/aliments','Chercher un aliment']]},
- {k:'sport',t:'Sport',s:'Ton programme et tes séances',ic:'dumbbell',v:['programme'],items:()=>[['#/programme','Mon calendrier de la semaine'],...[...D.querySelectorAll('#psess>.card.sess')].map((c,i)=>['#/programme/s'+i,(c.querySelector('h3')||{}).textContent]),...(HUBS.programme?HUBS.programme.blocks.filter(b=>b.id!=='seances'&&!b.el.classList.contains('hb-empty')).map(b=>['#/programme/'+b.id,b.t]):[])]},
+ {k:'alim',t:'Alimentation',s:'Diète, menus, courses',ic:'utensils',v:['madiete','aliments'],items:()=>[['#/madiete','Ma diète : total et déficit'],...(HUBS.madiete?HUBS.madiete.blocks.map(b=>['#/madiete/'+b.id,b.t]):[]),['#/aliments','Chercher un aliment'],['#pdf:diete','Télécharger ma diète et mes courses (PDF)']]},
+ {k:'sport',t:'Sport',s:'Ton programme et tes séances',ic:'dumbbell',v:['programme'],items:()=>[['#/programme','Mon calendrier de la semaine'],...[...D.querySelectorAll('#psess>.card.sess')].map((c,i)=>['#/programme/s'+i,(c.querySelector('h3')||{}).textContent]),...(HUBS.programme?HUBS.programme.blocks.filter(b=>b.id!=='seances'&&!b.el.classList.contains('hb-empty')).map(b=>['#/programme/'+b.id,b.t]):[]),['#pdf:prog','Télécharger mon programme (PDF)']]},
  {k:'suivi',t:'Suivi',s:'Poids, bilans, exercices',ic:'trending-up',v:['suivi'],items:()=>[['#/suivi/seance','Séance du jour'],['#/suivi/semaine','Bilan de la semaine'],['#/suivi/poids','Poids et mesures'],...(cyc()?[['#/suivi/regles','Mes règles']]:[]),['#/suivi/bilan','Bilan du mois'],['#/suivi/sat','Satiété des repas'],['#/suivi/exos','Exercices (plus de 200)']]},
  {k:'guide',t:'Guide nutrition',s:'10 fiches courtes',ic:'book-open',v:['guide'],items:()=>[['#/guide','Toutes les fiches'],...(HUBS.guide?HUBS.guide.blocks.map(b=>['#/guide/'+b.id,b.t]):[])]},
  {k:'horm',t:'Hormones',s:'Le guide adapté à toi',ic:'flask-conical',v:['hormones'],items:()=>{const H=HUBS.hormones;if(!H)return[['#/hormones','Toutes les fiches']];const vis=z=>{const e=$i(z);return e&&!e.hidden},both=vis('hz-h')&&vis('hz-f');
   return[['#/hormones','Toutes les fiches'],...H.blocks.filter(b=>vis(b.z)).map(b=>['#/hormones/'+b.id,(both?(b.z==='hz-h'?'Homme · ':'Femme · '):'')+b.t])]}},
- {k:'compte',t:'Compte',s:'App, rappels, nouveautés',ic:'user',v:['compte'],items:()=>[['#/compte','Mon compte et mes rappels']],reset:1}];
+ {k:'compte',t:'Compte',s:'App, rappels, nouveautés',ic:'user',v:['compte'],items:()=>[['#/compte','Mon compte et mes rappels'],['#pdf:prog','Mon programme en PDF'],['#pdf:diete','Ma diète et mes courses en PDF']],reset:1}];
 const reset=$i('mreset');
 const buildDrawer=()=>{if(!drawer)return;[...drawer.children].forEach(c=>{if(!c.classList.contains('dh'))c.remove()});
  CATS.forEach(c=>{const d=el('div','dcat',`<button type="button" class="dcb" aria-expanded="false">${ico(c.ic)}<span>${esc(c.t)}<small>${esc(c.s)}</small></span>${ico('chevron-down','dch')}</button><div class="dsub"><div class="dsin" inert></div></div>`);d.dataset.cat=c.k;drawer.appendChild(d);
@@ -5887,6 +5896,180 @@ const f0=window.FX_AFTER;window.FX_AFTER=()=>{f0&&f0();dyn()};
 window.HUB={go};
 dyn();
 if(window.APPNAV)APPNAV.route();
+})();
+</script>
+<script>
+/* Dossier PDF : 2 fichiers créés dans le navigateur, sans service extérieur (programme muscu ; diète et courses). Générateur minimal : A4, polices standard Helvetica. */
+(()=>{'use strict';
+const D=document,$i=id=>D.getElementById(id);
+const FW={r:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,0,556,0,222,556,333,1000,556,556,333,1000,667,333,1000,0,611,0,0,222,222,333,333,350,556,1000,333,1000,500,333,944,0,500,500,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,0],b:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,0,556,0,278,556,500,1000,556,556,333,1000,667,333,1000,0,611,0,0,278,278,500,500,350,556,1000,333,1000,556,333,944,0,500,556,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,0]};
+/* Encodage WinAnsi (polices standard du PDF) : accents français, œ, « », €, … */
+const UMAP={8364:128,8218:130,402:131,8222:132,8230:133,8224:134,8225:135,710:136,8240:137,352:138,8249:139,338:140,381:142,8216:145,8217:146,8220:147,8221:148,8226:149,8211:150,8212:151,732:152,8482:153,353:154,8250:155,339:156,382:158,376:159};
+const SUB={'≈':'env.','≤':'au plus','≥':'au moins','→':'>','←':'<','−':'-','‑':'-','⚠':'!','✓':'v','✔':'v',' ':' ',' ':' ',' ':' ','​':'','️':'','⁠':''};
+const enc=s=>{let o='';for(const ch of String(s==null?'':s)){const c=ch.codePointAt(0);
+  if(c===9||c===10||c===13){o+=' ';continue}
+  if((c>=32&&c<127)||(c>=160&&c<256)){o+=String.fromCharCode(c);continue}
+  if(UMAP[c]){o+=String.fromCharCode(UMAP[c]);continue}
+  if(SUB[ch]!=null){o+=SUB[ch];continue}
+  const n=ch.normalize('NFD').charCodeAt(0);if(n>=32&&n<127)o+=String.fromCharCode(n)}
+ return o};
+const tw=(e,sz,b)=>{const A=b?FW.b:FW.r;let w=0;for(let i=0;i<e.length;i++)w+=A[e.charCodeAt(i)]||556;return w*sz/1000};
+/* Coupe un texte en lignes qui tiennent dans la largeur mw */
+const wrap=(s,sz,b,mw)=>{const out=[];for(const p of String(s==null?'':s).split('\n')){const words=enc(p).split(' ');let line='';
+  for(let w of words){if(!w)continue;const t=line?line+' '+w:w;if(tw(t,sz,b)<=mw){line=t;continue}
+   if(line)out.push(line);
+   while(tw(w,sz,b)>mw&&w.length>1){let k=w.length-1;while(k>1&&tw(w.slice(0,k),sz,b)>mw)k--;out.push(w.slice(0,k));w=w.slice(k)}
+   line=w}
+  out.push(line)}
+ return out};
+const strip=h=>{const t=D.createElement('template');t.innerHTML=String(h==null?'':h);return t.content.textContent.replace(/\s+/g,' ').trim()};
+const txtOf=e=>e?e.textContent.replace(/\s+/g,' ').trim():'';
+/* Texte d'une carte, bloc par bloc (titres en gras), sans coller les phrases entre elles */
+const blocksOf=e=>e?[...e.querySelectorAll('h3,h4,p,li')].filter(x=>!x.parentElement.closest('li,p')).map(x=>({t:txtOf(x),b:/^H/.test(x.tagName),li:x.tagName==='LI'})).filter(x=>x.t):[];
+
+/* Mise en page : A4, marges, en-tête sombre, pied de page numéroté */
+const PW=595.28,PH=841.89,MX=40,MT=46,MB=56,CW=PW-2*MX;
+const INK='#16181b',GREY='#5d6168',LINE='#d9dbde',ZEB='#f4f5f6',DARK='#111214',VOLT='#c8f03c';
+const rgb=c=>{const n=parseInt(c.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255].map(v=>(v/255).toFixed(3)).join(' ')};
+const pe=e=>e.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+const f2=n=>(Math.round(n*100)/100).toString();
+const mkDoc=title=>{const P=[];let ops=null;const d={y:MT,title};
+ d.page=()=>{ops=[];P.push(ops);d.y=MT};
+ const op=s=>ops.push(s);
+ d.txt=(x,y,e,sz,b,c)=>op(`BT /${b?'F2':'F1'} ${sz} Tf ${rgb(c||INK)} rg ${f2(x)} ${f2(PH-y)} Td (${pe(e)}) Tj ET`);
+ d.rect=(x,y,w,h,c)=>op(`${rgb(c)} rg ${f2(x)} ${f2(PH-y-h)} ${f2(w)} ${f2(h)} re f`);
+ d.frame=(x,y,w,h,c,lw)=>op(`${rgb(c)} RG ${lw||.8} w ${f2(x)} ${f2(PH-y-h)} ${f2(w)} ${f2(h)} re S`);
+ d.hl=(x1,x2,y,c,lw)=>op(`${rgb(c||LINE)} RG ${lw||.6} w ${f2(x1)} ${f2(PH-y)} m ${f2(x2)} ${f2(PH-y)} l S`);
+ d.room=h=>{if(d.y+h>PH-MB){d.page();return true}return false};
+ d.cover=(t,sub,sub2)=>{d.rect(0,0,PW,112,DARK);d.rect(0,112,PW,4,VOLT);
+  d.txt(MX,40,enc('NUTRITION ET SPORT'),9,true,VOLT);d.txt(MX,72,enc(t),25,true,'#ffffff');
+  if(sub)d.txt(MX,93,enc(sub),10,false,'#c4c7cc');d.y=140;if(sub2)d.para(sub2,{sz:10,c:GREY})};
+ d.para=(s,o={})=>{const sz=o.sz||10,b=!!o.b,lh=sz*(o.lh||1.42),x=MX+(o.ind||0);
+  for(const l of wrap(s,sz,b,CW-(o.ind||0))){d.room(lh);d.txt(x,d.y+sz*1.02,l,sz,b,o.c);d.y+=lh}d.y+=o.after==null?5:o.after};
+ d.h1=t=>{d.room(70);d.y+=8;d.rect(MX,d.y+1,5,18,VOLT);d.txt(MX+13,d.y+15,enc(t),15,true);d.y+=30};
+ d.h2=(t,sub)=>{d.room(58);d.y+=4;for(const l of wrap(t,12.5,true,CW)){d.txt(MX,d.y+12.5,l,12.5,true);d.y+=17}
+  if(sub){for(const l of wrap(sub,9,false,CW)){d.txt(MX,d.y+9,l,9,false,GREY);d.y+=12.5}}d.y+=4};
+ d.bullets=(L,o={})=>{const sz=o.sz||9.5,lh=sz*1.42;for(const s of L){const ls=wrap(s,sz,false,CW-14);d.room(lh*Math.min(ls.length,3));
+  d.rect(MX+2,d.y+sz*.62,3.2,3.2,o.dot||INK);ls.forEach((l,i)=>{if(i)d.room(lh);d.txt(MX+14,d.y+sz*1.02,l,sz,false,o.c);d.y+=lh})}d.y+=5};
+ /* Tableau : colonnes en fractions de la largeur, en-tête répété à chaque page, lignes de groupe */
+ d.table=(cols,rows,o={})=>{const sz=o.sz||9,ssz=sz-1,pad=5,W=cols.map(c=>c.w*CW),hh=sz+2*pad+2;
+  const head=()=>{d.rect(MX,d.y,CW,hh,DARK);let x=MX;cols.forEach((c,i)=>{d.txt(x+pad,d.y+pad+sz,wrap(c.t,sz,true,W[i]-2*pad)[0]||'',sz,true,'#ffffff');x+=W[i]});d.y+=hh};
+  d.room(hh+56);head();let z=0;
+  for(const r of rows){
+   if(r&&r.grp){const ls=wrap(r.grp,sz+.5,true,CW-2*pad),h=ls.length*(sz+4)+2*pad-2;if(d.room(h+24))head();d.rect(MX,d.y,CW,h,r.fill||'#e9f6c0');ls.forEach((l,i)=>d.txt(MX+pad,d.y+pad+sz+.5+i*(sz+4),l,sz+.5,true));d.y+=h;z=0;continue}
+   const cells=r.map((c,i)=>{const o2=typeof c==='object'&&c?c:{t:c};const mw=W[i]-2*pad;return{m:wrap(o2.t,sz,!!o2.b,mw),s:o2.s?wrap(o2.s,ssz,false,mw):[],b:!!o2.b}});
+   const h=Math.max(...cells.map(c=>c.m.length*(sz+3.2)+c.s.length*(ssz+3)))+2*pad-1;
+   if(d.room(h))head();
+   if(z++%2)d.rect(MX,d.y,CW,h,ZEB);
+   let x=MX;cells.forEach((c,i)=>{let y=d.y+pad+sz;c.m.forEach(l=>{d.txt(x+pad,y,l,sz,c.b);y+=sz+3.2});c.s.forEach(l=>{d.txt(x+pad,y,l,ssz,false,GREY);y+=ssz+3});x+=W[i]});
+   d.y+=h;d.hl(MX,MX+CW,d.y)}
+  d.y+=10};
+ /* Chiffres clés en cases */
+ d.kpis=L=>{const g=10,w=(CW-g*(L.length-1))/L.length,h=62;d.room(h+10);L.forEach(([lab,val,unit],i)=>{const x=MX+i*(w+g);d.rect(x,d.y,w,h,i===0?DARK:ZEB);
+  d.txt(x+10,d.y+16,enc(lab),8.5,true,i===0?VOLT:GREY);d.txt(x+10,d.y+40,enc(val),19,true,i===0?'#ffffff':INK);d.txt(x+10,d.y+54,enc(unit),8,false,i===0?'#c4c7cc':GREY)});d.y+=h+12};
+ /* Case à cocher + texte (listes de courses) */
+ d.check=(t,s)=>{const sz=9.5,lh=sz*1.4,ls=wrap(t,sz,false,CW-18),ss=s?wrap(s,8,false,CW-18):[];d.room(lh*ls.length+ss.length*11);
+  d.frame(MX+1,d.y+2.5,8,8,'#8b8f96',.8);ls.forEach(l=>{d.txt(MX+16,d.y+sz*1.02,l,sz);d.y+=lh});ss.forEach(l=>{d.txt(MX+16,d.y+8,l,8,false,GREY);d.y+=11});d.y+=2};
+ d.blocks=(L,o={})=>{for(const x of L){if(x.b)d.para(x.t,{b:1,sz:(o.sz||9.5)+.5,after:2});else if(x.li)d.bullets([x.t],{sz:o.sz||9.5});else d.para(x.t,{sz:o.sz||9.5,c:/^Sources? :/.test(x.t)?GREY:undefined})}};
+ /* Liste à cocher sur 2 colonnes (courses) : rayon en gras, puis ses articles */
+ d.checks2=groups=>{const g=16,cw=(CW-g)/2,sz=9.5,lh=sz*1.4,E=[];
+  for(const gr of groups){E.push({h:1,t:enc(gr.rn),H:lh+4});for(const x of gr.L){const ls=wrap(x.t,sz,false,cw-16),ss=x.s?wrap(x.s,8,false,cw-16):[];E.push({ls,ss,H:ls.length*lh+ss.length*11+2})}}
+  let col=0,y0=d.y,y=d.y,ymax=d.y;const lim=()=>PH-MB;
+  E.forEach((e,i)=>{const nx=E[i+1],need=e.h&&nx?e.H+nx.H:e.H;
+   if(y+need>lim()){ymax=Math.max(ymax,y);if(col===0){col=1;y=y0}else{d.page();col=0;y0=y=d.y;ymax=d.y}}
+   const x=MX+col*(cw+g);
+   if(e.h){d.txt(x,y+4+sz*1.02,e.t,sz+.5,true);y+=e.H;return}
+   d.frame(x+1,y+2.5,8,8,'#8b8f96',.8);e.ls.forEach(l=>{d.txt(x+16,y+sz*1.02,l,sz);y+=lh});e.ss.forEach(l=>{d.txt(x+16,y+8,l,8,false,GREY);y+=11});y+=2});
+  d.y=Math.max(ymax,y)+8};
+ d.out=()=>{const N=P.length,ft=enc('Nutrition et sport · '+title);
+  P.forEach((o,i)=>{ops=o;d.hl(MX,PW-MX,PH-38,LINE,.5);d.txt(MX,PH-25,ft,8,false,GREY);const pg=enc(`Page ${i+1} / ${N}`);d.txt(PW-MX-tw(pg,8,false),PH-25,pg,8,false,GREY)});
+  let s='%PDF-1.4\n%âãÏÓ\n';const off=[];const obj=(n,b)=>{off[n]=s.length;s+=n+' 0 obj\n'+b+'\nendobj\n'};
+  const now=new Date(),p2=n=>String(n).padStart(2,'0');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,`<< /Type /Pages /Kids [${P.map((_,i)=>(6+2*i)+' 0 R').join(' ')}] /Count ${N} >>`);
+  obj(3,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  obj(4,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  obj(5,`<< /Title (${pe(enc(title))}) /Creator (Nutrition et sport) /CreationDate (D:${now.getFullYear()}${p2(now.getMonth()+1)}${p2(now.getDate())}${p2(now.getHours())}${p2(now.getMinutes())}00) >>`);
+  P.forEach((o,i)=>{const c=o.join('\n');obj(6+2*i,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${7+2*i} 0 R >>`);obj(7+2*i,`<< /Length ${c.length} >>\nstream\n${c}\nendstream`)});
+  const n=6+2*N,xo=s.length;s+=`xref\n0 ${n}\n0000000000 65535 f \n`;for(let k=1;k<n;k++)s+=String(off[k]).padStart(10,'0')+' 00000 n \n';
+  s+=`trailer\n<< /Size ${n} /Root 1 0 R /Info 5 0 R >>\nstartxref\n${xo}\n%%EOF\n`;
+  const u=new Uint8Array(s.length);for(let k=0;k<s.length;k++)u[k]=s.charCodeAt(k)&255;return u};
+ return d};
+/* ---------- Contenu des 2 dossiers ---------- */
+const DAYSN=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+const fmt=n=>Math.round(n).toLocaleString('fr-FR');
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+const today=()=>new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+const tblRows=t=>t?[...t.querySelectorAll('tr')].map(tr=>[...tr.children].map(txtOf)):[];
+const SAFE="Ce dossier est un repère éducatif, pas un avis médical. En cas de maladie, de grossesse, de douleur ou de traitement, demande l'avis d'un médecin ou d'un professionnel de santé.";
+
+const progPDF=()=>{const P=window.PROG;if(!P||!P.sess)return null;const d=mkDoc('Mon programme sportif');d.page();
+ d.cover('Mon programme sportif','Créé le '+today());
+ const lead=txtOf($i('plead'));if(lead)d.para(lead,{sz:9.5,c:GREY,after:6});
+ const ph=$i('phealth');if(ph&&txtOf(ph)){d.h2('À surveiller');d.blocks(blocksOf(ph))}
+ d.h1('Ma semaine');
+ d.table([{t:'Jour',w:.2},{t:'Au programme',w:.8}],DAYSN.map((nm,i)=>{const L=(P.week[i]||[]);return[{t:nm,b:1},L.length?L.map(x=>strip(x.t)).join(' + '):'Repos : marche, étirements']}));
+ const lv=$i('plvl');if(lv){const li=[...lv.querySelectorAll('li')].map(txtOf);if(li.length){d.h1("Mes règles d'entraînement");const h=txtOf(lv.querySelector('h3'));if(h)d.para(h,{b:1,sz:10.5,after:3});d.bullets(li)}}
+ const wn=txtOf($i('pweekn'));if(wn)d.para(wn,{sz:9,c:GREY});
+ d.h1('Mes séances');
+ const ks=Object.keys(P.sess);
+ ks.forEach((k,i)=>{const S=P.sess[k];if(i)d.y+=6;d.h2(S.n||'Séance',strip(S.warm));
+  d.table([{t:'Exercice',w:.43},{t:'Séries × reps',w:.16},{t:'Charge',w:.27},{t:'Repos',w:.14}],
+   S.ex.map(e=>[{t:(e.warnA?'(adapté) ':'')+strip(e.name),s:strip(e.cue)||null,b:1},strip(e.sets),strip(e.load)||'-',strip(e.rest)]))});
+ const t4=$i('p4w')&&$i('p4w').querySelector('table');if(t4){const R=tblRows(t4);if(R.length>1){d.h1('Mes 4 semaines de progression');d.para("Tu n'augmentes que si tu as réussi toutes tes reps proprement la semaine d'avant.",{sz:9,c:GREY});
+  const n=R[0].length,w0=.28;d.table(R[0].map((t,i)=>({t,w:i?(1-w0)/(n-1):w0})),R.slice(1).map(r=>r.map((c,i)=>i?c:{t:c,b:1})))}}
+ const C=(P.cond||[]).filter(c=>!c.opt);if(C.length){d.h1('Les séances de ton sport');
+  C.forEach(c=>{d.h2(strip(c.t),c.sp?strip(c.sp):null);d.table([{t:'Bloc',w:.3},{t:'Contenu',w:.7}],(c.b||[]).map(([a,v])=>[{t:strip(a),b:1},strip(v)]))})}
+ d.h1('Sécurité');d.bullets(['Échauffe-toi 5 à 10 min avant chaque séance, puis fais 1 ou 2 séries légères du premier exercice.','Douleur dans la poitrine, malaise ou essoufflement anormal : tu arrêtes et tu consultes.','Une douleur articulaire qui dure : allège ou remplace l\'exercice, et parles-en à un professionnel.']);
+ d.para(SAFE,{sz:8.5,c:GREY});
+ return d.out()};
+
+const dietPDF=()=>{const B=window.BAL,M=window.MENU_DAY,CO=window.COURSES;if(!B||!M||!CO)return null;const d=mkDoc('Ma diète et mes courses');d.page();
+ const d0=M(0),d27=M(27);
+ d.cover('Ma diète et mes courses','Créé le '+today()+(d0&&d27?' · menus du '+d0.label+' au '+d27.label:''));
+ const r=Math.round(B.base),lab=r<=-5?'Ton déficit':r>=5?'Ton surplus':'Ton écart',sg=(r<0?'-':r>0?'+':'')+fmt(Math.abs(r));
+ d.h1('Mes repères');
+ d.kpis([['Ton total',fmt(B.kc),'kcal par jour, en moyenne'],[lab,sg,'kcal par jour'],['Tu dépenses',fmt(B.tdee),'kcal par jour']]);
+ const tg0=$i('tgt'),tg=tg0&&(tg0.tagName==='TABLE'?tg0:tg0.querySelector('table'));if(tg){const R=tblRows(tg).filter(x=>x.some(Boolean));if(R.length>1){const n=R[0].length;d.table(R[0].map((t,i)=>({t,w:i?.66/(n-1):.34})),R.slice(1).map(x=>x.map((c,i)=>i?c:{t:c,b:1})))}}
+ const mn=txtOf($i('mnote'));if(mn)d.para(mn,{sz:9.5});
+ const dg=[...D.querySelectorAll('#dnotes .danger')];if(dg.length){d.h2('À lire');dg.forEach(c=>d.blocks(blocksOf(c),{sz:9}))}
+ d.h1('Mes menus');
+ for(let wk=0;wk<4;wk++){const a=M(wk*7),b=M(wk*7+6);if(!a)break;d.h2(`Semaine ${wk+1}`,b?`Du ${a.label} au ${b.label}`:null);
+  const rows=[];
+  for(let k=0;k<7;k++){const m=M(wk*7+k);if(!m)continue;
+   const tags=strip(String(m.tags||'').replace(/<\/span>/g,' · ')).replace(/\s*·\s*$/,'');
+   rows.push({grp:`${cap(m.label)} · ${fmt(m.kc)} kcal · P ${fmt(m.p)} g · G ${fmt(m.c)} g · L ${fmt(m.f)} g${tags?' · '+tags:''}`});
+   const t=D.createElement('template');t.innerHTML=m.html||'';
+   for(const it of t.content.querySelectorAll('.jmi')){const nm=txtOf(it.querySelector('.jmn'));const pl=it.querySelector('.plc');
+    if(pl){rows.push([{t:nm,b:1},{t:'Repas plaisir · '+txtOf(pl.querySelector('.plk')),b:1,s:[txtOf(pl.querySelector('.mt')),...[...pl.querySelectorAll('li')].map(txtOf)].filter(Boolean).join(', ')}]);continue}
+    const dish=[...it.children].find(x=>x.tagName==='B');rows.push([{t:nm,b:1},{t:txtOf(dish),b:1,s:[...it.querySelectorAll('.ing li')].map(txtOf).join(', ')}])}}
+  d.table([{t:'Repas',w:.2},{t:'Plat et quantités',w:.8}],rows)}
+ d.h1('Mes listes de courses');
+ const crsN=txtOf(D.querySelector('#courses .src'));if(crsN)d.para(crsN,{sz:8.5,c:GREY});
+ for(let wk=0;wk<4;wk++){const L=CO(wk);if(!L||!L.length)continue;const a=M(wk*7),b=M(wk*7+6);d.h2(`Courses de la semaine ${wk+1}`,a&&b?`Pour les menus du ${a.label} au ${b.label}`:null);
+  d.checks2(L)}
+ d.para(SAFE,{sz:8.5,c:GREY});
+ return d.out()};
+
+/* ---------- Enregistrer le fichier ---------- */
+let msgT=0;const say=t=>{let m=$i('pdf-msg');if(!m){m=D.createElement('div');m.id='pdf-msg';m.className='pdf-msg';m.setAttribute('role','status');D.body.appendChild(m)}m.textContent=t;m.hidden=false;clearTimeout(msgT);msgT=setTimeout(()=>{m.hidden=true},5000)};
+const saveFile=async(name,bytes)=>{const SA=!(window.claude&&window.claude.use);const ok='PDF créé : '+name;
+ if(!SA){const dl=await window.claude.use('downloads');if(!dl){say('Ici, le PDF ne peut pas être téléchargé : ouvre la version publique du site.');return}
+  try{await dl.save({filename:name,data:new Blob([bytes],{type:'application/pdf'})});say(ok)}
+  catch(err){const c=err&&err.code;say(c==='declined'?'Téléchargement annulé.':c==='rate_limited'?'Une demande est déjà ouverte : réessaie dans un instant.':c==='host_unavailable'?'Cette app ne peut pas enregistrer de fichier : ouvre le site dans un navigateur ou sur un ordinateur.':'Téléchargement impossible ici : ouvre la version publique du site.')}return}
+ const a=D.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));a.download=name;D.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);say(ok)};
+const make=async k=>{try{const u=k==='prog'?progPDF():dietPDF();if(!u){say('Réponds d\'abord au questionnaire : ton dossier se crée avec tes réponses.');return}
+  await saveFile(k==='prog'?'mon-programme-sportif.pdf':'ma-diete-et-mes-courses.pdf',u)}catch(e){console.error(e);say('Le PDF n\'a pas pu être créé. Recharge la page et réessaie.')}};
+D.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#pdf:"],button[data-pdf]');if(!a)return;e.preventDefault();make(a.dataset.pdf||a.getAttribute('href').slice(5))},true);
+
+/* ---------- Boutons dans Mon programme et Ma diète ---------- */
+const tile=(k,t,s)=>{const ico=window.FX&&window.FX.ico?window.FX.ico:()=>'';return`<a class="hub-t pdf-t" href="#pdf:${k}"><span class="fx-ic">${ico('file-down')}</span><span class="hub-tx"><b>${t}</b><small>${s}</small></span>${ico('chevron-right','chev')}</a>`};
+const inject=()=>{
+ const tp=D.querySelector('#programme .hub-tiles');if(tp&&!tp.querySelector('.pdf-row'))tp.insertAdjacentHTML('beforeend',`<div class="pdf-row"><p class="hub-lab">Mon dossier</p><div class="hub-grid">${tile('prog','Télécharger mon programme','PDF : toutes tes séances, à garder ou imprimer')}</div></div>`);
+ const td=D.querySelector('#diete .hub-tiles');if(td&&!td.querySelector('.pdf-row'))td.insertAdjacentHTML('beforeend',`<div class="pdf-row"><p class="hub-lab">Mon dossier</p><div class="hub-grid">${tile('diete','Télécharger ma diète et mes courses','PDF : 4 semaines de menus et tes listes de courses')}</div></div>`)};
+const prev=window.FX_AFTER;window.FX_AFTER=function(){if(prev)prev.apply(this,arguments);try{inject()}catch(e){console.error(e)}};
+inject();
+window.PDFX={progPDF,dietPDF,make,enc,wrap};
 })();
 </script>
 </body>
