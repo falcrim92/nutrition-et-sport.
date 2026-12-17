@@ -475,6 +475,16 @@ dl.blk dd{margin:0;font-size:15px}
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Nutri sport">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style id="ld-css">
+.ldh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.ldh h3{margin:0}
+.ldz{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px}.ldz.v{background:rgba(20,145,127,.2);color:var(--ok)}.ldz.j{background:rgba(224,148,0,.18);color:var(--mid)}.ldz.r{background:rgba(214,64,42,.2);color:var(--bad)}
+.ldn{margin:8px 0 4px}.ldn b{font-size:34px;line-height:1}.ldn span{font-size:14px;opacity:.75}
+.ldg{position:relative;height:14px;border-radius:99px;background:var(--line);margin:22px 0 12px}
+.ldf{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--ok)}.ldf.j{background:var(--mid)}.ldf.r{background:var(--bad)}
+.ldm{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink);text-decoration:none}.ldm.ldw{background:var(--mid)}
+.ldm em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:11px;font-style:normal;white-space:nowrap;opacity:.8}
+.ldsp{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+</style>
 </head>
 <body>
 
@@ -5394,6 +5404,7 @@ const renderSeance=()=>{const box=$('seance-in');if(!box)return;const P=window.P
  box.innerHTML=`<p class="lead">${st.length||ca.length?`Aujourd'hui, ${DN[wd]}, ton programme prévoit : <b>${esc([...st.map(x=>P.sess[x.k]?.n||x.t),...ca.map(x=>x.t)].join(' + '))}</b>.`:`Aujourd'hui, ${DN[wd]}, c'est repos dans ton programme : marche, étirements. Tu peux quand même choisir une séance.`}</p>
  ${seances().length?`<p class="mini">Semaine ${N} depuis ta première séance notée${N>4?` · ${(N-1)%4===0?'début d\'un nouveau cycle de 4 semaines : '+(Object.keys(window.SESS_RM||{}).length?'tes charges de référence sont déjà recalculées avec tes séances':'note bien tes séances : tes charges se recalculent avec'):'cycle '+(Math.floor((N-1)/4)+1)}`:''}.</p>`:''}
  ${formeHTML()}
+ ${loadCardHTML()}
  ${adaptHTML(false)}
  <h3 style="margin-top:14px">Choisis ta séance</h3>
  <div class="spick">${order.map(k=>{const v=P.sess[k];return`<div class="card sp${todayK.has(k)?' today':''}"><div class="sph"><h3>${esc(v.n)}</h3>${todayK.has(k)?'<span class="tday">Prévue aujourd\'hui</span>':''}</div><ul class="spl">${v.ex.map(o=>{const T=nextTarget(o);const L=T.last&&T.last.sets.filter(x=>x.ok&&+x.r>0);return`<li><span>${esc(strip(o.name))}</span><b>${tgtTxt(T,o)}</b>${L&&L.length?`<small>avant : ${esc(L.map(x=>(+x.kg?f1(+x.kg)+' kg × ':'')+x.r).join(', '))}</small>`:''}</li>`}).join('')}</ul><button class="go" data-k="${esc(k)}">Commencer cette séance</button></div>`}).join('')}</div>
@@ -5447,16 +5458,30 @@ const cardioForm=(t,opt={})=>{const c=$('cardio-f');const P=window.PROG||{};
    if((k==='strike'||k==='grap')&&g('crd')){const r=g('crd'),rm=g('crm')||3,rs=k==='strike'?(g('crs')??60):60,est=Math.round(r*rm+(r-1)*rs/60+(g('cdr')||0)+(k==='strike'?10:0));tx=`${r} rounds × ${rm} min${k==='grap'&&g('cdr')?' + '+g('cdr')+' min de technique':''}. Durée estimée : ${est} min${k==='strike'?', échauffement compris':''}.`;const cm=$('cmin');if(cm&&!cm.dataset.touched)cm.value=est}
    const r=+((document.querySelector('input[name=rpe]:checked')||{}).value||5);$('rpel').textContent=r+' : '+RPEL[r]+(min?' · charge de la séance : '+fmt(r*(g('cmin')||0)):'');
    a.textContent=tx};
-  c.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',auto));const cm=$('cmin');if(cm)cm.addEventListener('input',()=>{cm.dataset.touched='1'});auto();
+  const cm=$('cmin');if(cm)cm.addEventListener('input',()=>{cm.dataset.touched='1'});c.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',auto));auto();
   const cs=$('csport');if(cs)cs.addEventListener('change',()=>{v=cs.value;draw()});
   $('fc').addEventListener('submit',e=>{e.preventDefault();const min=g('cmin');if(!(min>0)){$('cmin').focus();return}
    const rpe=+((document.querySelector('input[name=rpe]:checked')||{}).value||5);const sv=(sel?v:opt.v)||null;
    const it={id:uid(),d:today(),k:'cardio',n:sel?((SPL.find(x=>x[0]===v)||[0,'Sport'])[1]):t,v:sv,kind:k,typ:($('ctyp')||{}).value||null,min,km:g('ckm'),m:g('cm'),dplus:g('cdp'),hr:g('chr'),stroke:($('cstr')||{}).value||null,detail:(($('cdet')||{}).value||'').trim().slice(0,80)||null,rounds:g('crd'),rmin:g('crm'),rest:g('crs'),spar:g('csp'),drill:g('cdr'),routes:g('cnr'),grade:(($('cgr')||{}).value||'').trim().slice(0,8)||null,played:g('cpl'),rpe,feel:rpeFeel(rpe),load:rpe*min,note:$('cnote').value.trim().slice(0,200)};
    for(const x in it)if(it[x]===null||it[x]==='')delete it[x];
    addItem('seance',it);if(typeof syncHooks==='function')syncHooks();renderSeance();
-   const box=$('seance-in');if(box)box.insertAdjacentHTML('afterbegin',`<div class="card okc" style="margin-bottom:16px"><h3>Séance enregistrée</h3><p>${esc(it.n)} · ${esc(cSum(it))} · effort ${rpe}/10.</p><p class="mini">Charge de la séance : <b>${fmt(it.load)}</b> (effort × minutes). Elle s'ajoute à ta charge de la semaine dans le bilan du mois.</p></div>`);window.scrollTo(0,0)});
+   const box=$('seance-in');if(box)box.insertAdjacentHTML('afterbegin',`<div class="card okc" style="margin-bottom:16px"><h3>Séance enregistrée</h3><p>${esc(it.n)} · ${esc(cSum(it))} · effort ${rpe}/10.</p><p class="mini">Charge de la séance : <b>${fmt(it.load)}</b> (effort × minutes).</p>${ldLine()}</div>`);window.scrollTo(0,0)});
   const f0=c.querySelector('#fc input:not([type=radio]),#fc select');if(f0&&!opt.nofocus)f0.focus()};
  draw()};
+/* ---------- Charge de la semaine (session-RPE) ---------- */
+const LDZ=r=>r==null?null:r>1.5?['r','Forte hausse']:r>1.3?['j','Hausse marquée']:r<0.7?['v','Semaine légère']:['v','Dans ta zone'];
+const ldInfo=()=>{const c=weekStats(0),P=[1,2,3,4].map(weekStats).filter(x=>x.load>0),avg=P.length>=2?P.reduce((s,x)=>s+x.load,0)/P.length:null;return{c,avg,r:avg&&c.load?c.load/avg:null,n:P.length}};
+const ldLine=()=>{const L=ldInfo();if(!L.c.load)return'';const z=LDZ(L.r);return`<p class="mini">Ta charge de la semaine : <b>${fmt(L.c.load)}</b>${L.r?` (${sgn(Math.round((L.r-1)*100),0)} % par rapport à tes 4 semaines d'avant)`:''}.</p>${L.r&&L.r>1.3?`<p class="al ${z[0]}">${z[1]} de ta charge cette semaine : allège ta prochaine séance (moins de rounds, de fractionné ou une série en moins) plutôt que d'en rajouter.</p>`:''}`};
+const loadCardHTML=()=>{const L=ldInfo(),[a]=wkRange(0),S=seances().filter(x=>x.d>=a);if(!S.length&&!L.avg)return'';
+ const G={};for(const x of S){const n=x.k==='cardio'?((x.v&&typeof SPK!=='undefined'&&SPK[x.v]?SPK[x.v].sn:null)||spName(x)):'Muscu';G[n]=(G[n]||0)+loadOf(x)}
+ const tot=L.c.load,z=LDZ(L.r),max=L.avg?Math.max(tot,L.avg*1.6):tot||1,pc=v=>Math.min(100,v/max*100).toFixed(1);
+ const msg=!L.avg?`Note tes séances pendant 2 semaines au moins : l'appli comparera ta semaine à tes semaines d'avant.`:L.r==null?`Pas encore de séance cette semaine. Ta moyenne des 4 semaines d'avant : <b>${fmt(L.avg)}</b>.`:L.r>1.5?`Ta charge dépasse de ${Math.round((L.r-1)*100)} % ta moyenne des 4 semaines d'avant. C'est une hausse forte : remplace une séance dure par une séance facile ou du repos, dors bien et garde tes féculents autour des séances.`:L.r>1.3?`Ta charge dépasse de ${Math.round((L.r-1)*100)} % ta moyenne des 4 semaines d'avant. Évite d'ajouter une séance dure d'ici lundi.`:`Ta moyenne des 4 semaines d'avant : <b>${fmt(L.avg)}</b>. ${L.r<1?`Il te reste environ <b>${fmt(L.avg*1.3-tot)}</b> avant une hausse marquée (+30 %).`:`Tu restes sous +30 % : c'est une hausse raisonnable.`}`;
+ return`<div class="card ldc" style="margin-top:12px"><div class="ldh"><h3>Ta charge cette semaine</h3>${z?`<span class="ldz ${z[0]}">${z[1]}</span>`:''}</div>
+ <p class="ldn"><b>${fmt(tot)}</b> <span>effort × minutes, tous sports</span></p>
+ ${L.avg?`<div class="ldg" role="img" aria-label="Charge de la semaine ${fmt(tot)}, moyenne ${fmt(L.avg)}"><i class="ldf ${z?z[0]:'v'}" style="width:${pc(tot)}%"></i><s class="ldm" style="left:${pc(L.avg)}%"><em>moyenne</em></s><s class="ldm ldw" style="left:${pc(L.avg*1.3)}%"><em>+30 %</em></s></div>`:''}
+ ${Object.keys(G).length?`<p class="ldsp">${Object.entries(G).sort((x,y)=>y[1]-x[1]).map(([n,v])=>`<span class="chip">${esc(n)} <b>${fmt(v)}</b></span>`).join('')}</p>`:''}
+ <p class="al ${L.r&&L.r>1.3?z[0]:'v'}">${msg}</p>
+ <p class="src">Charge = effort ressenti de 1 à 10 × minutes, la même mesure pour la muscu et tous tes sports : <a href="https://pubmed.ncbi.nlm.nih.gov/11708692/">Foster 2001, session-RPE</a> <span class="ev s">Solide</span>. Comparer la semaine aux 4 d'avant et éviter les fortes hausses : <a href="https://bjsm.bmj.com/content/50/5/273">Gabbett 2016</a> <span class="ev m">Modéré</span> ; le seuil exact de +30 % est un repère <span class="ev f">Faible</span>.</p></div>`};
 /* Résumé d'une séance de sport, pour l'historique */
 const cSum=x=>{const k=x.kind||'gen';const p=[];if(x.typ&&k!=='gen'&&!String(x.n||'').toLowerCase().includes(x.typ.toLowerCase())&&!x.typ.toLowerCase().includes(String(x.n||'').toLowerCase()))p.push(x.typ);
  if(k==='swim'){if(x.m)p.push(fmt(x.m)+' m');p.push(x.min+' min');if(x.m)p.push(mmss(x.min/(x.m/100))+' /100 m')}
@@ -5476,6 +5501,7 @@ const renderDraft=(box,d,P)=>{const S=P.sess[d.k];const past=d.date!==today();
   <button type="button" class="lnk addset">+ Ajouter une série</button></div>`}).join('')}</div>
  <div class="card endf"><h3>Fin de séance</h3><form id="fend" class="sform">
  <fieldset class="rate r4"><legend>Comment c'était ?</legend>${[1,2,3,4].map(v=>`<label><input type="radio" name="feel" value="${v}"${v===(d.feel||2)?' checked':''}><span>${FEEL[v]}</span><small>${FEELH[v]}</small></label>`).join('')}</fieldset>
+ <fieldset class="rpe"><legend>Effort ressenti sur toute la séance, de 1 à 10</legend><div class="rpeb">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<label><input type="radio" name="rpe" value="${i}"${i===(d.rpe||[0,3,5,7,9][d.feel||2])?' checked':''}><span>${i}</span></label>`).join('')}</div><p class="mini" id="rpel">${(d.rpe||[0,3,5,7,9][d.feel||2])} : ${RPEL[d.rpe||[0,3,5,7,9][d.feel||2]]} · sert à calculer ta charge de la semaine</p></fieldset>
  <label class="ck"><input type="checkbox" id="spain"${d.pain?' checked':''}> J'ai eu une douleur (pas juste de la fatigue musculaire)</label>
  <label id="spainl"${d.pain?'':' hidden'}>Où et quand ?<input type="text" id="spaint" maxlength="120" value="${esc(d.painTxt||'')}" placeholder="ex. épaule droite au développé"></label>
  <fieldset class="rate r3"><legend>Pour les prochaines séances, je veux</legend>${['-','=','+'].map(v=>`<label><input type="radio" name="wish" value="${v}"${v===(d.wish||curWish())?' checked':''}><span>${WISH[v]}</span></label>`).join('')}</fieldset>
@@ -5491,7 +5517,7 @@ const renderDraft=(box,d,P)=>{const S=P.sess[d.k];const past=d.date!==today();
    b.setAttribute('aria-pressed',x.ok);b.closest('tr').classList.toggle('ok',x.ok);save();if(x.ok&&j<e.sets.length-1)startTimer(restSec(e.rest));else if(x.ok&&i<d.ex.length-1)startTimer(restSec(e.rest))}));
   card.querySelector('.addset').addEventListener('click',()=>{const l=e.sets[e.sets.length-1]||{kg:''};e.sets.push({kg:l.kg,r:'',ok:false});localStorage.setItem(DK,JSON.stringify(d));renderDraft(box,d,P);const c=box.querySelector(`.exl[data-i="${i}"]`);c&&c.scrollIntoView({block:'center'})})});
  const f=$('fend');
- f.addEventListener('change',()=>{d.feel=+(f.querySelector('input[name=feel]:checked')||{}).value||2;d.wish=(f.querySelector('input[name=wish]:checked')||{}).value||'=';d.pain=$('spain').checked;$('spainl').hidden=!d.pain;save()});
+ f.addEventListener('change',ev=>{const pf=d.feel;d.feel=+(f.querySelector('input[name=feel]:checked')||{}).value||2;if(ev.target.name==='feel'&&!d.rpeSet&&d.feel!==pf){const rv=[0,3,5,7,9][d.feel],ri=f.querySelector(`input[name=rpe][value="${rv}"]`);if(ri)ri.checked=true}if(ev.target.name==='rpe')d.rpeSet=1;d.rpe=+(f.querySelector('input[name=rpe]:checked')||{}).value||null;if(d.rpe&&$('rpel'))$('rpel').textContent=d.rpe+' : '+RPEL[d.rpe]+' · sert à calculer ta charge de la semaine';d.wish=(f.querySelector('input[name=wish]:checked')||{}).value||'=';d.pain=$('spain').checked;$('spainl').hidden=!d.pain;save()});
  f.addEventListener('input',()=>{d.painTxt=$('spaint').value;d.note=$('snote').value;save()});
  $('rt-x').addEventListener('click',stopTimer);
  $('sabort').addEventListener('click',e=>{const b=e.target;if(!b.dataset.ok){b.dataset.ok='1';b.textContent='Sûr ? Clique encore';return}dropDraft();stopTimer();renderSeance()});
@@ -5500,11 +5526,12 @@ const renderDraft=(box,d,P)=>{const S=P.sess[d.k];const past=d.date!==today();
   const prev={};for(const x of ex){const H=exHist(x.key);prev[x.key]=H.length?Math.max(...H.flatMap(h=>h.sets.filter(s=>s.ok).map(s=>e1(+s.kg||0,+s.r||0)))):null}
   const it={id:uid(),d:d.date,k:d.k,n:d.n,wk:cycleWeek(),dur:Math.max(1,Math.round((Date.now()-d.start)/60000)),ex,feel:+(f.querySelector('input[name=feel]:checked')||{}).value||2,wish:(f.querySelector('input[name=wish]:checked')||{}).value||'=',pain:$('spain').checked,painTxt:$('spaint').value.trim().slice(0,120),note:$('snote').value.trim().slice(0,200)};
   if(it.dur>300)it.dur=null;
+  {const rp=+(f.querySelector('input[name=rpe]:checked')||{}).value||0;if(rp){it.rpe=rp;if(it.dur)it.load=rp*it.dur}}
   addItem('seance',it);dropDraft();syncHooks();
   const sets=ex.reduce((a,x)=>a+x.sets.length,0),ton=ex.reduce((a,x)=>a+x.sets.reduce((b,s)=>b+s.kg*s.r,0),0);
   const prs=ex.filter(x=>prev[x.key]!=null&&Math.max(...x.sets.map(s=>e1(s.kg,s.r)))>prev[x.key]).map(x=>x.name);
   renderSeance();
-  box.insertAdjacentHTML('afterbegin',`<div class="card okc" style="margin-bottom:16px"><h3>Séance enregistrée</h3><p>${sets} série${sets>1?'s':''}${ton?` · ${fmt(ton)} kg soulevés au total`:''}${it.dur?` · ${it.dur} min`:''} · ressenti : ${FEEL[it.feel]}.</p>${prs.length?`<p><b>Nouveau record :</b> ${esc(prs.join(', '))}.</p>`:''}${it.pain?'<p class="warnline">Douleur notée : la prochaine fois, ces exercices seront allégés. Si elle dure plus de quelques jours ou qu\'elle est vive, consulte un médecin ou un kiné.</p>':''}<p class="mini">Tes objectifs de la prochaine séance sont mis à jour ci-dessous.</p></div>`);window.scrollTo(0,0)})};
+  box.insertAdjacentHTML('afterbegin',`<div class="card okc" style="margin-bottom:16px"><h3>Séance enregistrée</h3><p>${sets} série${sets>1?'s':''}${ton?` · ${fmt(ton)} kg soulevés au total`:''}${it.dur?` · ${it.dur} min`:''} · ressenti : ${FEEL[it.feel]}.</p>${prs.length?`<p><b>Nouveau record :</b> ${esc(prs.join(', '))}.</p>`:''}${it.pain?'<p class="warnline">Douleur notée : la prochaine fois, ces exercices seront allégés. Si elle dure plus de quelques jours ou qu\'elle est vive, consulte un médecin ou un kiné.</p>':''}<p class="mini">Tes objectifs de la prochaine séance sont mis à jour ci-dessous.</p>${it.load?`<p class="mini">Charge de la séance : <b>${fmt(it.load)}</b> (effort ${it.rpe}/10 × ${it.dur} min).</p>`:''}${ldLine()}</div>`);window.scrollTo(0,0)})};
 const adaptHTML=(withTable=true)=>{const P=window.PROG;if(!P)return'';const S=seances(),St=strengthS();
  const since=+new Date(today())-14*864e5,rec=St.filter(x=>+new Date(x.d)>=since).length,planned=2*Object.values(P.week).reduce((a,d)=>a+d.filter(x=>x.s&&x.k).length,0);
  const al=[];
@@ -5744,6 +5771,7 @@ const openReset=from=>{window.openSheetHTML(`<p class="kick">Réinitialiser</p><
  go.addEventListener('click',async()=>{go.disabled=true;go.textContent='Effacement…';await resetAll(all_.checked);window.closeSheetX(true);if(location.hash==='#top')route();else location.hash='#top';window.scrollTo({top:0,behavior:'instant'})})};
 $('mreset').addEventListener('click',e=>{closeMenu(false);openReset(burger)});
 const CHANGES=[
+ ['17/12/2026',"Séance du jour : nouvelle carte « Ta charge cette semaine ». Muscu, boxe, course, JJB et tous tes sports sont additionnés (effort de 1 à 10 × minutes) et comparés à tes 4 semaines d'avant, avec une alerte si la charge monte de plus de 30 %. En fin de séance de muscu, tu notes aussi ton effort de 1 à 10."],
  ['15/12/2026',"Nouvel onglet Calcul calorique : tape le nom de ton produit et son poids, tu as le total des calories, protéines, lipides et glucides, avec une note d'équilibre sur 10. Produit de marque : recopie son étiquette."],
  ['15/12/2026',"Moins de texte, plus d'animations : calories, cibles du jour, semaine de menus, courses, charges, progression, sécurité et hormones s'expliquent en schémas colorés avec 3 lignes courtes. Le texte complet reste là, derrière « Plus de détails »."],
  ['15/12/2026',"Ton dossier en PDF : télécharge ton programme (toutes tes séances, ta semaine, tes 4 semaines de progression) et, à part, ta diète avec tes 4 semaines de menus et tes listes de courses. Boutons dans Mon programme, Ma diète et le menu ☰."],
