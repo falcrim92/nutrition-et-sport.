@@ -433,6 +433,13 @@ dl.blk dd{margin:0;font-size:15px}
 .crsr input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--acc)}
 .crsr small{display:block;opacity:.7;font-size:13px;margin-top:2px}
 .crsr label.done span{text-decoration:line-through;opacity:.55}
+.crsr li{display:flex;align-items:center;gap:6px}.crsr li>label{flex:1}
+.crs-del{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:inherit;opacity:.6;font-size:22px;line-height:1;cursor:pointer}.crs-del:hover{opacity:1}
+.crs-dates{margin:0 0 8px}
+.crs-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:4px 0 10px}
+.crs-add{display:flex;gap:8px;flex:1 1 280px;max-width:520px}.crs-add input{flex:1;min-width:0;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:inherit;font:inherit}
+.crs-hide{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:44px}.crs-hide input{width:20px;height:20px;accent-color:var(--acc)}
+.crs-fin{font-weight:700;color:var(--acc);margin:4px 0 8px}
 .crs-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 @media print{body.print-crs *{visibility:hidden}body.print-crs #courses,body.print-crs #courses *{visibility:visible}body.print-crs #courses{position:absolute;left:0;top:0;width:100%;color:#000}body.print-crs .crs-act,body.print-crs .crs-top .chips{display:none}body.print-crs .card{background:#fff!important;border:1px solid #999;box-shadow:none;color:#000}}
 /* v14 : formulaire par sport */
@@ -467,6 +474,16 @@ dl.blk dd{margin:0;font-size:15px}
 .sform label.rk input[type=time],.sform label.rk select{display:inline-block;width:auto;min-width:0;padding:4px 8px;margin:2px 4px;vertical-align:middle}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style id="ld-css">
+.ldh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.ldh h3{margin:0}
+.ldz{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px}.ldz.v{background:rgba(20,145,127,.2);color:var(--ok)}.ldz.j{background:rgba(224,148,0,.18);color:var(--mid)}.ldz.r{background:rgba(214,64,42,.2);color:var(--bad)}
+.ldn{margin:8px 0 4px}.ldn b{font-size:34px;line-height:1}.ldn span{font-size:14px;opacity:.75}
+.ldg{position:relative;height:14px;border-radius:99px;background:var(--line);margin:22px 0 12px}
+.ldf{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--ok)}.ldf.j{background:var(--mid)}.ldf.r{background:var(--bad)}
+.ldm{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink);text-decoration:none}.ldm.ldw{background:var(--mid)}
+.ldm em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:11px;font-style:normal;white-space:nowrap;opacity:.8}
+.ldsp{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+</style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0c0d0f">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -559,6 +576,7 @@ dl.blk dd{margin:0;font-size:15px}
 </div></div>
 <div class="lab full">Intolérances<div class="chk" id="intol"><label><input type="checkbox" value="lactose">Lactose</label><label><input type="checkbox" value="gluten">Gluten (sans allergie)</label></div></div>
 <label class="full">Aliments que tu veux éviter <span class="hint">Séparés par des virgules, ex. : poisson, brocoli, pâtes</span><input id="avoid" type="text" placeholder="ex. poisson, tofu"></label>
+<label class="full">Budget courses par semaine <span class="hint">Pour toi seul, en euros. Tes menus s'adaptent : plats moins chers, mêmes calories et protéines. Vide si pas de limite.</span><span class="bud-in"><input id="bud" type="number" inputmode="numeric" min="0" max="1000" step="5" placeholder="ex. 50"><em>€ / semaine</em></span></label>
 <label class="full">Repas plaisir du week-end <span class="hint">Un repas libre d'environ 1 000 kcal chaque semaine, rattrapé du lundi au vendredi.</span><select id="cheat"><option value="sa">Samedi soir</option><option value="su">Dimanche midi</option><option value="no">Pas de repas plaisir</option></select></label>
 </div>
 </fieldset>
@@ -684,6 +702,7 @@ dl.blk dd{margin:0;font-size:15px}
 <p>Tout ce qu'il faut pour une semaine de menus, additionné et rangé par rayon, en poids à acheter (cru ou sec). Coche au fur et à mesure au magasin : tes coches restent enregistrées sur cet appareil.</p>
 <div id="courses"></div>
 <div class="cards" id="dnotes"></div>
+<div id="budget-box"></div>
 </div>
 </section>
 </div>
@@ -2641,6 +2660,61 @@ span.hint.fx-cl.fx-op{display:block}
 .cc-head[hidden]{display:none}
 .cc-lab>.ax-k{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
 .cc-lab>.ax-k .fxi{width:18px;height:18px;flex:none}
+/* ---------- Budget courses ---------- */
+.bud-in{display:flex;align-items:center;gap:10px}
+.bud-in input{max-width:150px}
+.bud-in em{font-style:normal;color:var(--soft);font-weight:600;white-space:nowrap}
+.budn{margin:8px 0 0;font-weight:500;color:var(--soft);font-size:14.5px}.budn b{color:var(--ink)}.budn.ok b{color:var(--acc)}.budn.or b{color:hsl(28,100%,60%)}
+.crs-cost{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:12px 0 4px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:15px;color:var(--soft)}
+.crs-cost b{color:var(--ink);font-size:17px}.crs-cost.ok b{color:var(--acc)}.crs-cost.over b{color:hsl(28,100%,60%)}
+.crs-cost{justify-content:space-between;align-items:center}.crs-cost small{font-size:13.5px;color:var(--sec2);margin-left:6px}
+.crs-cost a{color:var(--acc);font-weight:700;font-size:14px}
+.crs-e{margin-left:auto;padding-left:10px;font-style:normal;font-size:13px;font-weight:700;color:var(--soft);white-space:nowrap;align-self:flex-start;padding-top:2px}
+.crs label{width:100%}
+.bd-card .bd-big{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px}
+.bd-big b{font:800 clamp(52px,14vw,72px)/1 'Barlow Condensed',Outfit,sans-serif;color:var(--acc);font-variant-numeric:tabular-nums}
+.bd-big>span{font-size:17px;font-weight:700;color:var(--soft)}
+.bd-st{font-style:normal;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(200,240,60,.14);color:var(--acc)}
+.bd-st.or{background:hsla(28,100%,56%,.16);color:hsl(28,100%,62%)}
+.bd-rows{display:grid;gap:6px;margin:16px 0 4px}
+.bd-row{display:grid;grid-template-columns:104px 1fr 56px;align-items:center;gap:10px}
+.bd-l{font-size:13px;font-weight:700;color:var(--soft);line-height:1.25}
+.bd-bar{position:relative;height:24px;border-radius:8px;background:rgba(255,255,255,.05)}
+.bd-b{position:absolute;left:0;top:0;bottom:0;border-radius:8px;transform-origin:left center}
+.bd-card .bd-bar i.base{background:#5b6068}.bd-card .bd-bar i.ok,.bd-card .bd-bar i.k{background:var(--acc)}.bd-card .bd-bar i.or{background:hsl(28,100%,56%)}
+.bd-card .bd-bar i.bd-cap{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px dashed #fff;background:none}
+.bd-cap em{position:absolute;top:-20px;transform:translateX(-50%);font-style:normal;font-size:11.5px;font-weight:800;color:#fff;white-space:nowrap}
+.bd-row:last-child{margin-top:14px}
+.bd-v{font-size:16px;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}.bd-v.mute{color:var(--sec2)}
+.bd-mid{display:flex;align-items:center;gap:6px;padding-left:114px;color:var(--acc);font-size:14px}
+.bd-mid .ax-ar{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.bd-wk{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 4px}
+.bd-wa{position:absolute;left:0;right:0;top:0;height:84px;pointer-events:none;z-index:1}
+.bd-wcap{position:absolute;left:-4px;right:-4px;height:0;border-top:2px dashed rgba(255,255,255,.75)}
+.bd-w{display:flex;flex-direction:column;align-items:center;gap:4px}
+.bd-wb{display:flex;align-items:flex-end;justify-content:center;width:100%;height:84px}
+.bd-w b{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:-4px}
+.bd-card .bd-wb i{display:block;width:min(46px,70%);border-radius:8px 8px 3px 3px;background:var(--acc);transform-origin:bottom center}
+.bd-card .bd-wb i.or{background:hsl(28,100%,56%)}
+.bd-w small{font-size:11.5px;color:var(--sec2);font-weight:700}
+.bd-card .ax-lines i.k{background:var(--acc)}.bd-card .ax-lines i.ok{background:var(--acc)}.bd-card .ax-lines i.or{background:hsl(28,100%,56%)}
+.bd-card .ax-lines a{color:var(--acc);font-weight:700}
+.bd-card.in .bd-b{animation:axGrow .8s cubic-bezier(.2,.8,.2,1) both .15s}
+.bd-card.in .bd-row:last-child .bd-b{animation-delay:.55s}
+.bd-card.in .bd-wb i{animation:axGrowY .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.12s + .7s)}
+.bd-card.in .bd-mid{animation:axPop .4s ease both .45s}
+.bd-card.in .bd-mid .ax-ar path{animation:axDraw .6s ease both .45s}
+.bd-card.in .bd-cap,.bd-card.in .bd-wcap{animation:axFade .5s ease both 1.1s}
+.bd-more{margin-top:12px}
+.bd-more h4{margin:16px 0 8px;font-size:15px;color:var(--ink)}
+.bd-top{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.bd-top li{display:grid;grid-template-columns:120px 1fr 64px;align-items:center;gap:10px;font-size:14px}
+.bd-top li i{height:12px;border-radius:6px;background:hsl(28,100%,56%);min-width:4px}
+.bd-top li b{text-align:right;font-variant-numeric:tabular-nums}
+.bd-px td:nth-child(2){white-space:normal}
+.bd-tips{margin:0;padding-left:20px;display:grid;gap:6px}
+@media (prefers-reduced-motion:reduce){.bd-card.in .bd-b,.bd-card.in .bd-wb i,.bd-card.in .bd-mid,.bd-card.in .bd-cap,.bd-card.in .bd-wcap{animation:none!important}}
+.bd-wk{max-width:560px}
 
 </style>
 <header class="band hero">
@@ -3723,6 +3797,21 @@ const FD={
  leg:{n:'légumes',p:2.4,c:7.3,f:0.1,t:[],k:[]},
  ging:{n:'tisane au gingembre',p:0,c:0,f:0,t:[],k:['gingembre']}
 };
+/* Prix moyens (€) : [prix d'achat, unité, achat par g mangé, source]. i = Insee, novembre 2026 ; i19 = Insee décembre 2019 actualisé de +25 % (hausse des prix alimentaires) ; e = estimation, grande surface, marque distributeur */
+const PX={poulet:[12,'kg de filet',1.3,'e'],dinde:[11,'kg d\'escalope',1.3,'e'],porc:[13.84,'kg de rôti dans le filet',1.3,'i'],steak:[31.13,'kg de rumsteck',1.3,'i'],boeufh:[14.75,'kg de steak haché',1.3,'i19'],
+ thon:[15.7,'kg égoutté (boîte)',1,'e'],cabillaud:[20,'kg de filet',1.2,'e'],saumon:[20,'kg de pavé',1.2,'e'],sardines:[16,'kg égoutté (boîte)',1,'e'],crevettes:[17.19,'kg de crevettes roses',1,'i'],
+ oeufs:[0.38,'œuf plein air',1/50,'e'],tofu:[9,'kg',1,'e'],edamame:[6,'kg (surgelé)',1,'e'],lentilles:[3,'kg sec',1/2.5,'e'],pchiches:[3,'kg sec',1/2.4,'e'],hrouges:[3.6,'kg égoutté (boîte)',1,'e'],
+ cottage:[7.5,'kg',1,'e'],yaourt:[1.8,'kg',1,'i19'],lait:[1.09,'litre',1/1030,'i19'],soja:[1.8,'litre',1/1030,'e'],mozza:[9,'kg',1,'e'],feta:[13,'kg',1,'e'],houmous:[10,'kg',1,'e'],pb:[9,'kg',1,'e'],
+ noix:[18,'kg de cerneaux',1,'e'],amandes:[15,'kg',1,'e'],courge:[14,'kg',1,'e'],riz:[2.2,'kg sec',1/2.8,'e'],rizc:[2.8,'kg sec',1/2.6,'e'],pates:[1.93,'kg sec',1/2.5,'i19'],quinoa:[7,'kg sec',1/2.7,'e'],
+ couscous:[1.9,'kg sec',1/2.5,'e'],boulgour:[3,'kg sec',1/2.6,'e'],nouilles:[5,'kg sec',1/2.4,'e'],porridge:[2,'kg de flocons d\'avoine',0.16,'e'],granola:[7,'kg',1,'e'],
+ pdt:[1.95,'kg',1,'i'],patd:[3.5,'kg',1,'e'],pain:[5,'kg de pain complet',1,'e'],painb:[4.13,'kg de baguette',1,'i'],tortilla:[0.22,'tortilla',1/49,'e'],
+ banane:[2.1,'kg',1.5,'i'],pomme:[3.14,'kg',1.1,'i'],orange:[2.8,'kg',1.35,'i'],kiwi:[0.94,'kiwi',1/76,'i'],fraises:[7,'kg (surgelées ou de saison)',1,'e'],myrtilles:[10,'kg (surgelées)',1,'e'],
+ dattes:[6,'kg',1,'e'],raisins:[6,'kg',1,'e'],huile:[9.29,'litre d\'huile d\'olive',1/920,'i19'],avocat:[1.1,'avocat',1/150,'e'],leg:[3.9,'kg (moyenne carottes, tomates, courgettes, haricots verts, oignons)',1,'i'],ging:[0,'',1,'e']};
+/* € par gramme mangé (cuit, égoutté ou épluché) */
+/* Budget serré : on achète surgelé (ou de saison), moins cher à qualité nutritionnelle égale */
+const PXE={leg:[2.6,'kg (surgelés ou de saison)',1,'e'],poulet:[8.5,'kg de filet surgelé',1.3,'e'],cabillaud:[12,'kg de filet surgelé',1.2,'e'],saumon:[15,'kg de pavé surgelé',1.2,'e'],crevettes:[12,'kg (surgelées)',1,'e'],fraises:[5,'kg (surgelées)',1,'e'],myrtilles:[8,'kg (surgelées)',1,'e']};
+let PXO=null;
+const pxg=id=>{const x=(PXO&&PXO[id])||PX[id];if(!x)return 0;const[e,u,f]=x;return /^kg/.test(u)?e*f/1000:e*f};
 const TAGW={'gluten':'gluten','lactose':'lac','lait':'milk','produit laitier':'milk','laitage':'milk','viande':'meat','poisson':'fish','oeuf':'egg','soja':'soy','arachide':'peanut','cacahuete':'peanut','fruit a coque':'nuts','sesame':'sesame','crustace':'crust','fruit de mer':'crust','mollusque':'moll','sulfite':'sulf'};
 
 /* Repas types : p = protéine principale (choix dans l'ordre), c = féculent, x = extras fixes, v = légumes */
@@ -3897,7 +3986,7 @@ const srcTag=k=>{if(k==='prat'||!SPSRC[k])return'<span class="ev f">Pratique cou
 const S={sex:'h',diet:'o'};
 const segBind=(id,key)=>{const bs=[...document.querySelectorAll('#'+id+' button')];const set=v=>{S[key]=v;for(const b of bs)b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false')};for(const b of bs)b.addEventListener('click',()=>{set(b.dataset.v);run()});return set};
 const setSex=segBind('sex','sex'),setDiet=segBind('diet','diet'),setMens=segBind('mens','mens');
-const IDS=['age','ht','wt','goal','mgoal','cheat','job','steps','avoid','ns','dur','type','mix2','t2','n2','t3','n3','spv','spec','np','spl','wplan','lvl','place','sil','env','legs','mank','msh','hp','hpt','hm','hmt','hb','hbt','nxt','cyl','amr'];
+const IDS=['age','ht','wt','goal','mgoal','cheat','job','steps','avoid','bud','ns','dur','type','mix2','t2','n2','t3','n3','spv','spec','np','spl','wplan','lvl','place','sil','env','legs','mank','msh','hp','hpt','hm','hmt','hb','hbt','nxt','cyl','amr'];
 const checks=()=>[...document.querySelectorAll('#alg input,#intol input,#noag input,#nohl input,#rel input,#eqp input,#bandr input')];
 const ck=c=>c.closest('.chk').id+':'+c.value;
 const save=()=>{const o={sex:S.sex,diet:S.diet,mens:S.mens||'',chk:checks().filter(c=>c.checked).map(ck)};for(const id of IDS)o[id]=$(id).value;try{localStorage.setItem('nutri2',JSON.stringify(o))}catch(e){}if(window.onProfileSave)window.onProfileSave(o)};
@@ -4246,8 +4335,11 @@ const run=()=>{
    if(!(x>=0)){x=0;y=Ct/c2}if(y<0){y=0;x=Math.min(Pt/p1,4*(Pt+Ct)/kpg(a))}}
   return[Math.min(Math.max(x,0),a.max||400),b?Math.min(Math.max(y,0),b.max||400):0]};
  const minG=(id,main)=>{const it=FD[id];return it.cnt?it.u[0]/it.cnt*(main&&id==='oeufs'?2:1):Math.max(it.mn||60,main&&it.p>=14?100:0)};
+ /* Budget : ECO = niveau d'économie (0 = menus normaux) */
+ let ECO=0;
+ const cpick=(cs,pid)=>{const L=(cs||[]).filter(id=>ok(id)&&id!==pid);if(!L.length)return undefined;if(!ECO)return L[0];const u=id=>pxg(id)/Math.max(1,FD[id].c);return L.slice().sort((a,b)=>u(a)-u(b))[0]};
  const prep=(tp,main)=>{if(avHit(tp.t))return null;const pid=tp.p.find(ok);if(!pid)return null;
-  const cid=(tp.c||[]).find(id=>ok(id)&&id!==pid);if((tp.c||[]).length&&!cid)return null;
+  const cid=cpick(tp.c,pid);if((tp.c||[]).length&&!cid)return null;
   const x=(tp.x||[]).filter(([id])=>ok(id)&&id!==pid&&id!==cid);
   let v=null;if(tp.v!=null){v=tp.v.split(', ').filter(s=>!avHit(s)).join(', ')}
   let t=tp.t;const NM2={yaourt:'yaourt',soja:'boisson soja',cottage:'cottage cheese',lait:'lait'},p0=tp.p[0];
@@ -4255,7 +4347,13 @@ const run=()=>{
    else t=t.replace(new RegExp(NM2[p0],'i'),m=>m[0]===m[0].toUpperCase()?NM2[pid][0].toUpperCase()+NM2[pid].slice(1):NM2[pid])}
   return{t,pid,cid,x,v,oil:main}};
  const list=(T,main,fb)=>{const r=T.map(t=>prep(t,main)).filter(Boolean);if(r.length)return r;const f=prep(fb,main);return f?[f]:[]};
- const LB=list(TB,0,FALL.B),LL=list(TL,1,FALL.L),LS=list(TS,0,FALL.S),LE=list(TE,0,FALL.E);
+ /* Coût type d'un plat (portion moyenne), pour garder les moins chers quand le budget est serré */
+ const tcost=(tp,main)=>{const a=FD[tp.pid];let c=Math.min(a.max||400,(main?35:20)/Math.max(.5,a.p/100))*pxg(tp.pid);
+  if(tp.cid){const b=FD[tp.cid];c+=Math.min(b.max||400,(main?60:35)/Math.max(1,b.c/100))*pxg(tp.cid)}
+  for(const[id,g]of tp.x)c+=g*pxg(id);if(tp.v!=null)c+=(main?200:100)*pxg('leg');return c};
+ const cut=(L,lv,main)=>{if(lv<2||L.length<=3)return L;const keep=Math.max(main?5:3,Math.ceil(L.length*(1-{2:.25,3:.45,4:.6}[lv])));
+  const k=L.slice().sort((a,b)=>tcost(a,main)-tcost(b,main)).slice(0,keep);return L.filter(x=>k.includes(x))};
+ let LB,LL,LS,LE,seq;
 
  /* Mois de menus : 28 jours */
  const five=P/w>1.6;
@@ -4264,13 +4362,14 @@ const run=()=>{
  const fatId=ok('huile')?'huile':ok('avocat')?'avocat':null;
  const pick=(Ls,i)=>Ls.length?Ls[i%Ls.length]:null;
  const IRON=['boeufh','steak','lentilles','sardines','hrouges','tofu','pchiches','edamame'],FISH3=['saumon','sardines'];
- const seq=[];{let ptr=0;const nL=LL.length,win=Math.min(nL-1,6);
+ const mkSeq=()=>{const seq=[];let ptr=0;const nL=LL.length,win=Math.min(nL-1,6);
   for(let s=0;s<56&&nL;s++){let tr=0,c;
    const prev=seq[s-1],recent=seq.slice(-win),cand=[];for(let k=0;k<nL;k++)cand.push([LL[(ptr+k)%nL],k]);
    const perPen=x=>cyc&&isPer(Math.floor(s/2))&&!(IRON.includes(x.pid)||(mens==='d'&&FISH3.includes(x.pid)))?5:0;
    const sc=([x])=>(x===prev?100:0)+(recent.includes(x)?10:0)+perPen(x)+(s%2===1&&prev&&x.pid===prev.pid?1:0);
    let best=cand[0];for(const cd of cand)if(sc(cd)<sc(best))best=cd;
-   c=best[0];tr=best[1]+1;seq.push(c);ptr=(ptr+tr)%nL}}
+   c=best[0];tr=best[1]+1;seq.push(c);ptr=(ptr+tr)%nL}return seq};
+ const plan=lv=>{ECO=lv;PXO=lv>=1?PXE:null;LB=cut(list(TB,0,FALL.B),lv,0);LL=cut(list(TL,1,FALL.L),lv,1);LS=cut(list(TS,0,FALL.S),lv,0);LE=cut(list(TE,0,FALL.E),lv,0);seq=mkSeq()};
  const rot=Ls=>{let ptr=0,prev=null;return avoid=>{const nn=Ls.length;if(!nn)return null;let best=null,bs=1e9,bk=0;
   for(let k=0;k<nn;k++){const x=Ls[(ptr+k)%nn],sc=(x===prev?10:0)+(avoid.includes(x.pid)?1:0);if(sc<bs){bs=sc;best=x;bk=k}}
   ptr=(ptr+bk+1)%nn;prev=best;return best}};
@@ -4324,12 +4423,23 @@ const run=()=>{
  }
  return{days,sumP,Xs}};
  /* Repas plaisir : on construit le mois une 1re fois pour connaître le repas qu'il remplace, puis on rattrape l'écart du lundi au vendredi */
- let MN=buildMonth(0);
+ const mkMN=()=>{let MN=buildMonth(0);
  if(CH){CH.X=MN.Xs.length?sum(MN.Xs)/MN.Xs.length:0;if(1000-CH.X<50){CH.K=Math.max(1000,Math.round(CH.X/50)*50);CH.E=0}else{CH.K=1000;CH.E=1000-CH.X}
   /* plancher : le rattrapage ne doit pas faire passer un jour de semaine sous le métabolisme de repos */
   const Emax=Math.max(0,5*(Math.min(...KDW.slice(0,5))-ree));
   if(CH.E>Emax){if(Emax<150){CH=null;chOff=true}else{CH.K=Math.floor((CH.X+Emax)/50)*50;CH.E=CH.K-CH.X;CH.cap=true}}
   if(CH)MN=buildMonth(CH.E/5)}
+ return MN};
+ /* Budget courses : coût de chaque semaine (prix moyens), puis menus moins chers si besoin, mêmes calories et protéines */
+ const wkCost=(D,wk)=>{let e=0;for(const dd of D.slice(wk*7,wk*7+7))for(const m of dd.meals)if(m&&!m.pl)for(const it of m.items)if(it.g>0)e+=it.g*pxg(it.id);return e};
+ const costs=D=>[0,1,2,3].map(k=>wkCost(D,k));
+ const avgC=c=>sum(c)/c.length;
+ const BUD=Math.max(0,Math.min(1000,+String($('bud').value||'').replace(',','.')||0));
+ plan(0);let MN=mkMN();const C0=costs(MN.days);let lvB=0,CB=C0,last=0;
+ if(BUD>0&&avgC(C0)>BUD){for(let lv=1;lv<=4;lv++){plan(lv);last=lv;const M2=mkMN(),C2=costs(M2.days);if(avgC(C2)<avgC(CB)-0.01){MN=M2;CB=C2;lvB=lv}if(avgC(CB)<=BUD)break}
+  if(last!==lvB){plan(lvB);MN=mkMN();CB=costs(MN.days)}}
+ const CMIN=BUD>0&&avgC(CB)>BUD?avgC(CB):null;
+ window.BUDGET={bud:BUD,lv:lvB,wk:CB,avg:avgC(CB),base:avgC(C0),min:CMIN,px:PX,pxe:lvB>=1?PXE:null,pxg};
  const days=MN.days,sumP=MN.sumP;
  /* P14 : remplacer un plat. Les plats proposés viennent des mêmes listes que tes menus : régime, allergies, aliments évités et halal sont donc déjà respectés */
  const SWK='menu-swaps',getSW=()=>{try{const o=JSON.parse(localStorage.getItem(SWK)||'{}')||{};return o.ms===MS&&o.sw?o.sw:{}}catch(e){return{}}};
@@ -4422,7 +4532,10 @@ const perTag=dd=>{const q=pdOf(dd.d);if(!(q>=0&&q<5))return '';return `<span cla
   const CAN={thon:[140,'boîte','boîtes',' de 140 g égoutté','Thon au naturel'],sardines:[95,'boîte','boîtes',' de 95 g égoutté',"Sardines à l'huile"],hrouges:[250,'boîte','boîtes',' de 400 g (250 g égoutté)','Haricots rouges']};
   const up=g=>g<100?Math.ceil(g/10)*10:g<1000?Math.ceil(g/50)*50:Math.ceil(g/100)*100;
   const kgT=g=>g>=1000?(g/1000).toLocaleString('fr-FR',{maximumFractionDigits:2})+' kg':fmt(g)+' g';
-  const line=(id,g,vs)=>{const r=line0(id,g,vs);if(window.HALAL&&FD[id]&&FD[id].t.includes('meat'))r.s=(r.s?r.s+' · ':'')+'halal';return r};
+  const line=(id,g,vs)=>{const r=line0(id,g,vs);if(window.HALAL&&FD[id]&&FD[id].t.includes('meat'))r.s=(r.s?r.s+' · ':'')+'halal';
+   if(PXO&&PXO[id]){if(id==='leg')r.s=r.s.replace('frais ou surgelés','surgelés ou de saison (moins chers)');else r.s=(r.s?r.s+' · ':'')+'surgelé : moins cher'}
+   r.e=g*pxg(id);return r};
+  const eur=e=>e<9.995?e.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €':Math.round(e).toLocaleString('fr-FR')+' €';window.EUR=eur;
   const line0=(id,g,vs)=>{const it=FD[id];
    if(id==='leg')return{t:'Légumes : '+kgT(up(g)),s:vs.length?vs.join(', ')+', frais ou surgelés':'au choix, frais ou surgelés'};
    if(RAW[id]){const[f,nmR]=RAW[id];return{t:nmR.charAt(0).toUpperCase()+nmR.slice(1)+' : '+kgT(up(g*f)),s:f!==1?'≈ '+kgT(Math.round(g/10)*10)+' après cuisson'+(['lentilles','pchiches'].includes(id)?' (ou en conserve, égouttés)':''):''}}
@@ -4434,24 +4547,45 @@ const perTag=dd=>{const q=pdOf(dd.d);if(!(q>=0&&q<5))return '';return `<span cla
    if(id==='huile'){return{t:"Huile d'olive : "+fmt(Math.ceil(g/0.92/10)*10)+' ml',s:'≈ '+Math.round(g/14)+' c. à soupe sur la semaine'}}
    return{t:(it.n.charAt(0).toUpperCase()+it.n.slice(1))+' : '+kgT(up(g)),s:''}};
   const CONDR=/épice|sauce|herbe|^ail|citron|bouillon|vinaigre|moutarde|curry|paprika|cumin|sel\b|poivre\b|soja|gingembre|persil|basilic|coriandre|thym/i;
-  const build=wk=>{const tot={},vs={},cd={};let ging=0;
-   for(const dd of days.slice(wk*7,wk*7+7))for(const m of dd.meals)if(m)for(const it of m.items){if(it.id==='ging'){ging++;continue}if(!FD[it.id]||!(it.g>0))continue;tot[it.id]=(tot[it.id]||0)+it.g;if(it.id==='leg'&&it.v){for(const v of String(it.v).split(/,| et /).map(x=>x.trim()).filter(Boolean))(CONDR.test(v)?cd:vs)[v]=1}}
-   const out=[];for(const[rk,rn,ids]of RAY){const L=ids.filter(id=>tot[id]).map(id=>({id,...line(id,tot[id],Object.keys(vs).slice(0,8))}));if(L.length)out.push({rk,rn,L})}
+  /* Légumes détaillés : le poids d'un plat est partagé entre les légumes qu'il contient (poids moyen d'une pièce pour s'y retrouver au marché) */
+  const VNORM={'tomate':'tomates','salade verte':'salade','tomates cerises':'tomates cerises','oignon rouge':'oignon rouge','chou rouge':'chou rouge'};
+  const VMIX={'ratatouille':['courgettes','aubergines','poivrons','tomates','oignon'],'salade composée':['salade','tomates','concombre','carottes']};
+  const VPC={courgettes:[200,'courgette'],aubergines:[250,'aubergine'],poivrons:[150,'poivron'],tomates:[120,'tomate'],oignon:[100,'oignon'],'oignon rouge':[100,'oignon rouge'],carottes:[100,'carotte'],concombre:[300,'concombre'],brocoli:[400,'brocoli'],salade:[250,'salade'],poireaux:[150,'poireau'],navet:[150,'navet'],'chou rouge':[800,'chou rouge'],chou:[1000,'chou']};
+  const VW={oignon:.4,'oignon rouge':.4,'maïs':.6};const FROZ=/haricots|épinards|brocoli|poivron|courgette|champignon|carotte|chou-fleur|petits pois|au choix/;
+  const vegOf=v=>{v=v.toLowerCase().trim();if(VMIX[v])return VMIX[v];if(/choix/.test(v))return['au choix'];return[VNORM[v]||v]};
+  const vegLine=(n,g)=>{const nm=n==='au choix'?'Légumes au choix':n.charAt(0).toUpperCase()+n.slice(1);const pc=VPC[n];const q=pc?Math.max(1,Math.round(g/pc[0])):0;
+   return{id:'leg:'+n,t:nm+' : '+kgT(up(g)),s:[pc&&g>=pc[0]*0.6?'≈ '+q+' '+pc[1]+(q>1?'s':''):'',n==='maïs'?'en boîte ou surgelé':FROZ.test(n)?(PXO&&PXO.leg?'surgelés (moins chers)':'frais ou surgelés'):(PXO&&PXO.leg?'de saison (moins cher)':'')].filter(Boolean).join(', '),e:g*pxg('leg')}};
+  const XK='courses-extra';const getX=()=>{try{return JSON.parse(localStorage.getItem(XK)||'[]')||[]}catch(e){return[]}};const putX=a=>{try{localStorage.setItem(XK,JSON.stringify(a))}catch(e){}};
+  const build=wk=>{const tot={},vs={},cd={},vg={};let ging=0;
+   for(const dd of days.slice(wk*7,wk*7+7))for(const m of dd.meals)if(m)for(const it of m.items){if(it.id==='ging'){ging++;continue}if(!FD[it.id]||!(it.g>0))continue;tot[it.id]=(tot[it.id]||0)+it.g;if(it.id==='leg'){const ns=[];for(const v of String(it.v||'').split(/,| et /).map(x=>x.trim()).filter(Boolean)){if(CONDR.test(v)&&!/sauce tomate/i.test(v)){cd[v]=1;continue}if(/sauce tomate/i.test(v)){cd[v]=1;continue}ns.push(...vegOf(v))}const u=[...new Set(ns.length?ns:['au choix'])];const wt=n=>VW[n]||1,sw=u.reduce((a,n)=>a+wt(n),0);for(const n of u)vg[n]=(vg[n]||0)+it.g*wt(n)/sw}}
+   const out=[];for(const[rk,rn,ids]of RAY){const L=[];for(const id of ids){if(!tot[id])continue;if(id==='leg'){L.push(...Object.keys(vg).sort((a,b)=>(a==='au choix')-(b==='au choix')||vg[b]-vg[a]).map(n=>vegLine(n,vg[n])))}else L.push({id,...line(id,tot[id],Object.keys(vs).slice(0,8))})}if(L.length)out.push({rk,rn,L})}
    const rest=Object.keys(tot).filter(id=>!RAY.some(r=>r[2].includes(id)));if(rest.length)out.push({rk:'au',rn:'Autres',L:rest.map(id=>({id,...line(id,tot[id],[])}))});
    const EP=[];if(Object.keys(cd).length)EP.push({id:'cond',t:'Assaisonnements : '+Object.keys(cd).join(', '),s:'vérifie ton placard'});if(ging)EP.push({id:'ging',t:'Gingembre (frais ou en poudre)',s:'pour '+ging+' tisane'+(ging>1?'s':'')});if(EP.length)out.push({rk:'ep',rn:'Épices et assaisonnements',L:EP});
+   const X=getX();if(X.length)out.push({rk:'mx',rn:'Mes ajouts',L:X.map(x=>({id:x.id,t:x.t,s:'',x:1}))});
    return out};
   const CK='courses1';const getC=()=>{try{return JSON.parse(localStorage.getItem(CK)||'{}')||{}}catch(e){return{}}};const putC=o=>{try{localStorage.setItem(CK,JSON.stringify(o))}catch(e){}};
   const box=$('courses');
-  window.renderCourses=(wk)=>{if(!box)return;const C=getC();if(wk==null)wk=C.wk||0;C.wk=wk;putC(C);const L=build(wk);const ck=(C['w'+wk]||{});
+  window.renderCourses=(wk)=>{if(!box)return;const C=getC();const cur=Math.min(3,Math.floor(todayIdx()/7));if(wk==null)wk=C.wkd===todayISO()&&C.wk!=null?C.wk:cur;C.wk=wk;C.wkd=todayISO();putC(C);const L=build(wk);const ck=(C['w'+wk]||{});const hide=!!C.hide;
    const nT=L.reduce((a,r)=>a+r.L.length,0),nD=L.reduce((a,r)=>a+r.L.filter(x=>ck[x.id]).length,0);
-   box.innerHTML=`<div class="crs-top"><div class="chips" role="group" aria-label="Semaine">${[0,1,2,3].map(i=>`<button type="button" class="chipb${i===wk?' on':''}" data-cw="${i}" aria-pressed="${i===wk}">Semaine ${i+1}</button>`).join('')}</div><span class="mini">${nD} / ${nT} coché${nD>1?'s':''}</span></div>
-   <div class="crs">${L.map(r=>`<div class="card crsr"><h3>${esc(r.rn)}</h3><ul>${r.L.map(x=>`<li><label${ck[x.id]?' class="done"':''}><input type="checkbox" data-ci="${x.id}"${ck[x.id]?' checked':''}><span>${esc(x.t)}${x.s?`<small>${esc(x.s)}</small>`:''}</span></label></li>`).join('')}</ul></div>`).join('')}</div>
+   const MD=window.MENU_DAY,da=MD&&MD(wk*7),db=MD&&MD(wk*7+6);
+   const BG=window.BUDGET,wkE=L.reduce((a,r)=>a+r.L.reduce((b,x)=>b+(x.e||0),0),0);
+   const li=x=>`<li${ck[x.id]?' class="ck"':''}><label${ck[x.id]?' class="done"':''}><input type="checkbox" data-ci="${esc(x.id)}"${ck[x.id]?' checked':''}><span>${esc(x.t)}${x.s?`<small>${esc(x.s)}</small>`:''}</span>${x.e>=0.005?`<em class="crs-e">≈ ${eur(x.e)}</em>`:''}</label>${x.x?`<button type="button" class="crs-del" data-cx="${esc(x.id)}" aria-label="Retirer ${esc(x.t)}">×</button>`:''}</li>`;
+   const R=L.map(r=>{const todo=r.L.filter(x=>!ck[x.id]),done=r.L.filter(x=>ck[x.id]);const shown=hide?todo:todo.concat(done);return shown.length||r.rk==='mx'?`<div class="card crsr"><h3>${esc(r.rn)}${done.length?` <span class="mini">${done.length}/${r.L.length}</span>`:''}</h3><ul>${shown.map(li).join('')}</ul></div>`:''}).join('');
+   box.innerHTML=`<div class="crs-top"><div class="chips" role="group" aria-label="Semaine">${[0,1,2,3].map(i=>`<button type="button" class="chipb${i===wk?' on':''}" data-cw="${i}" aria-pressed="${i===wk}">${i===cur?'Cette semaine':'Semaine '+(i+1)}</button>`).join('')}</div><span class="mini">${nD} / ${nT} coché${nD>1?'s':''}</span></div>
+   ${da&&db?`<p class="mini crs-dates">Pour tes menus du ${esc(da.label)} au ${esc(db.label)}${wk===cur?' (semaine en cours)':''}.</p>`:''}
+   <p class="crs-cost${BG&&BG.bud?(wkE<=BG.bud+0.5?' ok':' over'):''}"><span>Coût estimé : <b>≈ ${Math.round(wkE)} €</b>${BG&&BG.bud?` <small>budget ${BG.bud} €</small>`:''}</span><a href="#/madiete/budget">Mon budget</a></p>
+   <div class="crs-tools"><form class="crs-add" id="crs-add"><input type="text" id="crs-new" maxlength="60" placeholder="Ajouter un article (ex. : café, papier toilette)" aria-label="Ajouter un article à la liste"><button type="submit" class="go alt2">Ajouter</button></form><label class="crs-hide"><input type="checkbox" id="crs-hide"${hide?' checked':''}> Masquer ce qui est coché</label></div>
+   ${nT&&nD===nT?'<p class="crs-fin">Tout est dans le panier. Bonnes courses !</p>':''}
+   <div class="crs">${R}</div>
    <div class="crs-act"><button type="button" class="go alt2" id="crs-copy">Copier la liste</button>${navigator.share?'<button type="button" class="go alt2" id="crs-share">Partager</button>':''}<button type="button" class="go pdf-go" data-pdf="diete">Télécharge ton menu et tes courses ici</button><button type="button" class="chipb" id="crs-clear">Tout décocher</button><span class="mini" id="crs-msg" role="status"></span></div>
-   <p class="src">Poids à acheter : féculents et légumes secs en poids sec, viandes et poissons en poids cru (environ 25 % de perte à la cuisson), à partir des poids cuits de tes menus. Ce sont des rendements moyens : ajuste à tes habitudes <span class="ev f">Faible</span>. Achète la viande et le poisson frais pour 2 à 3 jours, ou congèle le reste.</p>`;
-   const txt=()=>'Liste de courses, semaine '+(wk+1)+'\n'+L.map(r=>'\n'+r.rn+'\n'+r.L.map(x=>(ck[x.id]?'[x] ':'[ ] ')+x.t).join('\n')).join('\n');
-   box.querySelectorAll('[data-cw]').forEach(b=>b.addEventListener('click',()=>window.renderCourses(+b.dataset.cw)));
-   box.querySelectorAll('[data-ci]').forEach(c=>c.addEventListener('change',()=>{const C2=getC();const w2=C2['w'+wk]=C2['w'+wk]||{};if(c.checked)w2[c.dataset.ci]=1;else delete w2[c.dataset.ci];putC(C2);window.renderCourses(wk)}));
+   <p class="src">Les légumes d'un même plat se partagent son poids, et les pièces sont des poids moyens. Tes ajouts restent d'une semaine à l'autre. Poids à acheter : féculents et légumes secs en poids sec, viandes et poissons en poids cru (environ 25 % de perte à la cuisson), à partir des poids cuits de tes menus. Ce sont des rendements moyens : ajuste à tes habitudes <span class="ev f">Faible</span>. Achète la viande et le poisson frais pour 2 à 3 jours, ou congèle le reste.</p>`;
    const msg=t=>{const m=$('crs-msg');if(m)m.textContent=t};
+   const txt=()=>'Liste de courses, semaine '+(wk+1)+' : ≈ '+Math.round(wkE)+' €\n'+L.map(r=>'\n'+r.rn+'\n'+r.L.map(x=>(ck[x.id]?'[x] ':'[ ] ')+x.t+(x.e>=0.005?' (≈ '+eur(x.e)+')':'')).join('\n')).join('\n');
+   box.querySelectorAll('[data-cw]').forEach(b=>b.addEventListener('click',()=>window.renderCourses(+b.dataset.cw)));
+   $('crs-hide').addEventListener('change',e=>{const C2=getC();C2.hide=e.target.checked;putC(C2);window.renderCourses(wk)});
+   $('crs-add').addEventListener('submit',e=>{e.preventDefault();const t=$('crs-new').value.replace(/\s+/g,' ').trim();if(!t)return;const X=getX();if(X.some(x=>x.t.toLowerCase()===t.toLowerCase())){msg('Déjà dans ta liste.');return}X.push({id:'x'+Date.now().toString(36),t:t.charAt(0).toUpperCase()+t.slice(1)});putX(X);window.renderCourses(wk);const n=$('crs-new');if(n)n.focus()});
+   box.querySelectorAll('[data-cx]').forEach(b=>b.addEventListener('click',()=>{putX(getX().filter(x=>x.id!==b.dataset.cx));window.renderCourses(wk)}));
+   box.querySelectorAll('[data-ci]').forEach(c=>c.addEventListener('change',()=>{const C2=getC();const w2=C2['w'+wk]=C2['w'+wk]||{};if(c.checked)w2[c.dataset.ci]=1;else delete w2[c.dataset.ci];putC(C2);window.renderCourses(wk)}));
    $('crs-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(txt());msg('Liste copiée.')}catch(e){const ta=document.createElement('textarea');ta.value=txt();document.body.appendChild(ta);ta.select();try{document.execCommand('copy');msg('Liste copiée.')}catch(_){msg('Copie impossible ici : sélectionne la liste à la main.')}ta.remove()}});
    const sh=$('crs-share');if(sh)sh.addEventListener('click',()=>{navigator.share({title:'Liste de courses',text:txt()}).catch(()=>{})});
    $('crs-clear').addEventListener('click',()=>{const C2=getC();C2['w'+wk]={};putC(C2);window.renderCourses(wk)})};
@@ -5394,6 +5528,7 @@ const renderSeance=()=>{const box=$('seance-in');if(!box)return;const P=window.P
  box.innerHTML=`<p class="lead">${st.length||ca.length?`Aujourd'hui, ${DN[wd]}, ton programme prévoit : <b>${esc([...st.map(x=>P.sess[x.k]?.n||x.t),...ca.map(x=>x.t)].join(' + '))}</b>.`:`Aujourd'hui, ${DN[wd]}, c'est repos dans ton programme : marche, étirements. Tu peux quand même choisir une séance.`}</p>
  ${seances().length?`<p class="mini">Semaine ${N} depuis ta première séance notée${N>4?` · ${(N-1)%4===0?'début d\'un nouveau cycle de 4 semaines : '+(Object.keys(window.SESS_RM||{}).length?'tes charges de référence sont déjà recalculées avec tes séances':'note bien tes séances : tes charges se recalculent avec'):'cycle '+(Math.floor((N-1)/4)+1)}`:''}.</p>`:''}
  ${formeHTML()}
+ ${loadCardHTML()}
  ${adaptHTML(false)}
  <h3 style="margin-top:14px">Choisis ta séance</h3>
  <div class="spick">${order.map(k=>{const v=P.sess[k];return`<div class="card sp${todayK.has(k)?' today':''}"><div class="sph"><h3>${esc(v.n)}</h3>${todayK.has(k)?'<span class="tday">Prévue aujourd\'hui</span>':''}</div><ul class="spl">${v.ex.map(o=>{const T=nextTarget(o);const L=T.last&&T.last.sets.filter(x=>x.ok&&+x.r>0);return`<li><span>${esc(strip(o.name))}</span><b>${tgtTxt(T,o)}</b>${L&&L.length?`<small>avant : ${esc(L.map(x=>(+x.kg?f1(+x.kg)+' kg × ':'')+x.r).join(', '))}</small>`:''}</li>`}).join('')}</ul><button class="go" data-k="${esc(k)}">Commencer cette séance</button></div>`}).join('')}</div>
@@ -5447,16 +5582,30 @@ const cardioForm=(t,opt={})=>{const c=$('cardio-f');const P=window.PROG||{};
    if((k==='strike'||k==='grap')&&g('crd')){const r=g('crd'),rm=g('crm')||3,rs=k==='strike'?(g('crs')??60):60,est=Math.round(r*rm+(r-1)*rs/60+(g('cdr')||0)+(k==='strike'?10:0));tx=`${r} rounds × ${rm} min${k==='grap'&&g('cdr')?' + '+g('cdr')+' min de technique':''}. Durée estimée : ${est} min${k==='strike'?', échauffement compris':''}.`;const cm=$('cmin');if(cm&&!cm.dataset.touched)cm.value=est}
    const r=+((document.querySelector('input[name=rpe]:checked')||{}).value||5);$('rpel').textContent=r+' : '+RPEL[r]+(min?' · charge de la séance : '+fmt(r*(g('cmin')||0)):'');
    a.textContent=tx};
-  c.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',auto));const cm=$('cmin');if(cm)cm.addEventListener('input',()=>{cm.dataset.touched='1'});auto();
+  const cm=$('cmin');if(cm)cm.addEventListener('input',()=>{cm.dataset.touched='1'});c.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',auto));auto();
   const cs=$('csport');if(cs)cs.addEventListener('change',()=>{v=cs.value;draw()});
   $('fc').addEventListener('submit',e=>{e.preventDefault();const min=g('cmin');if(!(min>0)){$('cmin').focus();return}
    const rpe=+((document.querySelector('input[name=rpe]:checked')||{}).value||5);const sv=(sel?v:opt.v)||null;
    const it={id:uid(),d:today(),k:'cardio',n:sel?((SPL.find(x=>x[0]===v)||[0,'Sport'])[1]):t,v:sv,kind:k,typ:($('ctyp')||{}).value||null,min,km:g('ckm'),m:g('cm'),dplus:g('cdp'),hr:g('chr'),stroke:($('cstr')||{}).value||null,detail:(($('cdet')||{}).value||'').trim().slice(0,80)||null,rounds:g('crd'),rmin:g('crm'),rest:g('crs'),spar:g('csp'),drill:g('cdr'),routes:g('cnr'),grade:(($('cgr')||{}).value||'').trim().slice(0,8)||null,played:g('cpl'),rpe,feel:rpeFeel(rpe),load:rpe*min,note:$('cnote').value.trim().slice(0,200)};
    for(const x in it)if(it[x]===null||it[x]==='')delete it[x];
    addItem('seance',it);if(typeof syncHooks==='function')syncHooks();renderSeance();
-   const box=$('seance-in');if(box)box.insertAdjacentHTML('afterbegin',`<div class="card okc" style="margin-bottom:16px"><h3>Séance enregistrée</h3><p>${esc(it.n)} · ${esc(cSum(it))} · effort ${rpe}/10.</p><p class="mini">Charge de la séance : <b>${fmt(it.load)}</b> (effort × minutes). Elle s'ajoute à ta charge de la semaine dans le bilan du mois.</p></div>`);window.scrollTo(0,0)});
+   const box=$('seance-in');if(box)box.insertAdjacentHTML('afterbegin',`<div class="card okc" style="margin-bottom:16px"><h3>Séance enregistrée</h3><p>${esc(it.n)} · ${esc(cSum(it))} · effort ${rpe}/10.</p><p class="mini">Charge de la séance : <b>${fmt(it.load)}</b> (effort × minutes).</p>${ldLine()}</div>`);window.scrollTo(0,0)});
   const f0=c.querySelector('#fc input:not([type=radio]),#fc select');if(f0&&!opt.nofocus)f0.focus()};
  draw()};
+/* ---------- Charge de la semaine (session-RPE) ---------- */
+const LDZ=r=>r==null?null:r>1.5?['r','Forte hausse']:r>1.3?['j','Hausse marquée']:r<0.7?['v','Semaine légère']:['v','Dans ta zone'];
+const ldInfo=()=>{const c=weekStats(0),P=[1,2,3,4].map(weekStats).filter(x=>x.load>0),avg=P.length>=2?P.reduce((s,x)=>s+x.load,0)/P.length:null;return{c,avg,r:avg&&c.load?c.load/avg:null,n:P.length}};
+const ldLine=()=>{const L=ldInfo();if(!L.c.load)return'';const z=LDZ(L.r);return`<p class="mini">Ta charge de la semaine : <b>${fmt(L.c.load)}</b>${L.r?` (${sgn(Math.round((L.r-1)*100),0)} % par rapport à tes 4 semaines d'avant)`:''}.</p>${L.r&&L.r>1.3?`<p class="al ${z[0]}">${z[1]} de ta charge cette semaine : allège ta prochaine séance (moins de rounds, de fractionné ou une série en moins) plutôt que d'en rajouter.</p>`:''}`};
+const loadCardHTML=()=>{const L=ldInfo(),[a]=wkRange(0),S=seances().filter(x=>x.d>=a);if(!S.length&&!L.avg)return'';
+ const G={};for(const x of S){const n=x.k==='cardio'?((x.v&&typeof SPK!=='undefined'&&SPK[x.v]?SPK[x.v].sn:null)||spName(x)):'Muscu';G[n]=(G[n]||0)+loadOf(x)}
+ const tot=L.c.load,z=LDZ(L.r),max=L.avg?Math.max(tot,L.avg*1.6):tot||1,pc=v=>Math.min(100,v/max*100).toFixed(1);
+ const msg=!L.avg?`Note tes séances pendant 2 semaines au moins : l'appli comparera ta semaine à tes semaines d'avant.`:L.r==null?`Pas encore de séance cette semaine. Ta moyenne des 4 semaines d'avant : <b>${fmt(L.avg)}</b>.`:L.r>1.5?`Ta charge dépasse de ${Math.round((L.r-1)*100)} % ta moyenne des 4 semaines d'avant. C'est une hausse forte : remplace une séance dure par une séance facile ou du repos, dors bien et garde tes féculents autour des séances.`:L.r>1.3?`Ta charge dépasse de ${Math.round((L.r-1)*100)} % ta moyenne des 4 semaines d'avant. Évite d'ajouter une séance dure d'ici lundi.`:`Ta moyenne des 4 semaines d'avant : <b>${fmt(L.avg)}</b>. ${L.r<1?`Il te reste environ <b>${fmt(L.avg*1.3-tot)}</b> avant une hausse marquée (+30 %).`:`Tu restes sous +30 % : c'est une hausse raisonnable.`}`;
+ return`<div class="card ldc" style="margin-top:12px"><div class="ldh"><h3>Ta charge cette semaine</h3>${z?`<span class="ldz ${z[0]}">${z[1]}</span>`:''}</div>
+ <p class="ldn"><b>${fmt(tot)}</b> <span>effort × minutes, tous sports</span></p>
+ ${L.avg?`<div class="ldg" role="img" aria-label="Charge de la semaine ${fmt(tot)}, moyenne ${fmt(L.avg)}"><i class="ldf ${z?z[0]:'v'}" style="width:${pc(tot)}%"></i><s class="ldm" style="left:${pc(L.avg)}%"><em>moyenne</em></s><s class="ldm ldw" style="left:${pc(L.avg*1.3)}%"><em>+30 %</em></s></div>`:''}
+ ${Object.keys(G).length?`<p class="ldsp">${Object.entries(G).sort((x,y)=>y[1]-x[1]).map(([n,v])=>`<span class="chip">${esc(n)} <b>${fmt(v)}</b></span>`).join('')}</p>`:''}
+ <p class="al ${L.r&&L.r>1.3?z[0]:'v'}">${msg}</p>
+ <p class="src">Charge = effort ressenti de 1 à 10 × minutes, la même mesure pour la muscu et tous tes sports : <a href="https://pubmed.ncbi.nlm.nih.gov/11708692/">Foster 2001, session-RPE</a> <span class="ev s">Solide</span>. Comparer la semaine aux 4 d'avant et éviter les fortes hausses : <a href="https://bjsm.bmj.com/content/50/5/273">Gabbett 2016</a> <span class="ev m">Modéré</span> ; le seuil exact de +30 % est un repère <span class="ev f">Faible</span>.</p></div>`};
 /* Résumé d'une séance de sport, pour l'historique */
 const cSum=x=>{const k=x.kind||'gen';const p=[];if(x.typ&&k!=='gen'&&!String(x.n||'').toLowerCase().includes(x.typ.toLowerCase())&&!x.typ.toLowerCase().includes(String(x.n||'').toLowerCase()))p.push(x.typ);
  if(k==='swim'){if(x.m)p.push(fmt(x.m)+' m');p.push(x.min+' min');if(x.m)p.push(mmss(x.min/(x.m/100))+' /100 m')}
@@ -5476,6 +5625,7 @@ const renderDraft=(box,d,P)=>{const S=P.sess[d.k];const past=d.date!==today();
   <button type="button" class="lnk addset">+ Ajouter une série</button></div>`}).join('')}</div>
  <div class="card endf"><h3>Fin de séance</h3><form id="fend" class="sform">
  <fieldset class="rate r4"><legend>Comment c'était ?</legend>${[1,2,3,4].map(v=>`<label><input type="radio" name="feel" value="${v}"${v===(d.feel||2)?' checked':''}><span>${FEEL[v]}</span><small>${FEELH[v]}</small></label>`).join('')}</fieldset>
+ <fieldset class="rpe"><legend>Effort ressenti sur toute la séance, de 1 à 10</legend><div class="rpeb">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<label><input type="radio" name="rpe" value="${i}"${i===(d.rpe||[0,3,5,7,9][d.feel||2])?' checked':''}><span>${i}</span></label>`).join('')}</div><p class="mini" id="rpel">${(d.rpe||[0,3,5,7,9][d.feel||2])} : ${RPEL[d.rpe||[0,3,5,7,9][d.feel||2]]} · sert à calculer ta charge de la semaine</p></fieldset>
  <label class="ck"><input type="checkbox" id="spain"${d.pain?' checked':''}> J'ai eu une douleur (pas juste de la fatigue musculaire)</label>
  <label id="spainl"${d.pain?'':' hidden'}>Où et quand ?<input type="text" id="spaint" maxlength="120" value="${esc(d.painTxt||'')}" placeholder="ex. épaule droite au développé"></label>
  <fieldset class="rate r3"><legend>Pour les prochaines séances, je veux</legend>${['-','=','+'].map(v=>`<label><input type="radio" name="wish" value="${v}"${v===(d.wish||curWish())?' checked':''}><span>${WISH[v]}</span></label>`).join('')}</fieldset>
@@ -5491,7 +5641,7 @@ const renderDraft=(box,d,P)=>{const S=P.sess[d.k];const past=d.date!==today();
    b.setAttribute('aria-pressed',x.ok);b.closest('tr').classList.toggle('ok',x.ok);save();if(x.ok&&j<e.sets.length-1)startTimer(restSec(e.rest));else if(x.ok&&i<d.ex.length-1)startTimer(restSec(e.rest))}));
   card.querySelector('.addset').addEventListener('click',()=>{const l=e.sets[e.sets.length-1]||{kg:''};e.sets.push({kg:l.kg,r:'',ok:false});localStorage.setItem(DK,JSON.stringify(d));renderDraft(box,d,P);const c=box.querySelector(`.exl[data-i="${i}"]`);c&&c.scrollIntoView({block:'center'})})});
  const f=$('fend');
- f.addEventListener('change',()=>{d.feel=+(f.querySelector('input[name=feel]:checked')||{}).value||2;d.wish=(f.querySelector('input[name=wish]:checked')||{}).value||'=';d.pain=$('spain').checked;$('spainl').hidden=!d.pain;save()});
+ f.addEventListener('change',ev=>{const pf=d.feel;d.feel=+(f.querySelector('input[name=feel]:checked')||{}).value||2;if(ev.target.name==='feel'&&!d.rpeSet&&d.feel!==pf){const rv=[0,3,5,7,9][d.feel],ri=f.querySelector(`input[name=rpe][value="${rv}"]`);if(ri)ri.checked=true}if(ev.target.name==='rpe')d.rpeSet=1;d.rpe=+(f.querySelector('input[name=rpe]:checked')||{}).value||null;if(d.rpe&&$('rpel'))$('rpel').textContent=d.rpe+' : '+RPEL[d.rpe]+' · sert à calculer ta charge de la semaine';d.wish=(f.querySelector('input[name=wish]:checked')||{}).value||'=';d.pain=$('spain').checked;$('spainl').hidden=!d.pain;save()});
  f.addEventListener('input',()=>{d.painTxt=$('spaint').value;d.note=$('snote').value;save()});
  $('rt-x').addEventListener('click',stopTimer);
  $('sabort').addEventListener('click',e=>{const b=e.target;if(!b.dataset.ok){b.dataset.ok='1';b.textContent='Sûr ? Clique encore';return}dropDraft();stopTimer();renderSeance()});
@@ -5500,11 +5650,12 @@ const renderDraft=(box,d,P)=>{const S=P.sess[d.k];const past=d.date!==today();
   const prev={};for(const x of ex){const H=exHist(x.key);prev[x.key]=H.length?Math.max(...H.flatMap(h=>h.sets.filter(s=>s.ok).map(s=>e1(+s.kg||0,+s.r||0)))):null}
   const it={id:uid(),d:d.date,k:d.k,n:d.n,wk:cycleWeek(),dur:Math.max(1,Math.round((Date.now()-d.start)/60000)),ex,feel:+(f.querySelector('input[name=feel]:checked')||{}).value||2,wish:(f.querySelector('input[name=wish]:checked')||{}).value||'=',pain:$('spain').checked,painTxt:$('spaint').value.trim().slice(0,120),note:$('snote').value.trim().slice(0,200)};
   if(it.dur>300)it.dur=null;
+  {const rp=+(f.querySelector('input[name=rpe]:checked')||{}).value||0;if(rp){it.rpe=rp;if(it.dur)it.load=rp*it.dur}}
   addItem('seance',it);dropDraft();syncHooks();
   const sets=ex.reduce((a,x)=>a+x.sets.length,0),ton=ex.reduce((a,x)=>a+x.sets.reduce((b,s)=>b+s.kg*s.r,0),0);
   const prs=ex.filter(x=>prev[x.key]!=null&&Math.max(...x.sets.map(s=>e1(s.kg,s.r)))>prev[x.key]).map(x=>x.name);
   renderSeance();
-  box.insertAdjacentHTML('afterbegin',`<div class="card okc" style="margin-bottom:16px"><h3>Séance enregistrée</h3><p>${sets} série${sets>1?'s':''}${ton?` · ${fmt(ton)} kg soulevés au total`:''}${it.dur?` · ${it.dur} min`:''} · ressenti : ${FEEL[it.feel]}.</p>${prs.length?`<p><b>Nouveau record :</b> ${esc(prs.join(', '))}.</p>`:''}${it.pain?'<p class="warnline">Douleur notée : la prochaine fois, ces exercices seront allégés. Si elle dure plus de quelques jours ou qu\'elle est vive, consulte un médecin ou un kiné.</p>':''}<p class="mini">Tes objectifs de la prochaine séance sont mis à jour ci-dessous.</p></div>`);window.scrollTo(0,0)})};
+  box.insertAdjacentHTML('afterbegin',`<div class="card okc" style="margin-bottom:16px"><h3>Séance enregistrée</h3><p>${sets} série${sets>1?'s':''}${ton?` · ${fmt(ton)} kg soulevés au total`:''}${it.dur?` · ${it.dur} min`:''} · ressenti : ${FEEL[it.feel]}.</p>${prs.length?`<p><b>Nouveau record :</b> ${esc(prs.join(', '))}.</p>`:''}${it.pain?'<p class="warnline">Douleur notée : la prochaine fois, ces exercices seront allégés. Si elle dure plus de quelques jours ou qu\'elle est vive, consulte un médecin ou un kiné.</p>':''}<p class="mini">Tes objectifs de la prochaine séance sont mis à jour ci-dessous.</p>${it.load?`<p class="mini">Charge de la séance : <b>${fmt(it.load)}</b> (effort ${it.rpe}/10 × ${it.dur} min).</p>`:''}${ldLine()}</div>`);window.scrollTo(0,0)})};
 const adaptHTML=(withTable=true)=>{const P=window.PROG;if(!P)return'';const S=seances(),St=strengthS();
  const since=+new Date(today())-14*864e5,rec=St.filter(x=>+new Date(x.d)>=since).length,planned=2*Object.values(P.week).reduce((a,d)=>a+d.filter(x=>x.s&&x.k).length,0);
  const al=[];
@@ -5744,6 +5895,8 @@ const openReset=from=>{window.openSheetHTML(`<p class="kick">Réinitialiser</p><
  go.addEventListener('click',async()=>{go.disabled=true;go.textContent='Effacement…';await resetAll(all_.checked);window.closeSheetX(true);if(location.hash==='#top')route();else location.hash='#top';window.scrollTo({top:0,behavior:'instant'})})};
 $('mreset').addEventListener('click',e=>{closeMenu(false);openReset(burger)});
 const CHANGES=[
+ ['18/12/2026',"Budget courses : mets ton budget par semaine dans le questionnaire. L'appli estime le prix de tes menus (prix moyens Insee quand ils existent) et choisit des plats moins chers, avec les mêmes calories et protéines. Le coût s'affiche dans ta liste de courses."],
+ ['17/12/2026',"Séance du jour : nouvelle carte « Ta charge cette semaine ». Muscu, boxe, course, JJB et tous tes sports sont additionnés (effort de 1 à 10 × minutes) et comparés à tes 4 semaines d'avant, avec une alerte si la charge monte de plus de 30 %. En fin de séance de muscu, tu notes aussi ton effort de 1 à 10."],
  ['15/12/2026',"Nouvel onglet Calcul calorique : tape le nom de ton produit et son poids, tu as le total des calories, protéines, lipides et glucides, avec une note d'équilibre sur 10. Produit de marque : recopie son étiquette."],
  ['15/12/2026',"Moins de texte, plus d'animations : calories, cibles du jour, semaine de menus, courses, charges, progression, sécurité et hormones s'expliquent en schémas colorés avec 3 lignes courtes. Le texte complet reste là, derrière « Plus de détails »."],
  ['15/12/2026',"Ton dossier en PDF : télécharge ton programme (toutes tes séances, ta semaine, tes 4 semaines de progression) et, à part, ta diète avec tes 4 semaines de menus et tes listes de courses. Boutons dans Mon programme, Ma diète et le menu ☰."],
@@ -5858,6 +6011,7 @@ setTimeout(initCloud,0);
 const ICO={"dumbbell":"<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\"/><path d=\"m2.5 21.5 1.4-1.4\"/><path d=\"m20.1 3.9 1.4-1.4\"/><path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\"/><path d=\"m9.6 14.4 4.8-4.8\"/>","flame":"<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\"/>","droplet":"<path d=\"M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7\"/>","droplets":"<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05\"/><path d=\"M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>","coffee":"<path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","utensils":"<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"/><path d=\"M7 2v20\"/><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7\"/>","wheat":"<path d=\"M2 22 16 8\"/><path d=\"M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94\"/><path d=\"M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94\"/><path d=\"M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94\"/><path d=\"M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4\"/><path d=\"M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0\"/><path d=\"M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0\"/><path d=\"M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0\"/>","egg":"<path d=\"M12 2C8 2 4 8 4 14a8 8 0 0 0 16 0c0-6-4-12-8-12\"/>","beef":"<path d=\"M16.4 13.7A6.5 6.5 0 1 0 6.28 6.6c-1.1 3.13-.78 3.9-3.18 6.08A3 3 0 0 0 5 18c4 0 8.4-1.8 11.4-4.3\"/><path d=\"m18.5 6 1.754 3.5a6.48 6.48 0 0 1-1.854 8.2C15.4 20.2 11 22 7 22a3 3 0 0 1-2.68-1.66L2.4 16.5\"/><circle cx=\"12.5\" cy=\"8.5\" r=\"2.5\"/>","fish":"<path d=\"M6.5 12c.94-3.46 4.94-6 8.5-6s6.06 2.54 7 6c-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6\"/><path d=\"M18 12v.5\"/><path d=\"M16 17.93a9.77 9.77 0 0 1 0-11.86\"/><path d=\"M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33\"/><path d=\"M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4\"/><path d=\"m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98\"/>","leaf":"<path d=\"M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20\"/><path d=\"M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13\"/>","pill":"<path d=\"m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7\"/><path d=\"m8.5 8.5 7 7\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","x":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","brain":"<path d=\"M12 18V5\"/><path d=\"M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4\"/><path d=\"M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294\"/><path d=\"M17.996 5.125a4 4 0 0 1 2.526 5.77\"/><path d=\"M18 18a4 4 0 0 0 2-7.465\"/><path d=\"M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517\"/><path d=\"M6 18a4 4 0 0 1-2-7.465\"/><path d=\"M6.004 5.125a4 4 0 0 0-2.526 5.77\"/>","heart":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/>","heart-pulse":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/><path d=\"M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\"/>","calendar-days":"<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M8 13h.01\"/><path d=\"M12 13h.01\"/><path d=\"M16 13h.01\"/><path d=\"M8 17h.01\"/><path d=\"M12 17h.01\"/><path d=\"M16 17h.01\"/>","trending-up":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","trending-down":"<path d=\"M16 17h6v-6\"/><path d=\"m22 17-8.5-8.5-5 5L2 7\"/>","scale":"<path d=\"M12 3v18\"/><path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\"/><path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M7 21h10\"/>","bed":"<path d=\"M2 4v16\"/><path d=\"M2 8h18a2 2 0 0 1 2 2v10\"/><path d=\"M2 17h20\"/><path d=\"M6 8v9\"/>","book-open":"<path d=\"M12 5v16\"/><path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"/>","shield-check":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>","salad":"<path d=\"M19.496 12a2.5 2.5 0 0 0 .399-2.214A2 2 0 0 0 20.32 6.5 2 2 0 0 0 19 3a2 2 0 0 0-1.5.68 2 2 0 0 0-3.287.424 2.5 2.5 0 0 0-3.189 2.06A3 3 0 0 0 12 12l4-4\"/><path d=\"M4 12a1 1 0 0 0-.99 1.133A9 9 0 0 0 12 21a9 9 0 0 0 8.99-7.867A1 1 0 0 0 20 12z\"/><path d=\"M7 21h10\"/><path d=\"M9.85 6.907A3.5 3.5 0 0 0 5.05 12\"/>","apple":"<path d=\"M12 6.528V3a1 1 0 0 1 1-1\"/><path d=\"M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21\"/>","milk":"<path d=\"M8 2h8\"/><path d=\"M9 2v2.789a4 4 0 0 1-.672 2.219l-.656.984A4 4 0 0 0 7 10.212V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9.789a4 4 0 0 0-.672-2.219l-.656-.984A4 4 0 0 1 15 4.788V2\"/><path d=\"M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0\"/>","hourglass":"<path d=\"M5 22h14\"/><path d=\"M5 2h14\"/><path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\"/><path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\"/>","timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\"/><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>","activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>","zap":"<path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\"/>","battery-low":"<path d=\"M22 14v-4\"/><path d=\"M6 14v-4\"/><rect x=\"2\" y=\"6\" width=\"16\" height=\"12\" rx=\"2\"/>","sunrise":"<path d=\"M12 3v6\"/><path d=\"M16 17a4 4 0 0 0-8 0\"/><path d=\"m19.07 9.93-1.41 1.41\"/><path d=\"M2 17h2\"/><path d=\"M20 17h2\"/><path d=\"M22 21H2\"/><path d=\"m4.93 9.93 1.41 1.41\"/><path d=\"m9 6 3-3 3 3\"/>","sunset":"<path d=\"M12 9V3\"/><path d=\"m15 6-3 3-3-3\"/><path d=\"M16 17a4 4 0 0 0-8 0\"/><path d=\"m19.07 9.93-1.41 1.41\"/><path d=\"M2 17h2\"/><path d=\"M20 17h2\"/><path d=\"M22 21H2\"/><path d=\"m4.93 9.93 1.41 1.41\"/>","footprints":"<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0\"/><path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0\"/><path d=\"M16 17h4\"/><path d=\"M4 13h4\"/>","biceps-flexed":"<path d=\"M12.409 13.017A5 5 0 0 1 22 15c0 3.866-4 7-9 7-4.077 0-8.153-.82-10.371-2.462-.426-.316-.631-.832-.62-1.362C2.118 12.723 2.627 2 10 2a3 3 0 0 1 3 3 2 2 0 0 1-2 2c-1.105 0-1.64-.444-2-1\"/><path d=\"M15 14a5 5 0 0 0-7.584 2\"/><path d=\"M9.964 6.825C8.019 7.977 9.5 13 8 15\"/>","target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","gauge":"<path d=\"m12 14 4-4\"/><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"/>","repeat":"<path d=\"m17 2 4 4-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/><path d=\"m7 22-4-4 4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/>","sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","ban":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M4.929 4.929 19.07 19.071\"/>","candy":"<path d=\"M10 7v10.9\"/><path d=\"M14 6.1V17\"/><path d=\"M16 7V3a1 1 0 0 1 1.707-.707 2.5 2.5 0 0 0 2.152.717 1 1 0 0 1 1.131 1.131 2.5 2.5 0 0 0 .717 2.152A1 1 0 0 1 21 8h-4\"/><path d=\"M16.536 7.465a5 5 0 0 0-7.072 0l-2 2a5 5 0 0 0 0 7.07 5 5 0 0 0 7.072 0l2-2a5 5 0 0 0 0-7.07\"/><path d=\"M8 17v4a1 1 0 0 1-1.707.707 2.5 2.5 0 0 0-2.152-.717 1 1 0 0 1-1.131-1.131 2.5 2.5 0 0 0-.717-2.152A1 1 0 0 1 3 16h4\"/>","cup-soda":"<path d=\"m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8\"/><path d=\"M5 8h14\"/><path d=\"M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0\"/><path d=\"m12 8 1-6h2\"/>","wine":"<path d=\"M8 22h8\"/><path d=\"M7 10h10\"/><path d=\"M12 15v7\"/><path d=\"M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5\"/>","thermometer":"<path d=\"M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0\"/>","sprout":"<path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\"/><path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\"/><path d=\"M5 21h14\"/>","venus":"<path d=\"M12 15v7\"/><path d=\"M9 19h6\"/><circle cx=\"12\" cy=\"9\" r=\"6\"/>","mars":"<path d=\"M16 3h5v5\"/><path d=\"m21 3-6.75 6.75\"/><circle cx=\"10\" cy=\"14\" r=\"6\"/>","badge-check":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76\"/><path d=\"m16 9-5.5 5.5L8 12\"/>","library":"<path d=\"m16 6 4 14\"/><path d=\"M12 6v14\"/><path d=\"M8 8v12\"/><path d=\"M4 4v16\"/>","flask-conical":"<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"/><path d=\"M6.453 15h11.094\"/><path d=\"M8.5 2h7\"/>","chart-column-increasing":"<path d=\"M13 17V9\"/><path d=\"M18 17V5\"/><path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M8 17v-3\"/>","layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","chevron-right":"<path d=\"m9 18 6-6-6-6\"/>","rotate-ccw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","clipboard-list":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>","list-checks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","shopping-cart":"<path d=\"m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18\"/><path d=\"M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25\"/><circle cx=\"18\" cy=\"20\" r=\"2\"/><circle cx=\"8\" cy=\"20\" r=\"2\"/>","chef-hat":"<path d=\"M10 11v5\"/><path d=\"M14 11v5\"/><path d=\"M6 12.65c0-.457-.316-.844-.727-1.041A4 4 0 0 1 7.52 4.034a1.53 1.53 0 0 0 1.367-.547 4 4 0 0 1 6.225 0 1.53 1.53 0 0 0 1.367.547 4 4 0 0 1 2.248 7.575c-.411.197-.727.584-.727 1.04V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z\"/><path d=\"M6 16h12\"/>","circle-help":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\"/><path d=\"M12 17h.01\"/>","eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","smartphone":"<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" ry=\"2\"/><path d=\"M12 18h.01\"/>","lamp-desk":"<path d=\"M10.293 2.293a1 1 0 0 1 1.414 0l2.5 2.5 5.994 1.227a1 1 0 0 1 .506 1.687l-7 7a1 1 0 0 1-1.687-.506l-1.227-5.994-2.5-2.5a1 1 0 0 1 0-1.414z\"/><path d=\"m14.207 4.793-3.414 3.414\"/><path d=\"M3 20a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z\"/><path d=\"m9.086 6.5-4.793 4.793a1 1 0 0 0-.18 1.17L7 18\"/>","user":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>","arrow-left":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","arrow-right":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","chevron-down":"<path d=\"m6 9 6 6 6-6\"/>","house":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>","search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","ruler":"<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\"/><path d=\"m14.5 12.5 2-2\"/><path d=\"m11.5 9.5 2-2\"/><path d=\"m8.5 6.5 2-2\"/><path d=\"m17.5 15.5 2-2\"/>","chart-pie":"<path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\"/><path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\"/>","smile":"<path d=\"M15 10V9\"/><path d=\"M16.472 15a6 6 0 0 1-8.943 0\"/><path d=\"M9 10V9\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>"};
 ICO["file-down"]="<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M12 18v-6\"/><path d=\"m9 15 3 3 3-3\"/>";
 ICO["calculator"]="<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"/><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"/><path d=\"M16 10h.01\"/><path d=\"M12 10h.01\"/><path d=\"M8 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M8 14h.01\"/><path d=\"M12 18h.01\"/><path d=\"M8 18h.01\"/>";
+ICO["wallet"]="<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>";
 </script>
 <script>
 /* ---- Lecture rapide : l'essentiel en premier, le détail dans des fenêtres « En savoir plus » ----
@@ -6044,6 +6198,7 @@ const buildDiete=()=>{const sec=$i('diete'),w=sec&&sec.querySelector(':scope>.wr
  const blocks=[
   ['menus',menus,null,'calendar-days','Mes menus semaine par semaine','4 semaines de repas'],
   ['courses',courses,null,'shopping-cart','Ma liste de courses','par rayon, à cocher'],
+  ['budget',[$i('budget-box')],null,'wallet','Mon budget courses','prix moyens, menus adaptés'],
   ['cibles',[tgtCard],null,'target','Mes cibles du jour','protéines, glucides, lipides'],
   ['calories',[calCard,$i('bal')],null,'flame','Mes calories en détail','dépense et déficit jour par jour'],
   ['conseils',[$i('dnotes')],'Mes conseils','lightbulb','Mes conseils','séances, repos, repas plaisir']];
@@ -6327,8 +6482,8 @@ const dietPDF=()=>{const B=window.BAL,M=window.MENU_DAY,CO=window.COURSES;if(!B|
   d.table([{t:'Repas',w:.2},{t:'Plat et quantités',w:.8}],rows)}
  d.h1('Mes listes de courses');
  const crsN=txtOf(D.querySelector('#courses .src'));if(crsN)d.para(crsN,{sz:8.5,c:GREY});
- for(let wk=0;wk<4;wk++){const L=CO(wk);if(!L||!L.length)continue;const a=M(wk*7),b=M(wk*7+6);d.h2(`Courses de la semaine ${wk+1}`,a&&b?`Pour les menus du ${a.label} au ${b.label}`:null);
-  d.checks2(L)}
+ for(let wk=0;wk<4;wk++){const L=CO(wk);if(!L||!L.length)continue;const a=M(wk*7),b=M(wk*7+6);const BG=window.BUDGET,ce=BG&&BG.wk&&BG.wk[wk];d.h2(`Courses de la semaine ${wk+1}`,(a&&b?`Pour les menus du ${a.label} au ${b.label}`:'')+(ce?` · coût estimé : environ ${Math.round(ce)} €`+(BG.bud?` (budget : ${BG.bud} €)`:''):''));
+  const EU=window.EUR;d.checks2(EU?L.map(r=>Object.assign({},r,{L:r.L.map(x=>Object.assign({},x,{t:x.t+(x.e>=0.005?' (env. '+EU(x.e)+')':'')}))})):L)}
  d.para(SAFE,{sz:8.5,c:GREY});
  return d.out()};
 
@@ -6699,6 +6854,81 @@ window.addEventListener('hashchange',()=>setTimeout(go,0));
 if(D.readyState!=='loading')setTimeout(go,0);else D.addEventListener('DOMContentLoaded',()=>setTimeout(go,0));
 /* Depuis la fiche d'un aliment : « Ajouter au calcul calorique » */
 window.CALC={add:(f,g)=>{if(!f)return;L=load();L.push({c:f.code,g:Math.max(1,Math.round(+g||100))});save(L)},grade,target,search,totals:()=>totals(),reload:()=>{L=load();if(built)render(false)}};
+})();
+</script>
+<script>
+/* Budget courses : coût estimé de tes menus (prix moyens), comparé à ton budget par semaine.
+   Les menus s'adaptent dans script.js (plats moins chers, surgelés), avec les mêmes calories et protéines. */
+(()=>{'use strict';
+const D=document,$=id=>D.getElementById(id);
+const FX=window.FX||{};const ico=FX.ico||(()=>'');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eu=n=>Math.round(n).toLocaleString('fr-FR')+' €';
+const eu2=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const NM={poulet:'Poulet',dinde:'Dinde',porc:'Porc',steak:'Steak de bœuf',boeufh:'Bœuf haché',thon:'Thon en boîte',cabillaud:'Cabillaud',saumon:'Saumon',sardines:'Sardines en boîte',crevettes:'Crevettes',
+ oeufs:'Œufs',tofu:'Tofu',edamame:'Edamame',lentilles:'Lentilles',pchiches:'Pois chiches',hrouges:'Haricots rouges',cottage:'Cottage cheese',yaourt:'Yaourt nature',lait:'Lait demi-écrémé',soja:'Boisson soja',
+ mozza:'Mozzarella',feta:'Feta',houmous:'Houmous',pb:'Beurre de cacahuète',noix:'Noix',amandes:'Amandes',courge:'Graines de courge',riz:'Riz blanc',rizc:'Riz complet',pates:'Pâtes',quinoa:'Quinoa',
+ couscous:'Semoule',boulgour:'Boulgour',nouilles:'Nouilles de riz',porridge:"Flocons d'avoine",granola:'Granola',pdt:'Pommes de terre',patd:'Patates douces',pain:'Pain complet',painb:'Baguette',tortilla:'Tortillas',
+ banane:'Bananes',pomme:'Pommes',orange:'Oranges',kiwi:'Kiwis',fraises:'Fraises',myrtilles:'Myrtilles',dattes:'Dattes',raisins:'Raisins secs',huile:"Huile d'olive",avocat:'Avocat',leg:'Légumes'};
+const SRC={i:['Insee, nov. 2026','s'],i19:['Insee 2019, actualisé','m'],e:['Estimation','f']};
+const prU=x=>{const[e,u]=x;const art=/^(kg|litre|kiwi)/.test(u)?'le ':/^[aeiouœéh]/i.test(u)?"l'":'la ';return(e<10?eu2(e):eu(e))+' '+art+u};
+
+/* Ce que coûtent tes 4 semaines, aliment par aliment */
+const spend=()=>{const CO=window.COURSES;const m={};if(!CO)return[];for(let w=0;w<4;w++){const L=CO(w)||[];for(const r of L)for(const x of r.L)if(x.e>0)m[x.id]=(m[x.id]||0)+x.e/4}
+ return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+
+const OPEN={v:false};
+const html=()=>{const B=window.BUDGET;if(!B)return'';const bud=B.bud,avg=B.avg,base=B.base,lv=B.lv,min=B.min;
+ const st=!bud?'none':min!=null?'min':lv>0?'adapt':'ok';
+ const max=Math.max(base,avg,bud||0)*1.08,W=v=>(v/max*100).toFixed(2)+'%';
+ const col=st==='min'?'or':st==='none'?'k':'ok';
+ const bars=`<div class="bd-rows">
+  ${lv>0?`<div class="bd-row"><span class="bd-l">Menus de base</span><div class="bd-bar"><i class="bd-b base" style="width:${W(base)}"></i></div><b class="bd-v mute">${eu(base)}</b></div>
+  <div class="bd-mid"><svg viewBox="0 0 24 24" class="ax-ar" aria-hidden="true"><path pathLength="1" d="M12 3v16M6 13l6 6 6-6"/></svg><span><b>−${eu(base-avg)}</b> par semaine</span></div>`:''}
+  <div class="bd-row"><span class="bd-l">${lv>0?'Tes menus adaptés':'Tes menus'}</span><div class="bd-bar"><i class="bd-b ${col}" style="width:${W(avg)}"></i>${bud?`<i class="bd-cap" style="left:${W(bud)}"><em>budget ${eu(bud)}</em></i>`:''}</div><b class="bd-v">${eu(avg)}</b></div>
+ </div>`;
+ const mw=Math.max(...B.wk,bud||0)*1.15,H=v=>(v/mw*80).toFixed(1)+'px';
+ const wk=`<div class="bd-wk"><div class="bd-wa">${bud?`<i class="bd-wcap" style="bottom:${H(bud)}"></i>`:''}</div>${B.wk.map((c,i)=>`<div class="bd-w" style="--i:${i}"><span class="bd-wb"><i style="height:${H(c)}" class="${bud&&c>bud+0.5?'or':col}"></i></span><small>Semaine ${i+1}</small><b>${eu(c)}</b></div>`).join('')}</div>`;
+ const L=[];
+ if(st==='none'){L.push(`<p><i class="k"></i>Tes menus coûtent environ <b>${eu(avg)} par semaine</b>, soit ${eu2(avg/7)} par jour.</p>`);
+  L.push(`<p><i class="ok"></i>Mets ton <b>budget par semaine</b> dans le questionnaire : tes menus s'adaptent. <a href="#bud">Mettre mon budget</a></p>`)}
+ else if(st==='ok')L.push(`<p><i class="ok"></i><b>Dans ton budget</b> : environ ${eu(avg)} pour ${eu(bud)} par semaine.</p>`);
+ else if(st==='adapt')L.push(`<p><i class="ok"></i><b>Menus adaptés</b> : environ ${eu(avg)} au lieu de ${eu(base)}, dans ton budget de ${eu(bud)}.</p>`);
+ else L.push(`<p><i class="or"></i>Ton budget de ${eu(bud)} est <b>sous le minimum</b> pour tes calories et protéines : environ <b>${eu(min)}</b> par semaine.</p>`);
+ if(lv>0)L.push(`<p><i class="k"></i>Mêmes <b>calories et protéines</b> : les plats les moins chers passent en premier.</p>`);
+ if(lv>0)L.push(`<p><i class="k"></i>Légumes, fruits rouges, poulet et poisson <b>surgelés</b> : moins chers, aussi nourrissants.</p>`);
+ if(st==='min')L.push(`<p><i class="or"></i>Les protéines les moins chères : <b>œufs, lentilles, lait, yaourt nature</b>.</p>`);
+ const sp=spend(),top=sp.slice(0,5),PXc=B.pxe||{},px=id=>PXc[id]||B.px[id];
+ const used=sp.map(([id])=>id).filter(id=>B.px[id]&&NM[id]);
+ const det=`<div class="bd-more" ${OPEN.v?'':'hidden'}>
+  <h4>Ce qui coûte le plus dans tes courses</h4>
+  <ul class="bd-top">${top.map(([id,e],i)=>`<li style="--i:${i}"><span>${esc(NM[id]||id)}</span><i style="width:${(e/top[0][1]*100).toFixed(1)}%"></i><b>${eu2(e)}</b></li>`).join('')}</ul>
+  <p class="mini">Moyenne par semaine sur tes 4 semaines de menus.</p>
+  <h4>Prix moyens utilisés</h4>
+  <table class="nt bd-px"><thead><tr><th>Aliment</th><th>Prix moyen</th><th>Source</th></tr></thead><tbody>${used.map(id=>{const x=px(id),sc=SRC[x[3]]||SRC.e;return`<tr><td>${esc(NM[id])}</td><td>${esc(prU(x))}</td><td><span class="ev ${sc[1]}">${sc[0]}</span></td></tr>`}).join('')}</tbody></table>
+  <h4>Pour payer moins</h4>
+  <ul class="bd-tips"><li>Marques distributeur et premiers prix : même valeur nutritive pour le riz, les pâtes, les conserves, les œufs, le lait.</li><li>Surgelés nature : légumes, poisson, poulet. Pas de perte, et souvent moins chers que le frais.</li><li>Légumes secs (lentilles, pois chiches) : les protéines les moins chères, à mélanger avec des céréales.</li><li>Fruits et légumes de saison, et grands formats pour ce qui se garde (riz, flocons, huile).</li></ul>
+  <p class="src">Prix moyens en grande surface, pour une personne, hors repas plaisir, épices et condiments. Ton magasin peut être plus cher ou moins cher : c'est un ordre de grandeur. Sources : <a href="https://www.insee.fr/fr/plan-du-site/famille-bdm/103157792">Insee, prix moyens de vente de détail (novembre 2026 : fruits, légumes, porc, bœuf, crevettes, baguette)</a> <span class="ev s">Solide</span> · séries Insee arrêtées en 2019 (pâtes, steak haché, lait, yaourt, huile d'olive) actualisées de 25 % selon <a href="https://www.insee.fr/fr/statistiques/4268033">la hausse des prix de l'alimentation mesurée par l'Insee</a> <span class="ev m">Modéré</span> · autres prix : estimation en grande surface, marques distributeur, décembre 2026 <span class="ev f">Faible</span>.</p>
+ </div>`;
+ return`<div class="ax bd-card rv"><p class="ax-k">${ico('wallet')}Ton budget courses</p>
+ <div class="bd-big"><b class="fx-cnt">${Math.round(avg)}</b><span>€ par semaine</span>${bud?`<em class="bd-st ${col}">${st==='min'?'Au-dessus de ton budget':'Dans ton budget'}</em>`:''}</div>
+ ${bars}${wk}
+ <div class="ax-lines">${L.join('')}</div>
+ ${det}
+ <button type="button" class="ax-btn bd-mb" aria-expanded="${OPEN.v}"><span>${OPEN.v?'Moins de détails':'Plus de détails'}</span>${ico('chevron-down')}</button></div>`};
+
+let sig='';
+const render=()=>{const box=$('budget-box'),B=window.BUDGET;if(!box||!B)return;
+ const s=[B.bud,B.lv,Math.round(B.avg*10),Math.round(B.base*10),B.wk.map(Math.round).join(','),OPEN.v].join('|');
+ if(s!==sig||!box.firstChild){sig=s;box.innerHTML=html();if(FX.scan)FX.scan()}
+ /* tuile du hub et ligne sous la question */
+ const t=D.querySelector('#diete .hub-grid a[href="#/madiete/budget"] small');if(t)t.textContent='≈ '+eu(B.avg)+' par semaine'+(B.bud?(B.min!=null?' · au-dessus du budget':' · dans ton budget'):'');
+ let n=$('budn');const bi=D.querySelector('.bud-in');if(bi&&!n){n=D.createElement('p');n.id='budn';n.className='mini budn';n.setAttribute('aria-live','polite');bi.after(n)}
+ if(n){n.className='mini budn '+(!B.bud?'':B.min!=null?'or':'ok');n.innerHTML=!B.bud?`Tes menus actuels : environ <b>${eu(B.avg)}</b> par semaine.`:B.min!=null?`Minimum possible pour tes besoins : environ <b>${eu(B.min)}</b> par semaine. On a pris les plats les moins chers.`:B.lv>0?`Menus adaptés : environ <b>${eu(B.avg)}</b> par semaine au lieu de ${eu(B.base)}.`:`Tes menus : environ <b>${eu(B.avg)}</b> par semaine, dans ton budget.`}};
+D.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.bd-mb');if(!b)return;OPEN.v=!OPEN.v;const m=b.parentElement.querySelector('.bd-more');if(m)m.hidden=!OPEN.v;b.setAttribute('aria-expanded',String(OPEN.v));b.querySelector('span').textContent=OPEN.v?'Moins de détails':'Plus de détails';sig=''});
+const prev=window.FX_AFTER;window.FX_AFTER=function(){try{if(prev)prev.apply(this,arguments)}catch(e){console.error(e)}try{render()}catch(e){console.error(e)}};
+if(D.readyState!=='loading')setTimeout(render,0);else D.addEventListener('DOMContentLoaded',()=>setTimeout(render,0));
+window.BUDGETX={render};
 })();
 </script>
 </body>
