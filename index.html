@@ -5419,7 +5419,7 @@ const renderPoids=box=>{const W=all('weight');const pts=W.map(x=>({d:x.d,v:x.kg}
 const bindDel=(box,re)=>box.querySelectorAll('.del').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.ok){delItem(b.dataset.k,b.dataset.id);re()}else{b.dataset.ok='1';b.textContent='Confirmer ?'}}));
 const renderExos=(box,pick)=>{
  box.innerHTML=`<div class="exbar"><input type="search" id="exq" placeholder="Rechercher un exercice : squat, curl, tractions…" aria-label="Rechercher un exercice" value="${esc(exq)}"></div><div class="chips" id="exg"><button class="chipb" aria-pressed="${!exg}" data-g="">Tous</button>${GRP.map(([k,l])=>`<button class="chipb" aria-pressed="${exg===k}" data-g="${k}">${l}</button>`).join('')}</div><p class="mini" id="exn"></p><div class="exgrid" id="exl"></div>`;
- const draw=()=>{const r=exFilter();$('exn').textContent=r.length+' exercice'+(r.length>1?'s':'')+(pick?' · touche un exercice pour suivre ta progression':'');
+ const draw=()=>{if(!$('exn'))return;const r=exFilter();$('exn').textContent=r.length+' exercice'+(r.length>1?'s':'')+(pick?' · touche un exercice pour suivre ta progression':'');
   $('exl').innerHTML=r.map(x=>exCard(x,pick)).join('');
 };
  $('exg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;exg=b.dataset.g;for(const x of $('exg').children)x.setAttribute('aria-pressed',x===b?'true':'false');draw()});
@@ -5511,7 +5511,7 @@ const dropDraft=()=>{try{localStorage.removeItem(DK)}catch(e){}};
 let rtI=null,rtEnd=0;
 const stopTimer=()=>{clearInterval(rtI);rtI=null;const r=$('rtimer');if(r)r.hidden=true};
 const startTimer=sec=>{const r=$('rtimer');if(!r)return;rtEnd=Date.now()+sec*1000;r.hidden=false;r.classList.remove('done');
- const tick=()=>{const left=Math.max(0,Math.round((rtEnd-Date.now())/1000));$('rt-t').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+ const tick=()=>{if(!$('rt-t')){clearInterval(rtI);rtI=null;return}const left=Math.max(0,Math.round((rtEnd-Date.now())/1000));$('rt-t').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
   if(!left){clearInterval(rtI);rtI=null;$('rt-l').textContent='C\'est reparti !';r.classList.add('done');try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}setTimeout(()=>{if(!rtI)r.hidden=true},6000)}};
  $('rt-l').textContent='Repos';clearInterval(rtI);rtI=setInterval(tick,500);tick()};
 const startSession=k=>{const P=window.PROG;const S=P.sess[k];
